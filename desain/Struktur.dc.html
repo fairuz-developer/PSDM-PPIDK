@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Struktur PSDM</title>
+<script src="./support.js"></script>
+<script src="./psdm.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2E27}a:hover{color:#1D1F19}
+a:focus-visible,button:focus-visible{outline:3px solid #E3A548;outline-offset:3px}
+@media(max-width:1007px){.sambung{display:none!important}}
+.adegan{position:absolute;left:0;width:max(139.4%,1240px);aspect-ratio:1280/760;bottom:-289px}.jarak{flex:1 0 24px}@media(max-width:760px){.adegan{left:-200px;bottom:auto;top:-130px}.jarak{flex-basis:150px}}
+</style>
+</helmet>
+<div style="background: #DCD2C6; color: #23261F; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5; padding: clamp(8px, 1.5vw, 20px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(8px, 1.5vw, 20px)">
+<section style="position: relative; border-radius: 30px; overflow: hidden; background: linear-gradient(#E8CBA6 60%, #37352A 90%); min-height: 380px; display: flex; flex-direction: column">
+<div class="adegan"><dc-import name="Lanskap" hint-size="100%,1026px"></dc-import></div>
+<dc-import name="Kepala" aktif="struktur" hint-size="100%,94px"></dc-import>
+<div class="jarak"></div>
+<div style="padding: clamp(10px, 1.6vw, 20px); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px">
+<div style="position: relative; box-sizing: border-box; border-radius: 26px; background: rgba(251,246,239,0.88); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.6); flex: 0 1 560px; padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -0.015em">Struktur PSDM</h1><p style="margin: 0">Pilih kartu untuk melihat tugas dan proker yang dipegang.</p></div>
+</div>
+</section>
+<main style="border-radius: 30px; background: #FBF7F1; padding: clamp(14px, 2.4vw, 36px); box-sizing: border-box; display: flex; flex-direction: column">
+<button type="button" onClick="{{ direktur.buka }}" style="align-self: center; width: 100%; max-width: 440px; display: flex; align-items: center; gap: 20px; padding: 18px; border: 0; border-radius: 26px; background: #2B2E27; color: #FFFFFF; font: 400 17px/1.4 Figtree, 'Segoe UI', sans-serif; text-align: left; cursor: pointer">
+<span style="flex: none; width: 92px; height: 108px; border-radius: 12px; background: #4A4E43; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; position: relative"><svg width="92" height="84" viewBox="0 0 92 84" aria-hidden="true"><circle cx="46" cy="24" r="17" fill="#DAD2C5"></circle><path d="M10 84C10 34 82 34 82 84Z" fill="#DAD2C5"></path></svg><span style="position: absolute; bottom: 6px; font-size: 14px; font-weight: 700; color: #2B2E27">Foto</span></span>
+<span style="min-width: 0"><span style="display: block; font-weight: 600; color: #E9E1D5">{{ direktur.jabatan }}</span><span style="display: block; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.25; margin: 2px 0 4px">{{ direktur.nama }}</span><span style="display: block">{{ direktur.asal }}</span></span>
+</button>
+<div class="sambung" aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
+<div style="width: 3px; height: 28px; background: #2B2E27"></div>
+<div style="width: calc(66.67% + 22px); height: 3px; background: #2B2E27"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 0 28px">
+<sc-for list="{{ kolom }}" as="k" hint-placeholder-count="3">
+<section aria-label="{{ k.b.nama }}" style="display: flex; flex-direction: column; align-items: stretch">
+<div class="sambung" aria-hidden="true" style="align-self: center; width: 3px; height: 28px; background: {{ k.b.warna }}"></div>
+<div style="flex: 1 1 auto; border-radius: 26px; background: {{ k.b.muda }}; padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px">
+<h2 style="margin: 0; min-height: 2.5em; display: flex; align-items: center; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 19px; line-height: 1.25; color: {{ k.b.tua }}">{{ k.b.nama }}</h2>
+<button type="button" onClick="{{ k.kabid.buka }}" style="display: flex; align-items: center; gap: 16px; width: 100%; min-height: 124px; padding: 14px; border: 0; border-radius: 18px; background: {{ k.b.warna }}; color: #FFFFFF; font: 400 16px/1.4 Figtree, 'Segoe UI', sans-serif; text-align: left; cursor: pointer">
+<span style="flex: none; width: 72px; height: 84px; border-radius: 10px; background: {{ k.b.tua }}; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative"><svg width="72" height="66" viewBox="0 0 92 84" aria-hidden="true"><circle cx="46" cy="24" r="17" fill="{{ k.b.muda }}"></circle><path d="M10 84C10 34 82 34 82 84Z" fill="{{ k.b.muda }}"></path></svg><span style="position: absolute; bottom: 4px; font-size: 13px; font-weight: 700; color: {{ k.b.tua }}">Foto</span></span>
+<span style="min-width: 0"><span style="display: block; font-weight: 600">{{ k.kabid.jabatan }}</span><span style="display: block; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.25; margin: 2px 0 4px">{{ k.kabid.nama }}</span><span style="display: block">{{ k.kabid.asal }}</span></span>
+</button>
+<sc-for list="{{ k.anggota }}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{ o.buka }}" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 14px; border: 1.5px dashed {{ k.b.warna }}; border-radius: 18px; background: #FFFFFF; color: #23261F; font: 400 16px/1.4 Figtree, 'Segoe UI', sans-serif; text-align: left; cursor: pointer">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: {{ k.b.muda }}; color: {{ k.b.tua }}; display: grid; place-items: center; font-size: 14px; font-weight: 700">Foto</span>
+<span style="min-width: 0"><span style="display: block; font-weight: 700">{{ o.nama }}</span><span style="display: block; color: #4B4A41">{{ o.jabatan }}, {{ o.asal }}</span></span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+<p style="margin: 4px 0 0; font-size: 16px; color: #5C584D">Kartu bergaris putus-putus adalah tempat untuk anggota yang belum diisi. Jumlahnya mengikuti data pengurus.</p>
+</main>
+<dc-import name="Kaki" hint-size="100%,158px"></dc-import>
+<sc-if value="{{ o }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="judul-orang" tabindex="-1" ref="{{ fokus }}" onKeyDown="{{ tombol }}" style="position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; overflow-y: auto; outline: none">
+<button type="button" tabindex="-1" aria-label="Tutup panel" onClick="{{ tutup }}" style="position: fixed; inset: 0; border: 0; background: rgba(29,31,25,0.6); cursor: pointer"></button>
+<article style="position: relative; width: 100%; max-width: 560px; border-radius: 26px; overflow: hidden; background: #FFFFFF">
+<div style="display: flex; align-items: flex-start; gap: 16px; padding: 20px 20px 24px 28px; background: {{ o.warna }}; color: #FFFFFF">
+<div style="flex: 1 1 auto; min-width: 0; padding-top: 8px"><div style="font-weight: 600">{{ o.peran }}</div><h2 id="judul-orang" style="margin: 4px 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2">{{ o.nama }}</h2><div>{{ o.asal }}</div></div>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup panel" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 99px; background: rgba(255,255,255,0.18); color: #FFFFFF; display: grid; place-items: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"></path></svg></button>
+</div>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 22px">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-size: 19px">Tugas dan tanggung jawab</h3><span style="padding: 3px 12px; border-radius: 99px; border: 1px dashed #6E685B; font-size: 15px; font-weight: 600; color: #4B4A41">{{ o.tanda }}</span></div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ o.tugas }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 19px">Proker yang dipegang</h3>
+<sc-for list="{{ o.proker }}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 10px 14px; border-radius: 10px; background: {{ o.muda }}"><span style="flex: 1 1 260px"><span style="display: block; font-weight: 700">{{ p.nama }}</span><span style="display: block; font-size: 16px">{{ p.kapan }}</span></span><span style="padding: 3px 12px; border-radius: 99px; border: 1px solid #CBBFB0; background: {{ p.status.bg }}; color: {{ p.status.fg }}; font-size: 15px; font-weight: 600">{{ p.status.label }}</span></div>
+</sc-for>
+<sc-if value="{{ o.tanpaProker }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4B4A41">Belum ada proker yang mencantumkan namanya sebagai PIC.</p></sc-if>
+</section>
+</div>
+</article>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1142}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { id: null };
+    this.tutup = () => { this.setState({ id: null }); if (this.asal) this.asal.focus(); };
+    this.fokus = (el) => { if (el) el.focus({ preventScroll: true }); };
+    this.tombol = (e) => { if (e.key === 'Escape') this.tutup(); };
+  }
+  renderVals() {
+    const P = window.PSDM;
+    const kartu = (o) => ({ ...o, buka: (e) => { this.asal = e.currentTarget; this.setState({ id: o.id }); } });
+    const x = this.state.id && P.cariOrang(this.state.id), b = x && P.cariBidang(x.bidang);
+    const proker = x ? P.proker.filter((p) => (p.pic || []).includes(x.id)).map((p) => ({ nama: p.nama, kapan: P.rentang(p), status: P.STATUS[p.status] })) : [];
+    return {
+      direktur: kartu(P.cariOrang('fairuz')),
+      kolom: P.bidang.map((k) => ({ b: k, kabid: kartu(P.cariOrang(k.kabid)), anggota: P.orang.filter((o) => o.bidang === k.slug && o.id !== k.kabid).map(kartu) })),
+      o: x ? { ...x, peran: b ? x.jabatan + ' ' + b.nama : x.jabatan, warna: b ? b.warna : '#2B2E27', muda: b ? b.muda : '#EAE2D7', tanda: x.kosong ? 'Belum diisi' : 'Draf', proker, tanpaProker: !proker.length } : null,
+      tutup: this.tutup, fokus: this.fokus, tombol: this.tombol,
+    };
+  }
+}
+</script>
+</body>
+</html>

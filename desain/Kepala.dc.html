@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Menu atas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}.menu-atas{scrollbar-width:none}.menu-atas::-webkit-scrollbar{display:none}@media(max-width:760px){.tombol-kepala{display:none!important}}</style>
+</helmet>
+<header style="position: relative; font-family: Figtree, 'Segoe UI', sans-serif; padding: clamp(12px, 1.6vw, 20px) clamp(12px, 2vw, 26px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; color: {{ tinta }}; text-decoration: none">
+<span style="width: 46px; height: 46px; box-sizing: border-box; border: 1.5px dashed {{ tinta }}; border-radius: 14px; display: grid; place-items: center; font-size: 13px; font-weight: 700">Logo</span>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 700; font-size: 17px">Direktorat PSDM</span><span style="font-size: 14px">PPIDK Timtengka 2026/2027</span></span>
+</a>
+<nav class="menu-atas" aria-label="Menu utama" style="flex: 0 1 auto; max-width: 100%; box-sizing: border-box; display: flex; padding: 5px; border-radius: 99px; background: rgba(251,246,239,0.86); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.65); overflow-x: auto">
+<sc-for list="{{ menu }}" as="m" hint-placeholder-count="5">
+<a href="{{ m.href }}" aria-current="{{ m.kini }}" style="flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 clamp(7px, 1.5vw, 20px); border-radius: 99px; font-size: clamp(14px, 1.25vw, 16px); font-weight: 600; background: {{ m.bg }}; color: {{ m.fg }}; text-decoration: none">{{ m.nama }}</a>
+</sc-for>
+</nav>
+<a class="tombol-kepala" href="Kalender.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 6px 0 22px; border-radius: 99px; background: #2B2E27; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Lihat jadwal<span style="width: 42px; height: 42px; border-radius: 99px; background: #FFFFFF; color: #2B2E27; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9H15M10 4L15 9L10 14"></path></svg></span></a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"aktif":{"editor":"enum","options":["beranda","kalender","bidang","struktur","tentang"],"default":"beranda"},"terang":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":94}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const aktif = this.props.aktif ?? 'beranda';
+    const menu = [['beranda', 'Beranda', 'Main.dc.html'], ['kalender', 'Kalender', 'Kalender.dc.html'], ['bidang', 'Bidang', 'BidangKaderisasi.dc.html'], ['struktur', 'Struktur', 'Struktur.dc.html'], ['tentang', 'Tentang', 'Tentang.dc.html']]
+      .map(([id, nama, href]) => ({ id, nama, href, kini: id === aktif ? 'page' : undefined, bg: id === aktif ? '#2B2E27' : 'transparent', fg: id === aktif ? '#FFFFFF' : '#23261F' }));
+    return { menu, tinta: this.props.terang ? '#FFFFFF' : '#23261F' };
+  }
+}
+</script>
+</body>
+</html>

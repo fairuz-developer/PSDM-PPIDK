@@ -1,0 +1,173 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T17:50:00Z"
+ },
+ "title": "Website PSDM PPIDK Timtengka",
+ "launch": {
+  "view": "canvas",
+  "page": "situs"
+ },
+ "pages": [
+  {
+   "id": "situs",
+   "name": "Halaman situs"
+  },
+  {
+   "id": "komponen",
+   "name": "Komponen bersama"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1790,
+   "title": "Beranda",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Kalender.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1591,
+   "title": "Kalender PSDM",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Struktur.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1392,
+   "title": "Struktur PSDM",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tentang.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1711,
+   "title": "Tentang",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BidangKompetensi.dc.html": {
+   "x": 0,
+   "y": 1960,
+   "w": 1280,
+   "h": 1828,
+   "title": "Bidang: Pengembangan Kompetensi dan Karir",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BidangKaderisasi.dc.html": {
+   "x": 1360,
+   "y": 1960,
+   "w": 1280,
+   "h": 1534,
+   "title": "Bidang: Kaderisasi",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BidangEvent.dc.html": {
+   "x": 2720,
+   "y": 1960,
+   "w": 1280,
+   "h": 1620,
+   "title": "Bidang: Event dan Komunitas",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "KalenderHP.dc.html": {
+   "x": 4080,
+   "y": 1960,
+   "w": 390,
+   "h": 3622,
+   "title": "Kalender di HP",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BerandaHP.dc.html": {
+   "x": 4550,
+   "y": 1960,
+   "w": 390,
+   "h": 3880,
+   "title": "Beranda di HP",
+   "page": "situs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Kepala.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 94,
+   "title": "Menu atas",
+   "page": "komponen"
+  },
+  "Kaki.dc.html": {
+   "x": 0,
+   "y": 214,
+   "w": 1280,
+   "h": 158,
+   "title": "Bagian bawah",
+   "page": "komponen"
+  },
+  "DetailProker.dc.html": {
+   "x": 0,
+   "y": 472,
+   "w": 640,
+   "h": 670,
+   "title": "Detail proker",
+   "page": "komponen",
+   "is_interactive": true
+  },
+  "Gerbang.dc.html": {
+   "x": 720,
+   "y": 472,
+   "w": 196,
+   "h": 392,
+   "title": "Gerbang bidang",
+   "page": "komponen"
+  },
+  "Lanskap.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 760,
+   "title": "Pemandangan sore",
+   "page": "komponen"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Kalender.dc.html",
+  "Struktur.dc.html",
+  "Tentang.dc.html",
+  "BidangKompetensi.dc.html",
+  "BidangKaderisasi.dc.html",
+  "BidangEvent.dc.html",
+  "KalenderHP.dc.html",
+  "BerandaHP.dc.html",
+  "Kepala.dc.html",
+  "Kaki.dc.html",
+  "DetailProker.dc.html",
+  "Gerbang.dc.html",
+  "Lanskap.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

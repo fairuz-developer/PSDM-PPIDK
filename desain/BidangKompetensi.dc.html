@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Halaman bidang</title>
+<script src="./support.js"></script>
+<script src="./psdm.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2E27}a:hover{color:#1D1F19}
+a:focus-visible,button:focus-visible{outline:3px solid #E3A548;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #DCD2C6; color: #23261F; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5; padding: clamp(8px, 1.5vw, 20px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(8px, 1.5vw, 20px)">
+<section style="border-radius: 30px; overflow: hidden; background: {{ b.warna }}; color: #FFFFFF">
+<dc-import name="Kepala" aktif="bidang" terang="{{ true }}" hint-size="100%,94px"></dc-import>
+<div style="padding: 0 clamp(16px, 3vw, 44px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 56px">
+<div style="flex: 1 1 520px; min-width: 0; align-self: center; padding: 12px 0 40px; display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Pilih bidang" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px">
+<sc-for list="{{ tab }}" as="t" hint-placeholder-count="3">
+<a href="{{ t.halaman }}" aria-current="{{ t.kini }}" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid #FFFFFF; background: {{ t.bg }}; color: {{ t.fg }}; font-size: 16px; font-weight: 600; text-decoration: none">{{ t.nama }}</a>
+</sc-for>
+</nav>
+<h1 style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance">{{ b.nama }}</h1>
+<p style="margin: 0; font-size: 20px; max-width: 34em; text-wrap: pretty">{{ b.deskripsi }}</p>
+</div>
+<div style="flex: 0 0 auto; width: 180px; padding-top: 4px"><dc-import name="Gerbang" slug="{{ b.slug }}" hint-size="170px,340px"></dc-import></div>
+</div>
+</section>
+<main style="display: flex; flex-direction: column; gap: clamp(8px, 1.5vw, 20px)">
+<div style="border-radius: 30px; background: #FBF7F1; padding: clamp(20px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">Tupoksi</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ b.tupoksi }}" as="t" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #DDD3C6; font-size: 18px; font-weight: 500"><svg width="22" height="22" viewBox="-12 -12 24 24" style="flex: none; margin-top: 2px" aria-hidden="true"><rect x="-8" y="-8" width="16" height="16" fill="{{ b.warna }}"></rect><rect x="-8" y="-8" width="16" height="16" fill="{{ b.warna }}" transform="rotate(45)"></rect></svg><span>{{ t }}</span></li>
+</sc-for>
+</ul>
+</section>
+<section style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">Pengurus bidang</h2>
+<a href="Struktur.dc.html" style="display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: 24px; background: {{ b.muda }}; color: #23261F; text-decoration: none">
+<span style="flex: none; width: 76px; height: 76px; border-radius: 12px; background: {{ b.warna }}; color: #FFFFFF; display: grid; place-items: center; font-size: 15px; font-weight: 600">Foto</span>
+<span style="min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600; color: {{ b.tua }}">Kepala Bidang</span><span style="display: block; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 20px; line-height: 1.3">{{ kabid.nama }}</span><span style="display: block; color: #4B4A41">{{ kabid.asal }}</span></span>
+</a>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ anggota }}" as="o" hint-placeholder-count="3">
+<div style="padding: 14px; border: 1px dashed #6E685B; border-radius: 12px; font-size: 16px"><div style="font-weight: 600">{{ o.nama }}</div><div style="color: #5C584D">{{ o.asal }}</div></div>
+</sc-for>
+</div>
+</section>
+</div>
+<div style="border-radius: 30px; background: {{ b.muda }}">
+<div style="padding: clamp(16px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px">
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 4px; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">Jadwal Proker</h2>
+<sc-for list="{{ jadwal }}" as="j" hint-placeholder-count="5">
+<button type="button" onClick="{{ j.buka }}" style="display: flex; align-items: center; gap: 16px; width: 100%; padding: 14px; border: 0; border-radius: 18px; background: #FFFDF9; color: #23261F; font: 400 16px/1.4 Figtree, 'Segoe UI', sans-serif; text-align: left; cursor: pointer">
+<span style="flex: none; width: 60px; min-height: 58px; box-sizing: border-box; padding: 8px 0; border-radius: 8px; border: 2px {{ j.gaya }} {{ b.warna }}; background: {{ j.bg }}; color: {{ j.fg }}; text-align: center; line-height: 1.1"><span style="display: block; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 24px">{{ j.hari }}</span><span style="font-size: 14px; font-weight: 600">{{ j.bulan }}</span></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px">
+<span style="flex: 1 1 280px; min-width: 0"><span style="display: block; font-weight: 700; font-size: 18px">{{ j.nama }}</span><span style="display: block; color: #4B4A41">{{ j.kapan }}</span></span>
+<span style="flex: none; padding: 3px 12px; border-radius: 99px; border: 1px solid #CBBFB0; background: {{ j.status.bg }}; color: {{ j.status.fg }}; font-size: 15px; font-weight: 600">{{ j.status.label }}</span>
+</span>
+</button>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 16px; color: #4B4A41">{{ catatan }}</p>
+</section>
+<section aria-label="Kalender mini" style="flex: 1 1 320px; min-width: 0; max-width: 420px; padding: 18px; border-radius: 24px; background: #FFFFFF; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<button type="button" onClick="{{ mundur }}" aria-label="Bulan sebelumnya" style="width: 44px; height: 44px; border: 0; border-radius: 99px; background: {{ b.muda }}; color: {{ b.tua }}; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9L11 15"></path></svg></button>
+<h2 aria-live="polite" style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 19px">{{ judulBulan }}</h2>
+<button type="button" onClick="{{ maju }}" aria-label="Bulan berikutnya" style="width: 44px; height: 44px; border: 0; border-radius: 99px; background: {{ b.muda }}; color: {{ b.tua }}; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3L13 9L7 15"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px 0; text-align: center; font-size: 16px">
+<sc-for list="{{ namaHari }}" as="n" hint-placeholder-count="7"><span style="font-size: 14px; font-weight: 600; color: #5C584D; padding: 4px 0">{{ n }}</span></sc-for>
+<sc-for list="{{ kotak }}" as="k" hint-placeholder-count="35">
+<sc-if value="{{ k.ada }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ k.buka }}" aria-label="{{ k.label }}" style="min-height: 44px; border: 0; border-radius: {{ k.radius }}; background: {{ b.warna }}; color: #FFFFFF; font: 700 16px Figtree, 'Segoe UI', sans-serif; cursor: pointer">{{ k.n }}</button></sc-if>
+<sc-if value="{{ k.polos }}" hint-placeholder-val="{{ true }}"><span style="display: grid; place-items: center; min-height: 44px; color: {{ k.warna }}">{{ k.n }}</span></sc-if>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5C584D">Pilih tanggal berwarna untuk melihat detailnya. <a href="Kalender.dc.html" style="font-weight: 600">Buka kalender lengkap</a></p>
+</section>
+</div>
+</div>
+</main>
+<dc-import name="Kaki" hint-size="100%,158px"></dc-import>
+<sc-if value="{{ terbuka }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="judul-detail" tabindex="-1" ref="{{ fokus }}" onKeyDown="{{ tombol }}" style="position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; overflow-y: auto; outline: none">
+<button type="button" tabindex="-1" aria-label="Tutup detail" onClick="{{ tutup }}" style="position: fixed; inset: 0; border: 0; background: rgba(29,31,25,0.6); cursor: pointer"></button>
+<div style="position: relative; width: 100%; max-width: 560px"><dc-import name="DetailProker" acara="{{ terbuka }}" tutup="{{ tutup }}" hint-size="100%,560px"></dc-import></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"enum","options":["kaderisasi","kompetensi-karir","event-komunitas"],"default":"kompetensi-karir"},"$preview":{"width":1280,"height":1762}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { th: null, bl: null, buka: null };
+    this.tutup = () => { this.setState({ buka: null }); if (this.asal) this.asal.focus(); };
+    this.fokus = (el) => { if (el) el.focus({ preventScroll: true }); };
+    this.tombol = (e) => { if (e.key === 'Escape') this.tutup(); };
+  }
+  renderVals() {
+    const P = window.PSDM, S = this.state, b = P.cariBidang(this.props.slug ?? 'kompetensi-karir');
+    const acara = P.acara((p) => p.bidang === b.slug);
+    const buka = (a) => (e) => { this.asal = e.currentTarget; this.setState({ buka: a }); };
+    const dekat = acara.find((a) => a.mulai >= P.hariIni) || acara[0];
+    const [t0, b0] = (dekat ? dekat.mulai : P.hariIni).split('-').map(Number);
+    const th = S.th ?? t0, bl = S.bl ?? b0 - 1;
+    const geser = (n) => () => { const x = new Date(Date.UTC(th, bl + n, 1)); this.setState({ th: x.getUTCFullYear(), bl: x.getUTCMonth() }); };
+    const jadwal = P.proker.filter((p) => p.bidang === b.slug).sort((x, y) => (x.tanggalMulai || '9') < (y.tanggalMulai || '9') ? -1 : 1).map((p) => {
+      const a = acara.find((x) => x.p === p) || { p, b, bidang: b.nama, warna: b.warna, muda: b.muda, tua: b.tua, jam: 'Menyusul', status: P.STATUS[p.status] };
+      const ada = !!p.tanggalMulai;
+      return { nama: p.nama, status: a.status, hari: ada ? a.hari : '–', bulan: ada ? a.bulan : 'Nanti', gaya: ada ? 'solid' : 'dashed', bg: ada ? b.warna : '#FFFFFF', fg: ada ? '#FFFFFF' : b.tua, kapan: P.rentang(p) + (p.jam ? ', ' + P.jam(p) : ''), buka: buka(a) };
+    });
+    const kotak = P.bulan(th, bl, acara).flatMap((w) => w.hari).map((h, i) => {
+      const a = h.titik[0], panjang = a && a.mulai !== a.selesai;
+      const kiri = !panjang || a.mulai === h.key || i % 7 === 0, kanan = !panjang || a.selesai === h.key || i % 7 === 6;
+      return { n: h.n, ada: !!a, polos: !a, warna: h.luar ? '#6E685B' : '#23261F', label: a ? h.n + ', ' + h.titik.map((x) => x.nama).join(', ') : '', buka: a ? buka(a) : undefined, radius: (kiri ? '22px ' : '0 ') + (kanan ? '22px 22px ' : '0 0 ') + (kiri ? '22px' : '0') };
+    });
+    return {
+      b, kabid: P.cariOrang(b.kabid), anggota: P.orang.filter((o) => o.bidang === b.slug && o.id !== b.kabid),
+      tab: P.bidang.map((x) => ({ nama: x.nama, halaman: x.halaman, kini: x === b ? 'page' : undefined, bg: x === b ? '#FFFFFF' : 'transparent', fg: x === b ? b.tua : '#FFFFFF' })),
+      jadwal, kotak, namaHari: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'], judulBulan: P.BULAN[bl] + ' ' + th, mundur: geser(-1), maju: geser(1),
+      catatan: b.slug === 'kompetensi-karir' ? 'Tanggal, jam, dan tempat masih contoh. Jam mengikuti waktu Kairo.' : 'Nama proker, tanggal, dan jam di bidang ini masih contoh. Jam mengikuti waktu Kairo.',
+      terbuka: S.buka, tutup: this.tutup, fokus: this.fokus, tombol: this.tombol,
+    };
+  }
+}
+</script>
+</body>
+</html>

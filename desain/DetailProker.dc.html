@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail proker</title>
+<script src="./support.js"></script>
+<script src="./psdm.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<article style="background: #FFFFFF; color: #23261F; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5; border-radius: 26px; overflow: hidden">
+<div style="background: {{ a.warna }}; color: #FFFFFF; padding: 20px 20px 24px 28px; display: flex; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 auto; min-width: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; font-weight: 600">{{ a.bidang }}</span>
+<h2 id="judul-detail" style="margin: 0; font-family: 'Tenor Sans', Optima, 'Segoe UI', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2">{{ a.p.nama }}</h2>
+</div>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup detail" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 99px; background: rgba(255,255,255,0.18); color: #FFFFFF; display: grid; place-items: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"></path></svg></button>
+</div>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; font-weight: 600">
+<span style="padding: 4px 12px; border-radius: 99px; border: 1px solid #CBBFB0; background: {{ a.status.bg }}; color: {{ a.status.fg }}">{{ a.status.label }}</span>
+<span style="padding: 4px 12px; border-radius: 99px; border: 1px dashed #6E685B; color: #4B4A41">{{ tanda }}</span>
+</div>
+<p style="margin: 0; text-wrap: pretty">{{ a.p.deskripsi }}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px 16px">
+<dt style="color: #5C584D">Tanggal</dt><dd style="margin: 0; font-weight: 600">{{ rentang }}</dd>
+<dt style="color: #5C584D">Jam</dt><dd style="margin: 0; font-weight: 600">{{ a.jam }}</dd>
+<dt style="color: #5C584D">Tempat</dt><dd style="margin: 0; font-weight: 600">{{ tempat }}</dd>
+<dt style="color: #5C584D">PIC</dt><dd style="margin: 0; font-weight: 600">{{ pic }}</dd>
+</dl>
+<sc-if value="{{ adaSesi }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700">Pertemuan</div>
+<sc-for list="{{ sesi }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 12px; border-radius: 8px; background: {{ s.bg }}"><span style="font-weight: 600">{{ s.judul }}</span><span>{{ s.tgl }}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<a href="{{ a.b.halaman }}" style="align-self: flex-start; display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 99px; background: {{ a.warna }}; color: #FFFFFF; font-weight: 600; text-decoration: none">Buka halaman bidang</a>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"acara":{"editor":null},"tutup":{"editor":null},"$preview":{"width":640,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = window.PSDM;
+    const a = this.props.acara ?? P.acara().find((x) => x.p.id === 'skill-lab');
+    const p = a.p;
+    return {
+      a, tutup: this.props.tutup ?? (() => {}), rentang: P.rentang(p), tempat: p.tempat || 'Menyusul',
+      tanda: p.contohNama ? 'Contoh proker' : 'Tanggal contoh',
+      pic: (p.pic || []).map((i) => P.cariOrang(i).nama).join(', '),
+      adaSesi: !!p.sesi, sesi: (p.sesi || []).map((s) => ({ judul: s.judul, tgl: P.tgl(s.tanggal, true), bg: s.tanggal === a.mulai ? a.muda : '#F5EFE6' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gerbang bidang</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<svg viewBox="0 88 196 392" style="display: block; width: 100%; height: auto" aria-hidden="true">
+<defs>
+<path id="lubang" d="M18 480V236C18 184 62 156 98 116C134 156 178 184 178 236V480Z"></path>
+<path id="lubangT" d="M18 480V176C18 124 62 92 98 50C134 92 178 124 178 176V480Z"></path>
+<clipPath id="k1"><use href="#lubang"></use></clipPath>
+<clipPath id="k2"><use href="#lubangT"></use></clipPath>
+<g id="kurma">
+<path d="M-6 0C-4 -40 -2 -80 3 -118L11 -117C9 -80 8 -40 9 0Z" fill="#8A5A35"></path>
+<path d="M3 0C4 -40 5 -80 8 -117L11 -117C9 -80 8 -40 9 0Z" fill="#6B4224"></path>
+<path d="M7 -118C-14 -124 -40 -108 -46 -76C-30 -98 -10 -108 7 -118Z M7 -118C28 -124 54 -108 60 -76C44 -98 24 -108 7 -118Z" fill="#3E4A28"></path>
+<path d="M7 -118C-10 -144 -42 -140 -58 -112C-36 -126 -14 -122 7 -118Z M7 -118C24 -144 56 -140 72 -112C50 -126 28 -122 7 -118Z" fill="#56663A"></path>
+<path d="M7 -118C2 -148 -20 -164 -44 -160C-24 -152 -4 -140 7 -118Z M7 -118C12 -148 34 -164 58 -160C38 -152 18 -140 7 -118Z" fill="#7F8F55"></path>
+<circle cx="0" cy="-110" r="5" fill="#A9502B"></circle><circle cx="8" cy="-106" r="5" fill="#C2693A"></circle><circle cx="15" cy="-111" r="5" fill="#A9502B"></circle>
+</g>
+<g id="lentera">
+<circle cx="0" cy="-3" r="5" fill="none" stroke="#6B2A05" stroke-width="3"></circle>
+<path d="M-15 16L0 2L15 16Z" fill="#7A3617"></path><path d="M-17 16H17V21H-17Z" fill="#6B2A05"></path>
+<path d="M-14 21H14L20 50L12 74H-12L-20 50Z" fill="#F2BC62"></path>
+<path d="M4 21H14L20 50L12 74H4Z" fill="#D08F3C"></path>
+<path d="M-14 21L-20 50L-12 74M14 21L20 50L12 74M0 21V74M-20 50H20" fill="none" stroke="#7A3617" stroke-width="2.5"></path>
+<path d="M-15 74H15V80H-15Z" fill="#6B2A05"></path>
+</g>
+</defs>
+<path d="M0 480V230C0 170 52 140 98 90C144 140 196 170 196 230V480Z" fill="#FFFFFF"></path>
+<use href="#lubang" fill="{{ gelap }}"></use>
+<g clip-path="url(#k1)">
+<use href="#lubang" x="12" fill="{{ langit }}"></use>
+<sc-if value="{{ kaderisasi }}" hint-placeholder-val="{{ true }}"><g>
+<circle cx="70" cy="262" r="25" fill="#F2BC62"></circle>
+<path d="M0 424C60 396 120 404 200 420V480H0Z" fill="#BDC08F"></path>
+<path d="M0 450C70 430 130 440 200 444V480H0Z" fill="#8E985F"></path>
+<use href="#kurma" transform="translate(126 456) scale(1.22)"></use>
+<use href="#kurma" transform="translate(66 462) scale(0.66)"></use>
+<use href="#kurma" transform="translate(40 468) scale(0.3)"></use>
+</g></sc-if>
+<sc-if value="{{ kompetensi }}" hint-placeholder-val="{{ false }}"><g>
+<g transform="translate(100 196) scale(.8)" fill="#E3A548"><rect x="-27" y="-27" width="54" height="54"></rect><rect x="-27" y="-27" width="54" height="54" transform="rotate(45)"></rect><circle r="15" fill="#FFF3D6"></circle></g>
+<path d="M18 480V446H52V408H86V370H120V332H154V294H180V480Z" fill="#7D6A9C"></path>
+<path d="M18 446H52V454H18Z M52 408H86V416H52Z M86 370H120V378H86Z M120 332H154V340H120Z M154 294H180V302H154Z" fill="#BDAECF"></path>
+<g transform="translate(103 370) scale(1.35)">
+<path d="M-13 0L-9 -30Q0 -40 9 -30L13 0Z" fill="#2B2E27"></path><path d="M2 0V-35Q7 -34 9 -30L13 0Z" fill="#1D1F19"></path>
+<circle cx="0" cy="-44" r="8.5" fill="#B87848"></circle>
+<path d="M-15 -52L0 -59L15 -52L0 -45Z" fill="#1D1F19"></path><path d="M13 -52V-42" stroke="#E3A548" stroke-width="2"></path>
+</g>
+</g></sc-if>
+<sc-if value="{{ acara }}" hint-placeholder-val="{{ false }}"><g>
+<path d="M98 110V196M60 110V246M144 110V262" stroke="#6B2A05" stroke-width="2.5"></path>
+<use href="#lentera" transform="translate(98 204) scale(1.35)"></use>
+<use href="#lentera" transform="translate(60 252) scale(0.85)"></use>
+<use href="#lentera" transform="translate(144 268) scale(0.95)"></use>
+<g><circle cx="62" cy="392" r="16" fill="#B87848"></circle><path d="M28 480C28 396 96 396 96 480Z" fill="#2B2E27"></path></g>
+<g><circle cx="146" cy="386" r="16" fill="#8A5A35"></circle><path d="M110 480C110 390 182 390 182 480Z" fill="#56663A"></path></g>
+<g><path d="M82 418C80 388 126 388 124 418L128 440H78Z" fill="#5E4A7D"></path><circle cx="103" cy="412" r="14" fill="#C98F62"></circle><path d="M64 480C64 418 142 418 142 480Z" fill="#7D6A9C"></path></g>
+</g></sc-if>
+</g>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"enum","options":["kaderisasi","kompetensi-karir","event-komunitas"],"default":"kaderisasi"},"$preview":{"width":196,"height":392}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.slug ?? 'kaderisasi';
+    const w = { 'kaderisasi': ['#2A331A', '#F3E2C6'], 'kompetensi-karir': ['#2F2440', '#F0E0D8'], 'event-komunitas': ['#4C200D', '#F8DFC4'] }[s];
+    return { gelap: w[0], langit: w[1], kaderisasi: s === 'kaderisasi', kompetensi: s === 'kompetensi-karir', acara: s === 'event-komunitas' };
+  }
+}
+</script>
+</body>
+</html>
