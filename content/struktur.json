@@ -1,0 +1,165 @@
+[
+  {
+    "id": "fairuz",
+    "nama": "Fairuz Azri Afif Arsyadi",
+    "jabatan": "Direktur",
+    "asalPPI": "PPMI Mesir",
+    "foto": "",
+    "tugas": [
+      "Memimpin dan mengoordinasikan ketiga bidang",
+      "Mengawal dua program unggulan kabinet",
+      "Memantau jadwal dan capaian proker"
+    ],
+    "tugasDraf": true
+  },
+  {
+    "id": "fathan",
+    "nama": "Muhammad Fathan Ravandi",
+    "jabatan": "Kepala Bidang",
+    "bidang": "kaderisasi",
+    "asalPPI": "PPI Maroko",
+    "foto": "",
+    "tugas": [
+      "Menyusun sistem, kurikulum, dan panduan kaderisasi",
+      "Mengelola talent scouting dan talent pool",
+      "Menginternalisasi nilai, visi, misi, dan budaya organisasi"
+    ],
+    "tugasDraf": true
+  },
+  {
+    "id": "najwa",
+    "nama": "Najwa",
+    "jabatan": "Kepala Bidang",
+    "bidang": "kompetensi-karir",
+    "asalPPI": "PPI Yaman",
+    "foto": "",
+    "tugas": [
+      "Mengelola pelatihan hard skill dan soft skill",
+      "Mengelola pusat info kerja dan magang",
+      "Mendampingi karier pasca-studi"
+    ],
+    "tugasDraf": true
+  },
+  {
+    "id": "sabryan",
+    "nama": "Sabryan Hanif Firdaus",
+    "jabatan": "Kepala Bidang",
+    "bidang": "event-komunitas",
+    "asalPPI": "KKMI Libya",
+    "foto": "",
+    "tugas": [
+      "Mengelola acara seremonial dan internal",
+      "Mengadakan pertemuan santai antar pengurus",
+      "Membina komunitas minat, bakat, dan hobi"
+    ],
+    "tugasDraf": true
+  },
+  {
+    "id": "kad-1",
+    "nama": "[Nama anggota 1]",
+    "jabatan": "Anggota",
+    "bidang": "kaderisasi",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "kad-2",
+    "nama": "[Nama anggota 2]",
+    "jabatan": "Anggota",
+    "bidang": "kaderisasi",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "kad-3",
+    "nama": "[Nama anggota 3]",
+    "jabatan": "Anggota",
+    "bidang": "kaderisasi",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "kom-1",
+    "nama": "[Nama anggota 1]",
+    "jabatan": "Anggota",
+    "bidang": "kompetensi-karir",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "kom-2",
+    "nama": "[Nama anggota 2]",
+    "jabatan": "Anggota",
+    "bidang": "kompetensi-karir",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "kom-3",
+    "nama": "[Nama anggota 3]",
+    "jabatan": "Anggota",
+    "bidang": "kompetensi-karir",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "evt-1",
+    "nama": "[Nama anggota 1]",
+    "jabatan": "Anggota",
+    "bidang": "event-komunitas",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "evt-2",
+    "nama": "[Nama anggota 2]",
+    "jabatan": "Anggota",
+    "bidang": "event-komunitas",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  },
+  {
+    "id": "evt-3",
+    "nama": "[Nama anggota 3]",
+    "jabatan": "Anggota",
+    "bidang": "event-komunitas",
+    "asalPPI": "[PPI Negara]",
+    "foto": "",
+    "tugas": [
+      "[Isi tugas pertama]",
+      "[Isi tugas kedua]"
+    ]
+  }
+]

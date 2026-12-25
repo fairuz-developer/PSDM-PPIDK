@@ -1,30 +1,120 @@
 # Website PSDM PPIDK Timtengka
 
-Website Direktorat Kaderisasi dan Pengembangan SDM (PSDM), PPIDK Timtengka, periode 2026/2027.
+Website Direktorat Kaderisasi dan Pengembangan SDM (PSDM), PPIDK Timtengka 2026/2027.
 
-## Status
+Semua isi situs ada di folder `content`. Kamu bisa mengubahnya tanpa menyentuh kode:
 
-Repo ini baru berisi rancangan tampilan di folder `desain/`. Kode website (Next.js, TypeScript, Tailwind CSS) menyusul setelah rancangan dan struktur datanya disetujui.
+| Berkas | Isinya |
+|---|---|
+| `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
+| `content/struktur.json` | Pengurus, foto, dan tugasnya |
+| `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
+| `content/tentang.json` | Visi, misi, fokus, dan program unggulan |
+| `content/situs.json` | Nama, tagline, logo, warna utama, dan kontak |
 
-## Isi folder `desain/`
+Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang belum diisi.
 
-| Berkas | Isi |
-| --- | --- |
-| `Main.dc.html` | Beranda |
-| `Kalender.dc.html` | Kalender PSDM: tampilan bulan dan daftar, saringan per bidang, detail proker |
-| `BidangKaderisasi.dc.html`, `BidangKompetensi.dc.html`, `BidangEvent.dc.html` | Halaman tiap bidang |
-| `Struktur.dc.html` | Bagan pengurus dengan panel tugas dan proker |
-| `Tentang.dc.html` | Visi misi, fokus direktorat, dan program unggulan |
-| `KalenderHP.dc.html`, `BerandaHP.dc.html` | Tampilan di HP |
-| `Kepala`, `Kaki`, `DetailProker`, `Gerbang`, `Lanskap` (`.dc.html`) | Bagian yang dipakai bersama |
-| `psdm.js` | Data contoh: bidang, proker, dan pengurus |
-| `canvas.json` | Susunan bingkai di kanvas |
+## Menjalankan di komputer
 
-Berkas `.dc.html` adalah sumber untuk kanvas desain Claude. Berkas ini tidak tampil benar kalau dibuka langsung di browser karena butuh `support.js` dari kanvas itu.
+1. Pasang [Node.js](https://nodejs.org) versi 20.9 atau lebih baru.
+2. Unduh repo ini, lalu buka terminal di foldernya.
+3. Pasang kebutuhannya. Cukup sekali di awal:
 
-## Data yang masih contoh
+   ```bash
+   npm install
+   ```
 
-- Semua tanggal, jam, dan tempat proker
-- Nama proker di bidang Kaderisasi serta Event dan Komunitas
-- Tagline, deskripsi bidang, dan tugas pengurus (masih draf)
-- Tulisan dalam kurung siku, misalnya `[Nama anggota 1]`, serta logo dan foto
+4. Jalankan situsnya:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Buka http://localhost:3000. Perubahan di folder `content` langsung terlihat di sana.
+
+## Menambah proker
+
+Buka `content/proker.json`, salin satu proker dari `{` sampai `}`, tempel di bawahnya, lalu ubah isinya. Beri koma di antara dua proker.
+
+```json
+{
+  "id": "bedah-buku",
+  "nama": "Bedah Buku Kader",
+  "bidang": "kaderisasi",
+  "deskripsi": "Diskusi buku bulanan untuk kader baru.",
+  "tanggalMulai": "2027-02-19",
+  "tanggalSelesai": "2027-02-19",
+  "jam": "19:00-21:00",
+  "tempat": "Zoom (link di grup)",
+  "status": "rencana",
+  "pic": ["fathan"]
+}
+```
+
+Proker itu langsung muncul di kalender, di halaman bidangnya, dan di kartu pengurus yang menjadi PIC.
+
+- **`id`** harus berbeda dari proker lain. Pakai huruf kecil dan tanda hubung.
+- **`bidang`** diisi `kaderisasi`, `kompetensi-karir`, atau `event-komunitas`.
+- **`tanggalMulai` dan `tanggalSelesai`** ditulis tahun-bulan-tanggal. Kalau tanggalnya belum ada, hapus kedua baris itu beserta `jam`. Proker akan tampil sebagai "Jadwal menyusul" di halaman bidang dan tidak masuk kalender.
+- **`jam`** memakai waktu Kairo dan boleh dihapus. Situs menulis UTC+2 atau UTC+3 sesuai tanggalnya.
+- **`tempat`** boleh berupa tulisan atau link. Situs ini bisa dibuka siapa saja, jadi jangan menaruh link Zoom acara internal.
+- **`status`** diisi `rencana`, `berjalan`, atau `selesai`. Status tidak berubah sendiri.
+- **`pic`** berisi `id` pengurus dari `struktur.json`. Boleh lebih dari satu: `["najwa", "kom-1"]`.
+- **`contoh`** menandai data contoh. Hapus baris ini kalau datanya sudah asli.
+
+Untuk proker dengan beberapa pertemuan, tambahkan `sesi`. Kalender hanya menandai tanggal pertemuannya, bukan seluruh rentangnya:
+
+```json
+"sesi": [
+  { "tanggal": "2027-01-16", "judul": "Pertemuan 1" },
+  { "tanggal": "2027-01-30", "judul": "Pertemuan 2" }
+]
+```
+
+## Menambah pengurus dan tugasnya
+
+Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau salin satu blok pengurus.
+
+```json
+{
+  "id": "nama-panggilan",
+  "nama": "Nama Lengkap",
+  "jabatan": "Anggota",
+  "bidang": "event-komunitas",
+  "asalPPI": "PPI Turki",
+  "foto": "/foto/nama-panggilan.jpg",
+  "tugas": ["Tugas pertama", "Tugas kedua"]
+}
+```
+
+- **Foto:** simpan berkasnya di `public/foto`, lalu tulis `/foto/nama-berkas.jpg`. Kosongkan (`""`) kalau belum ada.
+- **Proker yang dipegang** tidak ditulis di sini. Daftarnya diambil dari `pic` di `proker.json`.
+- **`id`** yang sudah dipakai di `pic` harus ikut diganti di `proker.json` kalau kamu mengubahnya.
+- **`tugasDraf`** menampilkan label "Draf". Hapus baris ini kalau tugasnya sudah final.
+- Harus ada tepat satu `Direktur`, dan tepat satu `Kepala Bidang` di setiap bidang.
+
+## Mengganti logo dan warna
+
+- **Logo:** simpan berkasnya di folder `public`, lalu tulis namanya di `logo` dalam `content/situs.json`, misalnya `/logo.png`.
+- **Warna situs:** ubah `warnaUtama`, `warnaSorotan`, dan `warnaLatar` di `content/situs.json`.
+- **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
+
+## Memeriksa isi
+
+```bash
+npm run cek
+```
+
+Perintah ini mencari koma yang kurang, tanggal yang salah, atau id yang tidak cocok, lalu menyebut berkas dan nomor barisnya. Pemeriksaan yang sama berjalan otomatis setiap kali situs di-deploy. Kalau ada yang salah, deploy berhenti dan situs yang sudah online tidak berubah.
+
+## Deploy ke Vercel
+
+1. Masuk ke [vercel.com](https://vercel.com) dengan akun GitHub.
+2. Pilih **Add New**, lalu **Project**, dan impor repo `PSDM-PPIDK`.
+3. Biarkan semua pengaturan apa adanya, lalu pilih **Deploy**.
+
+Setelah itu, setiap perubahan di cabang `main` otomatis tayang. Kamu juga bisa mengubah isi tanpa komputer: buka berkas di folder `content` lewat GitHub, pilih ikon pensil, ubah isinya, lalu **Commit changes**.
+
+## Catatan
+
+Folder `desain` berisi rancangan tampilan awal. Situs tidak memakainya.

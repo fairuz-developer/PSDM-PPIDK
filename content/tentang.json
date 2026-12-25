@@ -1,0 +1,38 @@
+{
+  "pengantar": "PPIDK Timtengka adalah Perhimpunan Pelajar Indonesia Dunia Kawasan Timur Tengah dan Afrika. Direktorat PSDM mengurus kaderisasi dan pengembangan sumber daya manusianya untuk periode 2026/2027.",
+  "visi": "[Teks resmi visi PPIDK Timtengka]",
+  "misi": [
+    "[Misi pertama]",
+    "[Misi kedua]",
+    "[Misi ketiga]"
+  ],
+  "fokus": [
+    {
+      "judul": "Membina kader",
+      "isi": "Sistem dan kurikulum kaderisasi, talent scouting, serta internalisasi nilai dan budaya organisasi.",
+      "bidang": "kaderisasi"
+    },
+    {
+      "judul": "Membekali keterampilan dan karier",
+      "isi": "Pelatihan hard skill dan soft skill, info kerja dan magang, serta pendampingan karier pasca-studi.",
+      "bidang": "kompetensi-karir"
+    },
+    {
+      "judul": "Merawat kebersamaan",
+      "isi": "Acara seremonial dan internal, pertemuan santai antar pengurus, serta komunitas minat, bakat, dan hobi.",
+      "bidang": "event-komunitas"
+    }
+  ],
+  "programUnggulan": [
+    {
+      "nama": "Timtengka Leadership Academy",
+      "gambar": "/ilustrasi/leadership-academy.svg",
+      "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
+    },
+    {
+      "nama": "Timtengka Alumni Connect",
+      "gambar": "/ilustrasi/alumni-connect.svg",
+      "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
+    }
+  ]
+}

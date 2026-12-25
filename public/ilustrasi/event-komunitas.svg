@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="392" viewBox="0 88 196 392">
+<defs>
+<path id="lubang" d="M18 480V236C18 184 62 156 98 116C134 156 178 184 178 236V480Z"/>
+<clipPath id="k1"><use href="#lubang"/></clipPath>
+<g id="lentera">
+<circle cx="0" cy="-3" r="5" fill="none" stroke="#6B2A05" stroke-width="3"/>
+<path d="M-15 16L0 2L15 16Z" fill="#7A3617"/><path d="M-17 16H17V21H-17Z" fill="#6B2A05"/>
+<path d="M-14 21H14L20 50L12 74H-12L-20 50Z" fill="#F2BC62"/>
+<path d="M4 21H14L20 50L12 74H4Z" fill="#D08F3C"/>
+<path d="M-14 21L-20 50L-12 74M14 21L20 50L12 74M0 21V74M-20 50H20" fill="none" stroke="#7A3617" stroke-width="2.5"/>
+<path d="M-15 74H15V80H-15Z" fill="#6B2A05"/>
+</g>
+</defs>
+<path d="M0 480V230C0 170 52 140 98 90C144 140 196 170 196 230V480Z" fill="#FFFFFF"/>
+<use href="#lubang" fill="#4C200D"/>
+<g clip-path="url(#k1)">
+<use href="#lubang" x="12" fill="#F8DFC4"/>
+
+<path d="M98 110V196M60 110V246M144 110V262" stroke="#6B2A05" stroke-width="2.5"/>
+<use href="#lentera" transform="translate(98 204) scale(1.35)"/>
+<use href="#lentera" transform="translate(60 252) scale(0.85)"/>
+<use href="#lentera" transform="translate(144 268) scale(0.95)"/>
+<g><circle cx="62" cy="392" r="16" fill="#B87848"/><path d="M28 480C28 396 96 396 96 480Z" fill="#2B2E27"/></g>
+<g><circle cx="146" cy="386" r="16" fill="#8A5A35"/><path d="M110 480C110 390 182 390 182 480Z" fill="#56663A"/></g>
+<g><path d="M82 418C80 388 126 388 124 418L128 440H78Z" fill="#5E4A7D"/><circle cx="103" cy="412" r="14" fill="#C98F62"/><path d="M64 480C64 418 142 418 142 480Z" fill="#7D6A9C"/></g>
+
+</g>
+</svg>

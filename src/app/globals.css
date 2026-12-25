@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* Warna utama, sorotan, dan latar diatur di content/situs.json.
+   Warna tiap bidang diatur di content/bidang.json. */
+
+@theme {
+  --radius-panel: 30px;
+  --radius-kartu: 26px;
+  --spacing-tepi: clamp(8px, 1.5vw, 20px);
+  --spacing-isi: clamp(16px, 3vw, 44px);
+
+  --color-panel: #fbf7f1;
+  --color-lembut: #eae2d7;
+  --color-kapas: #f4eee5;
+  --color-tinta: #23261f;
+  --color-redup: #4b4a41;
+  --color-samar: #5c584d;
+  --color-putus: #6e685b;
+  --color-garis: #cbbfb0;
+  --color-garis-muda: #ddd3c6;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
+  --font-judul: var(--font-tenor), Optima, "Segoe UI", sans-serif;
+
+  --color-utama: var(--utama);
+  --color-utama-tua: color-mix(in srgb, var(--utama) 68%, black);
+  --color-sorotan: var(--sorotan);
+  --color-latar: var(--latar);
+
+  --color-aksen: var(--aksen);
+  /* `none` membuat ronanya ikut warna bidang, jadi ungu tetap lavender. Sedikit krem menyatukannya dengan latar. */
+  --color-aksen-muda: color-mix(in srgb, color-mix(in oklch, var(--aksen) 14%, oklch(1 0.012 none)) 80%, #f0e2cc);
+  --color-aksen-tua: color-mix(in srgb, var(--aksen) 72%, black);
+}
+
+@layer base {
+  html {
+    background: var(--latar);
+  }
+  /* Di HP, halaman di belakang jendela detail tidak ikut bergeser. */
+  @media (pointer: coarse) {
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+  body {
+    background: var(--latar);
+    color: var(--color-tinta);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #a9502b;
+    outline-offset: 2px;
+  }
+  .di-gelap :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@utility kaca {
+  background: rgb(251 246 239 / 0.88);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(16px);
+}
+
+@utility tanpa-gulir {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Pemandangan di bagian atas halaman. `.adegan` memuat gambarnya,
+   `.jarak` menyisakan ruang supaya gambar tetap terlihat di antara isi. */
+@layer components {
+  .panggung {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(#e8cba6 60%, #37352a 90%);
+  }
+  .adegan {
+    position: absolute;
+  }
+
+  .panggung-beranda {
+    min-height: 800px;
+    background: linear-gradient(#cdbfb3 50%, #37352a 50%);
+    & .adegan {
+      inset: 0 0 auto;
+      height: 800px;
+    }
+    & .jarak {
+      flex: 1 0 170px;
+    }
+    @media (max-width: 1000px) {
+      & .adegan {
+        top: 380px;
+        height: 620px;
+      }
+      & .jarak {
+        flex-basis: 400px;
+      }
+    }
+    @media (max-width: 700px) {
+      & .adegan {
+        top: 474px;
+        height: 560px;
+      }
+      & .jarak {
+        flex-basis: 388px;
+      }
+    }
+  }
+
+  .panggung-lebar {
+    min-height: 400px;
+    & .adegan {
+      left: 0;
+      bottom: -289px;
+      width: max(139.4%, 1240px);
+      aspect-ratio: 1280 / 760;
+    }
+  }
+  .panggung-tentang {
+    min-height: 620px;
+    & .adegan {
+      inset: 0 0 auto;
+      height: max(100%, 720px);
+    }
+  }
+  .panggung-lebar .jarak,
+  .panggung-tentang .jarak {
+    flex: 1 0 24px;
+  }
+  @media (max-width: 760px) {
+    .panggung-lebar .adegan,
+    .panggung-tentang .adegan {
+      inset: -130px auto auto -200px;
+      width: 1240px;
+      height: 736px;
+    }
+    .panggung-lebar .jarak,
+    .panggung-tentang .jarak {
+      flex-basis: 150px;
+    }
+  }
+}

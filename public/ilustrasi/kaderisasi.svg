@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="392" viewBox="0 88 196 392">
+<defs>
+<path id="lubang" d="M18 480V236C18 184 62 156 98 116C134 156 178 184 178 236V480Z"/>
+<clipPath id="k1"><use href="#lubang"/></clipPath>
+<g id="kurma">
+<path d="M-6 0C-4 -40 -2 -80 3 -118L11 -117C9 -80 8 -40 9 0Z" fill="#8A5A35"/>
+<path d="M3 0C4 -40 5 -80 8 -117L11 -117C9 -80 8 -40 9 0Z" fill="#6B4224"/>
+<path d="M7 -118C-14 -124 -40 -108 -46 -76C-30 -98 -10 -108 7 -118Z M7 -118C28 -124 54 -108 60 -76C44 -98 24 -108 7 -118Z" fill="#3E4A28"/>
+<path d="M7 -118C-10 -144 -42 -140 -58 -112C-36 -126 -14 -122 7 -118Z M7 -118C24 -144 56 -140 72 -112C50 -126 28 -122 7 -118Z" fill="#56663A"/>
+<path d="M7 -118C2 -148 -20 -164 -44 -160C-24 -152 -4 -140 7 -118Z M7 -118C12 -148 34 -164 58 -160C38 -152 18 -140 7 -118Z" fill="#7F8F55"/>
+<circle cx="0" cy="-110" r="5" fill="#A9502B"/><circle cx="8" cy="-106" r="5" fill="#C2693A"/><circle cx="15" cy="-111" r="5" fill="#A9502B"/>
+</g>
+</defs>
+<path d="M0 480V230C0 170 52 140 98 90C144 140 196 170 196 230V480Z" fill="#FFFFFF"/>
+<use href="#lubang" fill="#2A331A"/>
+<g clip-path="url(#k1)">
+<use href="#lubang" x="12" fill="#F3E2C6"/>
+
+<circle cx="70" cy="262" r="25" fill="#F2BC62"/>
+<path d="M0 424C60 396 120 404 200 420V480H0Z" fill="#BDC08F"/>
+<path d="M0 450C70 430 130 440 200 444V480H0Z" fill="#8E985F"/>
+<use href="#kurma" transform="translate(126 456) scale(1.22)"/>
+<use href="#kurma" transform="translate(66 462) scale(0.66)"/>
+<use href="#kurma" transform="translate(40 468) scale(0.3)"/>
+
+</g>
+</svg>
