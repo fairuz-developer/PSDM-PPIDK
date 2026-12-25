@@ -20,9 +20,9 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
   const urut = proker.toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
 
   return (
-    <div className="flex flex-wrap items-start gap-10 rounded-panel bg-aksen-muda p-isi">
+    <div className="panel flex flex-wrap items-start gap-10 bg-aksen-muda p-isi">
       <section aria-labelledby="jadwal" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
-        <h2 id="jadwal" className="mb-1 font-judul text-3xl leading-tight">
+        <h2 id="jadwal" className="mb-1 judul text-3xl leading-tight">
           Jadwal Proker
         </h2>
         {urut.map((p) => (
@@ -30,12 +30,12 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
             key={p.id}
             type="button"
             onClick={() => setDibuka({ proker: p })}
-            className="flex w-full items-center gap-4 rounded-[18px] border border-transparent bg-[#fffdf9] p-3.5 text-left text-base leading-snug hover:border-aksen"
+            className="flex w-full items-center gap-4 rounded-kartu border border-transparent bg-kertas p-3.5 text-left text-base leading-snug hover:border-aksen"
           >
             <span
-              className={`min-h-[58px] w-[60px] flex-none rounded-lg border-2 border-aksen py-2 text-center leading-[1.1] ${p.tanggalMulai ? "bg-aksen text-white" : "border-dashed bg-white text-aksen-tua"}`}
+              className={`min-h-[58px] w-[60px] flex-none rounded-lg border-2 border-aksen py-2 text-center leading-[1.1] ${p.tanggalMulai ? "bg-aksen text-kertas" : "border-dashed bg-kertas text-aksen-tua"}`}
             >
-              <span className="block font-judul text-2xl">{p.tanggalMulai ? angkaHari(p.tanggalMulai) : "–"}</span>
+              <span className="block judul text-2xl">{p.tanggalMulai ? angkaHari(p.tanggalMulai) : "–"}</span>
               <span className="text-sm font-semibold">{p.tanggalMulai ? bulanPendek(p.tanggalMulai) : "Nanti"}</span>
             </span>
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-1.5">
@@ -54,7 +54,7 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
             </span>
           </button>
         ))}
-        {!urut.length && <p className="rounded-xl border border-dashed border-putus p-5 text-redup">Belum ada proker di bidang ini.</p>}
+        {!urut.length && <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada proker di bidang ini.</p>}
         <p className="mt-1 text-base text-redup">{catatan(proker)}Jam mengikuti waktu Kairo.</p>
       </section>
       <KalenderMini proker={proker} hariIni={hariIni} onBuka={setDibuka} />
@@ -79,11 +79,11 @@ function KalenderMini({ proker, hariIni: dariServer, onBuka }: { proker: Proker[
   return (
     <section
       aria-label="Kalender mini"
-      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 rounded-3xl bg-white p-[clamp(12px,1.5vw,18px)]"
+      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 rounded-kartu bg-kertas p-[clamp(12px,1.5vw,18px)]"
     >
       <div className="flex items-center justify-between gap-2">
         <TombolBulan arah="kiri" onClick={() => setBulan(geserBulan(bulan, -1))} className="bg-aksen-muda text-aksen-tua" />
-        <h2 aria-live="polite" className="font-judul text-[19px]">
+        <h2 aria-live="polite" className="judul text-[19px]">
           {namaBulan(bulan)}
         </h2>
         <TombolBulan arah="kanan" onClick={() => setBulan(geserBulan(bulan, 1))} className="bg-aksen-muda text-aksen-tua" />
@@ -115,7 +115,7 @@ function KalenderMini({ proker, hariIni: dariServer, onBuka }: { proker: Proker[
                 type="button"
                 onClick={() => onBuka({ proker: a.proker, tanggal: a.mulai })}
                 aria-label={`${tulisTanggal(h.tanggal)}: ${h.acara.map((x) => x.proker.nama).join(", ")}`}
-                className={`min-h-11 bg-aksen font-bold text-white hover:bg-aksen-tua ${a.mulai === h.tanggal || i === 0 ? "rounded-l-[22px]" : ""} ${a.selesai === h.tanggal || i === 6 ? "rounded-r-[22px]" : ""} ${tandaHariIni}`}
+                className={`min-h-11 bg-aksen font-bold text-kertas hover:bg-aksen-tua ${a.mulai === h.tanggal || i === 0 ? "rounded-l-tombol" : ""} ${a.selesai === h.tanggal || i === 6 ? "rounded-r-tombol" : ""} ${tandaHariIni}`}
               >
                 {angkaHari(h.tanggal)}
               </button>

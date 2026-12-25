@@ -9,12 +9,25 @@ const GAMBAR = {
   toga: "M2 9L12 4L22 9L12 14ZM6 11.5V16C9 19 15 19 18 16V11.5M22 9V15",
   orang:
     "M9 4.6A3.4 3.4 0 1 0 9 11.4A3.4 3.4 0 1 0 9 4.6M2.5 20C2.5 13 15.5 13 15.5 20M15.5 4.9A3.4 3.4 0 0 1 15.5 11.2M18 14.6C20.4 15.4 21.5 17.4 21.5 20",
+  kalender: "M4 6H20V20H4ZM4 10.5H20M8 3.5V7.5M16 3.5V7.5M8 14.5H9M12 14.5H13M16 14.5H17",
+  panji: "M3 21L9.5 9L13 15L15 12L21 21ZM9.5 9V3H15L13.5 5L15 7H9.5",
+  jembatan: "M2 15H22M5 15V19M19 15V19M5 15C5 8 19 8 19 15M9 15V10.6M15 15V10.6M12 15V9.8",
   bintang: "M12 2L15 5H19V9L22 12L19 15V19H15L12 22L9 19H5V15L2 12L5 9V5H9Z",
 };
 
 export type NamaIkon = keyof typeof GAMBAR;
 
-export function Ikon({ nama, ukuran = 20, tebal = 1.8 }: { nama: string; ukuran?: number; tebal?: number }) {
+export function Ikon({
+  nama,
+  ukuran = 20,
+  tebal = 1.8,
+  className = "",
+}: {
+  nama: string;
+  ukuran?: number;
+  tebal?: number;
+  className?: string;
+}) {
   return (
     <svg
       width={ukuran}
@@ -26,7 +39,7 @@ export function Ikon({ nama, ukuran = 20, tebal = 1.8 }: { nama: string; ukuran?
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="flex-none"
+      className={`flex-none ${className}`}
     >
       <path d={GAMBAR[nama as NamaIkon] ?? GAMBAR.bintang} />
     </svg>

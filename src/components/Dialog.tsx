@@ -40,12 +40,12 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-kartu bg-white text-tinta backdrop:bg-[rgb(29_31_25/0.6)]"
+      className="m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)]"
     >
-      <div className={`di-gelap flex items-start gap-4 pt-5 pr-5 pb-6 pl-7 text-white ${latar}`}>
+      <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-5 pr-5 pb-6 pl-7 text-kertas ${latar}`}>
         <div className="min-w-0 flex-1 pt-2">
           <p className="text-base font-semibold">{atas}</p>
-          <h2 id="judul-dialog" className="mt-1 font-judul text-[26px] leading-tight">
+          <h2 id="judul-dialog" className="mt-1 judul text-[26px] leading-tight">
             {judul}
           </h2>
           {bawah && <p className="mt-1">{bawah}</p>}
@@ -54,7 +54,7 @@ export function Dialog({
           type="button"
           aria-label="Tutup"
           onClick={() => ref.current?.close()}
-          className="grid size-11 flex-none place-items-center rounded-full bg-white/20 hover:bg-white/30"
+          className="grid size-11 flex-none place-items-center rounded-tombol bg-kertas/20 hover:bg-kertas/30"
         >
           <Ikon nama="tutup" tebal={2.4} />
         </button>

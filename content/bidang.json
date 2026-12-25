@@ -2,9 +2,8 @@
   {
     "slug": "kaderisasi",
     "nama": "Kaderisasi",
-    "warna": "#56663A",
+    "warna": "#5E4223",
     "ikon": "tunas",
-    "gambar": "/ilustrasi/kaderisasi.svg",
     "deskripsi": "Menyusun jalur kaderisasi pelajar Indonesia di Timur Tengah dan Afrika, dari menemukan calon kader sampai menanamkan nilai organisasi.",
     "tupoksi": [
       "Sistem, kurikulum, dan panduan kaderisasi",
@@ -15,9 +14,8 @@
   {
     "slug": "kompetensi-karir",
     "nama": "Pengembangan Kompetensi dan Karir",
-    "warna": "#5E4A7D",
+    "warna": "#8F6810",
     "ikon": "toga",
-    "gambar": "/ilustrasi/kompetensi-karir.svg",
     "deskripsi": "Membekali pelajar dengan keterampilan kerja dan menghubungkan mereka dengan peluang karier selama dan setelah studi.",
     "tupoksi": [
       "Pelatihan hard skill dan soft skill",
@@ -28,9 +26,8 @@
   {
     "slug": "event-komunitas",
     "nama": "Event dan Komunitas",
-    "warna": "#A9502B",
+    "warna": "#A81E22",
     "ikon": "orang",
-    "gambar": "/ilustrasi/event-komunitas.svg",
     "deskripsi": "Merawat kebersamaan pengurus dan pelajar lewat acara, pertemuan santai, dan komunitas sesuai minat.",
     "tupoksi": [
       "Acara seremonial dan internal",

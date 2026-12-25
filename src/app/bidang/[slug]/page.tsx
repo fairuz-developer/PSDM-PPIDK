@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Foto } from "@/components/Foto";
+import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
-import { Kepala } from "@/components/Kepala";
+import { Sudut } from "@/components/Sudut";
 import { anggotaBidang, cariBidang, kepalaBidang, semuaBidang, semuaProker } from "@/lib/konten";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
@@ -26,33 +26,42 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
   const anggota = anggotaBidang(b.slug);
 
   return (
-    <main style={gayaBidang(b)} className="flex flex-col gap-tepi">
-      <section className="overflow-hidden rounded-panel bg-aksen text-white">
-        <Kepala terang />
-        <div className="di-gelap flex flex-wrap items-end justify-between gap-x-14 px-isi">
-          <div id="isi" className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px] self-center pt-3 pb-10">
-            <nav aria-label="Pilih bidang" className="mb-3 flex flex-wrap gap-2">
-              {semuaBidang.map((x) => (
-                <Link
-                  key={x.slug}
-                  href={`/bidang/${x.slug}`}
-                  aria-current={x === b ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded-full border-2 border-white px-4 text-base leading-tight font-semibold ${x === b ? "bg-white text-aksen-tua" : "hover:bg-white/15"}`}
-                >
-                  {x.nama}
-                </Link>
-              ))}
-            </nav>
-            <h1 className="font-judul text-[clamp(34px,4.6vw,58px)] leading-[1.12] tracking-[-0.01em] text-balance">{b.nama}</h1>
-            <p className="max-w-[34em] text-xl text-pretty">{b.deskripsi}</p>
-          </div>
-          {b.gambar && <Image src={b.gambar} alt="" width={180} height={360} preload className="h-[360px] w-[180px] pt-1" />}
+    <main style={gayaBidang(b)} className="flex flex-col gap-6 pb-10">
+      <section id="isi" className="di-gelap beralur relative overflow-hidden bg-utama text-kertas">
+        <Sudut
+          id="bidang"
+          isi="var(--aksen)"
+          className="absolute inset-y-0 right-0 w-[40%] [--dalam:64px] [--ujung:50%] max-md:hidden"
+        >
+          <Ikon
+            nama={b.ikon ?? "bintang"}
+            ukuran={132}
+            tebal={1.2}
+            className="absolute top-1/2 left-[clamp(120px,48%,330px)] -translate-y-1/2 text-kertas"
+          />
+        </Sudut>
+        <div className="relative flex flex-col gap-[18px] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[72px] md:pb-16">
+          <nav aria-label="Pilih bidang" className="mb-3 flex flex-wrap gap-2">
+            {semuaBidang.map((x) => (
+              <Link
+                key={x.slug}
+                href={`/bidang/${x.slug}`}
+                aria-current={x === b ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-tombol border-[1.5px] px-4 text-base leading-tight font-semibold ${x === b ? "border-lembut bg-lembut text-tinta focus-visible:outline-emas!" : "border-emas hover:bg-kertas/12"}`}
+              >
+                {x.nama}
+              </Link>
+            ))}
+          </nav>
+          <h1 className="judul text-[clamp(34px,4.6vw,58px)] leading-[1.12] tracking-[-0.01em] text-balance">{b.nama}</h1>
+          <p className="max-w-[34em] text-xl text-pretty">{b.deskripsi}</p>
         </div>
+        <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
       </section>
 
-      <div className="flex flex-wrap gap-x-16 gap-y-10 rounded-panel bg-panel p-[clamp(20px,3vw,44px)]">
+      <div className="panel flex flex-wrap gap-x-16 gap-y-10 p-[clamp(20px,3vw,44px)]">
         <section aria-labelledby="tupoksi" className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5">
-          <h2 id="tupoksi" className="font-judul text-3xl leading-tight">
+          <h2 id="tupoksi" className="judul text-3xl leading-tight">
             Tupoksi
           </h2>
           <ul>
@@ -68,20 +77,26 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
           </ul>
         </section>
         <section aria-labelledby="pengurus" className="flex min-w-0 flex-[1_1_480px] flex-col gap-3.5">
-          <h2 id="pengurus" className="font-judul text-3xl leading-tight">
+          <h2 id="pengurus" className="judul text-3xl leading-tight">
             Pengurus bidang
           </h2>
-          <Link href="/struktur" className="flex items-center gap-[18px] rounded-3xl bg-aksen-muda p-[18px] hover:brightness-97">
-            <Foto orang={kabid} className="size-[76px] rounded-xl bg-aksen text-white" />
+          <Link
+            href="/struktur"
+            className="flex items-center gap-[18px] rounded-kartu bg-aksen-muda p-[18px] hover:brightness-97"
+          >
+            <Foto orang={kabid} ukuran="h-[98px] w-[84px]" className="bg-aksen text-kertas" />
             <span className="min-w-0">
               <span className="block text-base font-semibold text-aksen-tua">{kabid.jabatan}</span>
-              <span className="block font-judul text-xl leading-snug">{kabid.nama}</span>
+              <span className="block judul text-xl leading-snug">{kabid.nama}</span>
               <span className="block text-redup">{kabid.asalPPI}</span>
             </span>
           </Link>
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(160px,100%),1fr))] gap-3">
             {anggota.map((o) => (
-              <li key={o.id} className={`rounded-xl border p-3.5 text-base ${belumDiisi(o.nama) ? "border-dashed border-putus" : "border-garis bg-white"}`}>
+              <li
+                key={o.id}
+                className={`rounded-tombol border p-3.5 text-base ${belumDiisi(o.nama) ? "border-dashed border-putus" : "border-garis bg-kertas"}`}
+              >
                 <p className="font-semibold">{o.nama}</p>
                 {o.jabatan !== "Anggota" && <p className="text-samar">{o.jabatan}</p>}
                 <p className="text-samar">{o.asalPPI}</p>

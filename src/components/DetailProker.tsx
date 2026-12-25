@@ -41,7 +41,7 @@ export function DetailProker({
       <div className="flex flex-wrap gap-2">
         <LabelStatus status={p.status} />
         {p.contoh && (
-          <span className="rounded-full border border-dashed border-putus px-3 py-0.5 text-[15px] font-semibold text-redup">
+          <span className="rounded-tombol border border-dashed border-putus px-3 py-0.5 text-[15px] font-semibold text-redup">
             {p.contoh === "proker" ? "Contoh proker" : "Tanggal contoh"}
           </span>
         )}
@@ -75,7 +75,7 @@ export function DetailProker({
       {tautanBidang && (
         <Link
           href={`/bidang/${p.bidang.slug}`}
-          className="flex min-h-12 items-center self-start rounded-full bg-aksen px-5 font-semibold text-white hover:bg-aksen-tua"
+          className="flex min-h-12 items-center self-start rounded-tombol bg-aksen px-5 font-semibold text-kertas hover:bg-aksen-tua"
         >
           Buka halaman bidang
         </Link>

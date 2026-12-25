@@ -96,7 +96,11 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 ## Mengganti logo dan warna
 
 - **Logo:** simpan berkasnya di folder `public`, lalu tulis namanya di `logo` dalam `content/situs.json`, misalnya `/logo.png`.
-- **Warna situs:** ubah `warnaUtama`, `warnaSorotan`, dan `warnaLatar` di `content/situs.json`.
+- **Warna situs:** ubah tiga kolom ini di `content/situs.json`. Warna bawaannya mengikuti booklet PPIDK Timtengka 2026/2027.
+  - `warnaUtama`: cokelat tua untuk bilah menu, tombol, blok judul, dan tulisan.
+  - `warnaSorotan`: emas untuk garis dan bingkai foto.
+  - `warnaLatar`: warna pasir di belakang halaman.
+- **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
 
 ## Memeriksa isi

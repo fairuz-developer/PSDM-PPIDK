@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Ikon } from "@/components/Ikon";
 import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
-import { Panggung } from "@/components/Panggung";
+import { Medali } from "@/components/Medali";
+import { JudulBlok } from "@/components/Panggung";
+import { Sudut } from "@/components/Sudut";
 import { susunAcara } from "@/lib/kalender";
 import { kepalaBidang, semuaBidang, semuaProker, situs } from "@/lib/konten";
 import { gayaBidang } from "@/lib/tampilan";
@@ -11,83 +13,70 @@ import { hariIniKairo } from "@/lib/tanggal";
 // Halaman dibuat ulang paling lama sejam sekali, supaya kegiatan terdekat ikut tanggal hari ini.
 export const revalidate = 3600;
 
-function NamaDirektorat() {
-  const { nama, namaDisorot } = situs;
-  if (!namaDisorot) return nama;
-  const [depan, belakang] = nama.split(namaDisorot);
-  return (
-    <>
-      {depan}
-      <span className="text-sorotan">{namaDisorot}</span>
-      {belakang}
-    </>
-  );
-}
-
 export default function Beranda() {
   return (
     <main>
-      <Panggung jenis="beranda">
-        <div className="relative flex gap-9 px-[clamp(12px,2vw,26px)] pt-[clamp(12px,2vw,26px)]">
-          <nav aria-label="Pintasan bidang" className="kaca flex flex-none flex-col gap-1 self-start rounded-full p-2 max-[1000px]:hidden">
-            {semuaBidang.map((b) => (
-              <Link
-                key={b.slug}
-                href={`/bidang/${b.slug}`}
-                aria-label={`Bidang ${b.nama}`}
-                title={b.nama}
-                style={gayaBidang(b)}
-                className="grid size-[52px] place-items-center rounded-full bg-aksen text-white hover:bg-aksen-tua"
-              >
-                <Ikon nama={b.ikon ?? "bintang"} ukuran={24} tebal={1.7} />
-              </Link>
-            ))}
-          </nav>
-          <div id="isi" className="flex min-w-0 flex-[0_1_780px] flex-col items-start gap-[18px] pt-2">
-            <h1 className="font-judul text-[clamp(33px,4.5vw,58px)] leading-[1.12] tracking-[-0.015em] text-balance">
-              <NamaDirektorat />
-            </h1>
-            <p className="max-w-[27em] text-[19px] text-pretty">{situs.tagline}</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-3">
-              <Link
-                href="/kalender"
-                className="flex min-h-[54px] items-center gap-3.5 rounded-full bg-utama px-6 font-semibold text-white hover:bg-utama-tua"
-              >
-                Buka kalender PSDM
-                <Ikon nama="panah" />
-              </Link>
-              <Link href="/struktur" className="kaca flex min-h-[54px] items-center gap-3 rounded-full pr-[22px] pl-1 font-semibold hover:bg-white">
-                <span className="grid size-11 place-items-center rounded-full border-[1.5px] border-tinta">
-                  <Ikon nama="bagan" ukuran={22} tebal={1.7} />
-                </span>
-                Kenali pengurusnya
-              </Link>
-            </div>
+      <section id="isi" className="relative overflow-hidden">
+        <div className="relative z-[1] flex flex-col items-start gap-5 px-pinggir pt-9 md:min-h-[560px] md:max-w-[58%] md:pr-0 md:justify-center md:pt-[76px] md:pb-14">
+          <JudulBlok baris={situs.judulBeranda} className="text-[clamp(33px,4.8vw,66px)] leading-[1.06]" />
+          <p className="max-w-[27em] text-[19px] font-medium text-pretty">{situs.tagline}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/kalender"
+              className="flex min-h-[54px] items-center gap-3.5 rounded-tombol bg-utama px-6 font-semibold text-kertas hover:bg-utama-tua"
+            >
+              Buka kalender PSDM
+              <Ikon nama="panah" />
+            </Link>
+            <Link
+              href="/struktur"
+              className="flex min-h-[54px] items-center gap-3 rounded-tombol border-[1.5px] border-utama bg-panel px-5 font-semibold hover:bg-kertas"
+            >
+              <Ikon nama="bagan" ukuran={22} tebal={1.7} />
+              Kenali pengurusnya
+            </Link>
           </div>
         </div>
-        <div className="jarak" aria-hidden="true" />
-        <div className="relative flex flex-wrap items-stretch gap-3.5 p-[clamp(10px,1.6vw,20px)]">
+        <Sudut
+          id="sampul"
+          className="[--dalam:44px] [--ujung:62%] max-md:relative max-md:ml-auto max-md:h-[300px] max-md:w-[214px] md:absolute md:inset-y-0 md:right-0 md:w-[46%] md:[--dalam:clamp(48px,6.5vw,92px)] md:[--ujung:50%]"
+        >
+          <Image
+            src={situs.logo}
+            alt=""
+            width={300}
+            height={300}
+            preload
+            className="absolute top-(--ujung) left-[72px] size-[132px] -translate-y-1/2 object-contain md:left-[calc(var(--dalam)*2)] md:size-[clamp(180px,23vw,300px)]"
+          />
+        </Sudut>
+      </section>
+
+      <div className="beralur relative bg-perunggu py-[clamp(18px,2.4vw,32px)]">
+        <div className="logam absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+        <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
+        <div className="mx-auto flex w-[min(100%-2*var(--spacing-tepi),1440px)] flex-wrap items-stretch gap-3.5">
           <KegiatanTerdekat acara={susunAcara(semuaProker)} hariIni={hariIniKairo()} />
           <Link
             href="/kalender"
-            className="flex min-h-[150px] flex-[1_1_240px] flex-col justify-between gap-3.5 rounded-kartu bg-utama pt-5 pr-5 pb-[22px] pl-6 text-white hover:bg-utama-tua"
+            className="di-gelap flex min-h-[150px] flex-[1_1_240px] flex-col justify-between gap-3.5 rounded-kartu border border-emas bg-utama pt-5 pr-5 pb-[22px] pl-6 text-kertas hover:bg-utama-tua"
           >
-            <span className="grid size-12 place-items-center self-end rounded-full bg-white text-utama">
+            <span className="grid size-12 place-items-center self-end rounded-tombol bg-lembut text-utama">
               <Ikon nama="serong" />
             </span>
-            <span className="font-judul text-2xl leading-tight">Semua jadwal bidang dalam satu kalender</span>
+            <span className="judul text-2xl leading-tight">Semua jadwal bidang dalam satu kalender</span>
           </Link>
         </div>
-      </Panggung>
+      </div>
 
-      <section aria-labelledby="bidang" className="flex flex-col gap-5 pt-[clamp(24px,3.4vw,44px)] pb-[clamp(8px,1vw,12px)]">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-[clamp(6px,1.6vw,24px)]">
-          <h2 id="bidang" className="font-judul text-[clamp(32px,3.6vw,46px)] leading-tight">
+      <section aria-labelledby="bidang" className="mx-auto flex w-[min(100%-2*var(--spacing-tepi),1440px)] flex-col gap-5 pt-[clamp(28px,3.6vw,52px)] pb-14">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-1">
+          <h2 id="bidang" className="judul text-[clamp(32px,3.6vw,46px)] leading-tight">
             {semuaBidang.length === 3 ? "Tiga bidang" : "Bidang kami"}
           </h2>
           <Link
             href="/tentang"
-            className="flex min-h-12 items-center rounded-full border-[1.5px] border-utama px-[22px] font-semibold hover:bg-white/50"
+            className="flex min-h-12 items-center rounded-tombol border-[1.5px] border-utama px-[22px] font-semibold hover:bg-kertas/50"
           >
             Tentang direktorat
           </Link>
@@ -99,14 +88,14 @@ export default function Beranda() {
               <li key={b.slug} style={gayaBidang(b)} className="flex">
                 <Link
                   href={`/bidang/${b.slug}`}
-                  className="group relative flex w-full flex-col items-center overflow-hidden rounded-panel bg-aksen-muda px-3 pt-[30px] pb-3"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-panel border border-garis bg-panel shadow-[0_10px_30px_rgb(56_38_14/0.16)]"
                 >
-                  <span className="absolute top-[18px] right-[18px] grid size-12 place-items-center rounded-full bg-aksen text-white group-hover:bg-aksen-tua">
+                  <Medali ikon={b.ikon ?? "bintang"} />
+                  <span className="absolute top-3.5 right-3.5 grid size-11 place-items-center rounded-tombol bg-lembut text-utama group-hover:bg-kertas">
                     <Ikon nama="serong" />
                   </span>
-                  {b.gambar && <Image src={b.gambar} alt="" width={178} height={356} className="h-[356px] w-[178px]" />}
-                  <div className="relative -mt-[26px] flex flex-1 flex-col gap-2 self-stretch rounded-[22px] bg-panel px-[22px] pt-5 pb-[22px]">
-                    <h3 className="font-judul text-[27px] leading-[1.15] text-aksen-tua">{b.nama}</h3>
+                  <div className="flex flex-1 flex-col gap-2 border-t-4 border-aksen px-[22px] pt-5 pb-[22px]">
+                    <h3 className="judul text-[27px] leading-[1.15] text-aksen-tua">{b.nama}</h3>
                     <p className="text-base text-redup">{b.deskripsi}</p>
                     <div className="mt-auto border-t border-garis-muda pt-2.5 text-base">
                       <p className="text-redup">{kabid.jabatan}</p>

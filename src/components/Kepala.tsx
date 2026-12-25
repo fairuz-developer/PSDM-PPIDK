@@ -4,38 +4,46 @@ import { semuaBidang, situs } from "@/lib/konten";
 import { Ikon } from "./Ikon";
 import { MenuUtama } from "./MenuUtama";
 
-export function Kepala({ terang = false }: { terang?: boolean }) {
+/** Bilah cokelat bergaris emas dengan logo di label yang menggantung. */
+export function Kepala() {
   return (
-    <header
-      className={`relative flex flex-wrap items-center justify-between gap-x-5 gap-y-3 px-[clamp(12px,2vw,26px)] py-[clamp(12px,1.6vw,20px)] ${terang ? "di-gelap text-white" : ""}`}
-    >
-      <Link href="/" className="flex min-h-12 items-center gap-3">
-        <Image src={situs.logo} alt="" width={46} height={46} loading="eager" className="size-[46px] object-contain" />
-        <span className="flex flex-col leading-tight">
-          <span className="font-bold">{situs.namaPendek}</span>
-          <span className="text-sm">
-            {situs.organisasi} {situs.periode}
+    <header className="di-gelap relative z-10 bg-utama text-kertas">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 110 76" className="absolute top-0 right-0 h-full stroke-emas max-[1140px]:hidden">
+          <path d="M34 78L112 0V78Z" className="fill-utama-tua" strokeWidth="1.5" />
+          <path d="M34 78L112 0V26L60 78Z" className="fill-perunggu" strokeWidth="1.5" />
+        </svg>
+      </div>
+      <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
+      <div className="relative flex flex-wrap items-center gap-x-6 px-pinggir pb-[3px] md:min-h-[76px] md:flex-nowrap min-[1141px]:pr-[max(136px,var(--spacing-pinggir))]">
+        <Link href="/" className="flex items-center gap-4 self-start md:min-h-[73px]">
+          <span className="grid h-[70px] w-[64px] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[112px] md:w-[96px] md:border-b-[7px]">
+            <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[52px] object-contain md:size-[80px]" />
           </span>
-        </span>
-      </Link>
-      <MenuUtama
-        menu={[
-          { nama: "Beranda", href: "/", awalan: "/" },
-          { nama: "Kalender", href: "/kalender", awalan: "/kalender" },
-          { nama: "Bidang", href: `/bidang/${semuaBidang[0].slug}`, awalan: "/bidang" },
-          { nama: "Struktur", href: "/struktur", awalan: "/struktur" },
-          { nama: "Tentang", href: "/tentang", awalan: "/tentang" },
-        ]}
-      />
-      <Link
-        href="/kalender"
-        className="hidden min-h-[54px] items-center gap-3.5 rounded-full bg-utama pr-1.5 pl-[22px] text-base font-semibold text-white min-[761px]:flex"
-      >
-        Lihat jadwal
-        <span className="grid size-[42px] place-items-center rounded-full bg-white text-utama">
-          <Ikon nama="panah" />
-        </span>
-      </Link>
+          <span className="flex flex-col leading-tight">
+            <span className="judul text-lg">{situs.namaPendek}</span>
+            <span className="text-sm text-kertas/85">
+              {situs.organisasi} {situs.periode}
+            </span>
+          </span>
+        </Link>
+        <MenuUtama
+          menu={[
+            { nama: "Beranda", href: "/", awalan: "/" },
+            { nama: "Kalender", href: "/kalender", awalan: "/kalender" },
+            { nama: "Bidang", href: `/bidang/${semuaBidang[0].slug}`, awalan: "/bidang" },
+            { nama: "Struktur", href: "/struktur", awalan: "/struktur" },
+            { nama: "Tentang", href: "/tentang", awalan: "/tentang" },
+          ]}
+        />
+        <Link
+          href="/kalender"
+          className="hidden min-h-11 flex-none items-center gap-2.5 rounded-tombol border-[1.5px] border-emas px-4 text-base font-semibold hover:bg-kertas/10 min-[1000px]:flex"
+        >
+          Lihat jadwal
+          <Ikon nama="panah" ukuran={18} />
+        </Link>
+      </div>
     </header>
   );
 }

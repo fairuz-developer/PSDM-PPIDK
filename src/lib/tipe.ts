@@ -2,8 +2,8 @@ export type Status = "rencana" | "berjalan" | "selesai";
 
 export type Situs = {
   nama: string;
-  /** Bagian dari `nama` yang diberi warna sorotan di Beranda. */
-  namaDisorot?: string;
+  /** `nama` yang dipotong per baris untuk judul besar di Beranda. */
+  judulBeranda: string[];
   namaPendek: string;
   organisasi: string;
   organisasiLengkap: string;
@@ -21,7 +21,7 @@ export type Tentang = {
   visi: string;
   misi: string[];
   fokus: { judul: string; isi: string; bidang: string }[];
-  programUnggulan: { nama: string; gambar?: string; deskripsi: string }[];
+  programUnggulan: { nama: string; ikon?: string; deskripsi: string }[];
 };
 
 export type Bidang = {
@@ -29,7 +29,6 @@ export type Bidang = {
   nama: string;
   warna: string;
   ikon?: string;
-  gambar?: string;
   deskripsi: string;
   tupoksi: string[];
 };

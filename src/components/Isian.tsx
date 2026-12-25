@@ -10,4 +10,4 @@ export function DaftarIsian({ isi, render }: { isi: string[]; render: (teks: str
   return <ol className={`list-decimal pl-6 ${isi.some(belumDiisi) ? `${KOTAK} pl-10` : ""}`}>{isi.map(render)}</ol>;
 }
 
-const KOTAK = "rounded-2xl border-[1.5px] border-dashed border-putus px-4 py-3";
+const KOTAK = "rounded-kartu border-[1.5px] border-dashed border-putus px-4 py-3";

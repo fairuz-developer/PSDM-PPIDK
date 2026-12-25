@@ -14,7 +14,7 @@ export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[
   const adaContoh = terdekat.some((a) => a.proker.contoh);
 
   return (
-    <section aria-labelledby="terdekat" className="kaca flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-kartu px-6 py-5">
+    <section aria-labelledby="terdekat" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-kartu bg-panel px-6 py-5 text-tinta">
       <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-0.5">
         <h2 id="terdekat" className="text-lg font-bold">
           Kegiatan terdekat
@@ -27,7 +27,7 @@ export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[
             <li key={a.kunci} style={gayaBidang(a.proker.bidang)} className="border-t border-garis pt-3.5">
               <button type="button" onClick={() => setDibuka(a)} className="group flex w-full items-start gap-3.5 rounded-lg text-left">
                 <span className="w-[58px] flex-none text-center leading-none">
-                  <span className="block font-judul text-[44px]">{angkaHari(a.mulai)}</span>
+                  <span className="block judul text-[44px]">{angkaHari(a.mulai)}</span>
                   <span className="text-[15px] font-semibold">{bulanPendek(a.mulai)}</span>
                 </span>
                 <span className="flex min-w-0 flex-col gap-[3px] leading-[1.35]">
@@ -37,7 +37,7 @@ export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[
                     {a.proker.jam && `, ${tulisJam(a.proker.jam)}`}
                   </span>
                   <span className="flex items-baseline gap-2 text-[15px] font-semibold text-aksen-tua">
-                    <span className="size-2.5 flex-none rounded-full bg-aksen" />
+                    <span className="size-2.5 flex-none rounded-tombol bg-aksen" />
                     {a.proker.bidang.nama}
                   </span>
                 </span>

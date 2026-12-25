@@ -26,12 +26,12 @@
   "programUnggulan": [
     {
       "nama": "Timtengka Leadership Academy",
-      "gambar": "/ilustrasi/leadership-academy.svg",
+      "ikon": "panji",
       "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
     },
     {
       "nama": "Timtengka Alumni Connect",
-      "gambar": "/ilustrasi/alumni-connect.svg",
+      "ikon": "jembatan",
       "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
     }
   ]

@@ -7,7 +7,8 @@ import { KesalahanJson, bacaJson } from "./baca-json.mjs";
 
 const AKAR = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."));
 const STATUS = ["rencana", "berjalan", "selesai"];
-const IKON = ["tunas", "toga", "orang", "bintang"];
+const IKON = ["tunas", "toga", "orang", "panji", "jembatan", "kalender", "bintang"];
+const KERTAS = "#fcf9f1"; // warna tulisan di atas warna gelap
 
 const masalah = [];
 
@@ -90,7 +91,7 @@ function kontras(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 const warnaGelap = (x, salah) => {
-  if (warna(x, salah) === true && kontras(x, "#ffffff") < 4.5) {
+  if (warna(x, salah) === true && kontras(x, KERTAS) < 4.5) {
     salah(`warna ${x} terlalu muda, jadi tulisan putih di atasnya sulit dibaca. Pilih warna yang lebih gelap.`);
   }
 };
@@ -157,18 +158,24 @@ if (fSitus) {
   periksaBentuk(fSitus.nilai, "", fSitus.lapor, {
     wajib: {
       nama: teks, namaPendek: teks, organisasi: teks, organisasiLengkap: teks, periode: teks, tagline: teks,
-      logo: berkasPublik(), warnaUtama: warnaGelap, warnaLatar: warna,
-      warnaSorotan: (x, salah, d) => {
-        if (warna(x, salah) === true && /^#[0-9a-f]{6}$/i.test(d.warnaLatar) && kontras(x, d.warnaLatar) < 4.5) {
-          salah(`warna ${x} terlalu mirip dengan warnaLatar, jadi sulit dibaca. Pilih warna yang lebih gelap.`);
+      judulBeranda: (x, salah, d) => {
+        daftarTeks(x, salah);
+        if (Array.isArray(x) && adaTeks(d.nama) && x.join(" ") !== d.nama) {
+          salah(`kalau barisnya digabung harus sama dengan kolom "nama": "${d.nama}".`);
         }
       },
+      logo: berkasPublik(), warnaUtama: warnaGelap,
+      warnaLatar: (x, salah, d) => {
+        if (warna(x, salah) === true && /^#[0-9a-f]{6}$/i.test(d.warnaUtama) && kontras(x, d.warnaUtama) < 5.5) {
+          salah(`warna ${x} terlalu dekat dengan warnaUtama, jadi tulisan sulit dibaca. Pilih warna yang lebih terang.`);
+        }
+      },
+      warnaSorotan: warna,
       kontak: (x, salah) => {
         if (!objek(x)) return salah("harus diapit kurung kurawal { }.");
         periksaBentuk(x, "kontak", fSitus.lapor, { wajib: { email: teks, instagram: teks } });
       },
     },
-    opsional: { namaDisorot: (x, salah, d) => String(d.nama).includes(x) || salah('tulisannya harus ada di dalam kolom "nama".') },
   });
 }
 
@@ -181,7 +188,7 @@ if (fTentang) {
     wajib: {
       pengantar: teks, visi: teks, misi: daftarTeks,
       fokus: daftar({ nama: "fokus", wajib: { judul: teks, isi: teks, bidang: slugAda } }),
-      programUnggulan: daftar({ nama: "programUnggulan", wajib: { nama: teks, deskripsi: teks }, opsional: { gambar: berkasPublik("boleh kosong") } }),
+      programUnggulan: daftar({ nama: "programUnggulan", wajib: { nama: teks, deskripsi: teks }, opsional: { ikon: pilihan(IKON) } }),
     },
   });
 }
@@ -192,7 +199,7 @@ bidang.forEach((b, i) =>
       slug: (x, salah) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) || salah('hanya boleh huruf kecil, angka, dan tanda hubung, misalnya "event-komunitas".'),
       nama: teks, warna: warnaGelap, deskripsi: teks, tupoksi: daftarTeks,
     },
-    opsional: { ikon: pilihan(IKON), gambar: berkasPublik("boleh kosong") },
+    opsional: { ikon: pilihan(IKON) },
   }),
 );
 
