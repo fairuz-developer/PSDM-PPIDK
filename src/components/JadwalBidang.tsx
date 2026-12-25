@@ -9,6 +9,7 @@ import {
 import type { Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { DetailProker } from "./DetailProker";
+import { JamSetempat } from "./JamSetempat";
 import { LabelStatus } from "./LabelStatus";
 import { TombolBulan } from "./TombolBulan";
 
@@ -49,6 +50,7 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
                     </>
                   )}
                 </span>
+                {p.jam && p.tanggalMulai && <JamSetempat jam={p.jam} tanggal={p.tanggalMulai} className="font-semibold text-aksen-tua" />}
               </span>
               <LabelStatus status={p.status} />
             </span>

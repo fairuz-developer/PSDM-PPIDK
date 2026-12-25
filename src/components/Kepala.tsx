@@ -15,15 +15,15 @@ export function Kepala() {
         </svg>
       </div>
       <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
-      <div className="relative flex flex-wrap items-center gap-x-6 px-pinggir pb-[3px] md:min-h-[76px] md:flex-nowrap min-[1141px]:pr-[max(136px,var(--spacing-pinggir))]">
-        <Link href="/" className="flex items-center gap-4 self-start md:min-h-[73px]">
+      <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[76px] md:gap-x-6 min-[1141px]:pr-[max(136px,var(--spacing-pinggir))]">
+        <Link href="/" className="flex min-w-0 items-center gap-3 self-start md:min-h-[73px] md:gap-4">
           <span className="grid h-[70px] w-[64px] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[112px] md:w-[96px] md:border-b-[7px]">
             <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[52px] object-contain md:size-[80px]" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="judul text-lg">{situs.namaPendek}</span>
+            <span className="judul text-lg max-[380px]:text-base">{situs.namaPendek}</span>
             <span className="text-sm text-kertas/85">
-              {situs.organisasi} {situs.periode}
+              {situs.organisasi} <span className="max-[430px]:hidden">{situs.periode}</span>
             </span>
           </span>
         </Link>
@@ -33,12 +33,13 @@ export function Kepala() {
             { nama: "Kalender", href: "/kalender", awalan: "/kalender" },
             { nama: "Bidang", href: `/bidang/${semuaBidang[0].slug}`, awalan: "/bidang" },
             { nama: "Struktur", href: "/struktur", awalan: "/struktur" },
+            { nama: "Dokumentasi", href: "/dokumentasi", awalan: "/dokumentasi" },
             { nama: "Tentang", href: "/tentang", awalan: "/tentang" },
           ]}
         />
         <Link
           href="/kalender"
-          className="hidden min-h-11 flex-none items-center gap-2.5 rounded-tombol border-[1.5px] border-emas px-4 text-base font-semibold hover:bg-kertas/10 min-[1000px]:flex"
+          className="hidden min-h-11 flex-none items-center gap-2.5 rounded-tombol border-[1.5px] border-emas px-4 text-base font-semibold hover:bg-kertas/10 min-[1400px]:flex"
         >
           Lihat jadwal
           <Ikon nama="panah" ukuran={18} />

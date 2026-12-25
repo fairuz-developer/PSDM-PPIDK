@@ -9,6 +9,7 @@ import {
 import type { Acara, Bidang, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { DetailProker } from "./DetailProker";
+import { JamSetempat } from "./JamSetempat";
 import { LabelStatus } from "./LabelStatus";
 import { TombolBulan } from "./TombolBulan";
 
@@ -213,6 +214,7 @@ function Agenda({ judul, acara, onBuka }: { judul: string; acara: Acara[]; onBuk
             <span className="min-w-0 flex-[1_1_240px] text-redup">
               <span className="block">{tulisAntara(a.mulai, a.selesai)}</span>
               <span className="block">{a.proker.jam ? tulisJamKairo(a.proker.jam, a.mulai) : "Tanpa jam tertentu"}</span>
+              {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} className="font-semibold text-tinta" />}
             </span>
             <LabelStatus status={a.proker.status} />
           </span>

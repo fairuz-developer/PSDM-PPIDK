@@ -10,6 +10,7 @@ export function Dialog({
   bawah,
   gaya,
   latar = "bg-aksen",
+  lebar = "max-w-[560px]",
   onTutup,
   children,
 }: {
@@ -18,6 +19,7 @@ export function Dialog({
   bawah?: string;
   gaya?: React.CSSProperties;
   latar?: string;
+  lebar?: string;
   onTutup: () => void;
   children: ReactNode;
 }) {
@@ -40,9 +42,9 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)]"
+      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
     >
-      <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-5 pr-5 pb-6 pl-7 text-kertas ${latar}`}>
+      <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-5 pr-5 pb-6 pl-5 text-kertas sm:pl-7 ${latar}`}>
         <div className="min-w-0 flex-1 pt-2">
           <p className="text-base font-semibold">{atas}</p>
           <h2 id="judul-dialog" className="mt-1 judul text-[26px] leading-tight">
@@ -59,7 +61,7 @@ export function Dialog({
           <Ikon nama="tutup" tebal={2.4} />
         </button>
       </div>
-      <div className="flex flex-col gap-5 px-7 pt-6 pb-7">{children}</div>
+      <div className="flex flex-col gap-5 px-5 pt-6 pb-7 sm:px-7">{children}</div>
     </dialog>
   );
 }

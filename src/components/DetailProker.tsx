@@ -1,11 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { Fragment } from "react";
+import { sudahLewat, tautanGoogle } from "@/lib/simpan";
 import { gayaBidang } from "@/lib/tampilan";
-import { tulisJadwal, tulisJamKairo, tulisTanggal } from "@/lib/tanggal";
+import { hariIniKairo, tulisJadwal, tulisJamKairo, tulisTanggal } from "@/lib/tanggal";
 import type { Proker } from "@/lib/tipe";
 import { Dialog } from "./Dialog";
+import { Ikon } from "./Ikon";
+import { JamSetempat } from "./JamSetempat";
 import { LabelStatus } from "./LabelStatus";
+
+const UTAMA = "flex min-h-12 items-center rounded-tombol bg-aksen px-5 font-semibold text-kertas hover:bg-aksen-tua";
+const TOMBOL =
+  "flex min-h-12 items-center gap-2.5 rounded-tombol border-[1.5px] border-aksen px-4 text-base leading-tight font-semibold hover:bg-aksen-muda";
 
 function Tempat({ isi }: { isi?: string }) {
   if (!isi) return "Menyusul";
@@ -31,10 +39,22 @@ export function DetailProker({
 }) {
   const rincian = [
     ["Tanggal", tulisJadwal(p)],
-    ["Jam", p.jam && tanggal ? tulisJamKairo(p.jam, tanggal) : tanggal ? "Tanpa jam tertentu" : "Menyusul"],
+    [
+      "Jam",
+      p.jam && tanggal ? (
+        <Fragment key="jam">
+          {tulisJamKairo(p.jam, tanggal)}
+          <JamSetempat jam={p.jam} tanggal={tanggal} className="text-aksen-tua" />
+        </Fragment>
+      ) : tanggal ? "Tanpa jam tertentu" : "Menyusul",
+    ],
     ["Tempat", <Tempat key="tempat" isi={p.tempat} />],
     ["PIC", p.pic.map((o) => o.nama).join(", ") || "Menyusul"],
   ] as const;
+
+  const hariIni = hariIniKairo();
+  const bisaDisimpan = p.tanggalMulai && !sudahLewat(p, hariIni);
+  const dokumentasi = p.dokumentasi.find((d) => d.tanggal === tanggal) ?? p.dokumentasi[0];
 
   return (
     <Dialog atas={p.bidang.nama} judul={p.nama} gaya={gayaBidang(p.bidang)} onTutup={onTutup}>
@@ -47,7 +67,7 @@ export function DetailProker({
         )}
       </div>
       <p className="text-pretty">{p.deskripsi}</p>
-      <dl className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-2">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 sm:gap-x-5">
         {rincian.map(([nama, isi]) => (
           <div key={nama} className="contents">
             <dt className="text-samar">{nama}</dt>
@@ -63,22 +83,64 @@ export function DetailProker({
               <li
                 key={s.tanggal + i}
                 aria-current={s.tanggal === tanggal ? "date" : undefined}
-                className={`flex flex-wrap justify-between gap-x-4 rounded-lg px-3 py-2 ${s.tanggal === tanggal ? "bg-aksen-muda" : "bg-kapas"}`}
+                className={`flex items-center gap-3 rounded-lg py-1 pr-1 pl-3 ${s.tanggal === tanggal ? "bg-aksen-muda" : "bg-kapas"}`}
               >
-                <span className="font-semibold">{s.judul ?? `Pertemuan ${i + 1}`}</span>
-                <span>{tulisTanggal(s.tanggal, true)}</span>
+                <span className="flex min-h-11 flex-1 flex-wrap items-center justify-between gap-x-4">
+                  <span className="font-semibold">{s.judul ?? `Pertemuan ${i + 1}`}</span>
+                  <span>{tulisTanggal(s.tanggal, true)}</span>
+                </span>
+                {bisaDisimpan && s.tanggal >= hariIni && (
+                  <a
+                    href={tautanGoogle(p, s.tanggal, s.judul ?? `Pertemuan ${i + 1}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Simpan ${s.judul ?? `Pertemuan ${i + 1}`} ke Google Calendar`}
+                    className="grid size-11 flex-none place-items-center rounded-tombol text-aksen-tua hover:bg-kertas"
+                  >
+                    <Ikon nama="simpan" ukuran={22} />
+                  </a>
+                )}
               </li>
             ))}
           </ol>
         </div>
       )}
-      {tautanBidang && (
-        <Link
-          href={`/bidang/${p.bidang.slug}`}
-          className="flex min-h-12 items-center self-start rounded-tombol bg-aksen px-5 font-semibold text-kertas hover:bg-aksen-tua"
-        >
-          Buka halaman bidang
-        </Link>
+      {bisaDisimpan && (
+        <div className="flex flex-col gap-2">
+          <h3 className="font-bold">Simpan ke kalendermu</h3>
+          <div className="flex flex-wrap gap-2.5">
+            {!p.sesi && (
+              <a href={tautanGoogle(p)} target="_blank" rel="noopener noreferrer" className={TOMBOL}>
+                <Ikon nama="simpan" />
+                Google Calendar
+              </a>
+            )}
+            <a href={`/jadwal/${p.id}.ics`} className={TOMBOL}>
+              <Ikon nama="simpan" />
+              {p.sesi ? "iPhone atau lainnya, semua pertemuan" : "iPhone atau lainnya"}
+            </a>
+          </div>
+          {(p.sesi || p.contoh) && (
+            <p className="text-base text-redup">
+              {p.sesi && "Untuk Google Calendar, pilih ikon kalender di tiap pertemuan. "}
+              {p.contoh && "Tanggalnya masih contoh, jadi cek lagi nanti."}
+            </p>
+          )}
+        </div>
+      )}
+      {(tautanBidang || dokumentasi) && (
+        <div className="flex flex-wrap gap-2.5">
+          {dokumentasi && (
+            <Link href={`/dokumentasi#${dokumentasi.jangkar}`} className={UTAMA}>
+              Lihat dokumentasi
+            </Link>
+          )}
+          {tautanBidang && (
+            <Link href={`/bidang/${p.bidang.slug}`} className={dokumentasi ? TOMBOL : UTAMA}>
+              Buka halaman bidang
+            </Link>
+          )}
+        </div>
       )}
     </Dialog>
   );

@@ -69,6 +69,20 @@ export type Pengurus = {
 export type Proker = Omit<DataProker, "bidang" | "pic"> & {
   bidang: Bidang;
   pic: { id: string; nama: string }[];
+  /** Dokumentasi yang sudah ada, untuk tautan ke halaman Dokumentasi. */
+  dokumentasi: { tanggal: string; jangkar: string }[];
+};
+
+export type FotoKegiatan = { berkas: string; keterangan: string };
+
+export type DataDokumentasi = {
+  /** `id` proker di proker.json. */
+  proker: string;
+  /** Tanggal pertemuan yang didokumentasikan. Kalau kosong, dipakai tanggal selesai prokernya. */
+  tanggal?: string;
+  ringkasan: string;
+  foto?: FotoKegiatan[];
+  materi?: { nama: string; tautan: string }[];
 };
 
 /** Satu kotak di kalender. Proker dengan `sesi` menghasilkan beberapa acara. */

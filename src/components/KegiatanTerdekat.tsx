@@ -6,6 +6,7 @@ import { angkaHari, bulanPendek, namaHari, tulisJam } from "@/lib/tanggal";
 import type { Acara } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { DetailProker } from "./DetailProker";
+import { JamSetempat } from "./JamSetempat";
 
 export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[]; hariIni: string }) {
   const hariIni = useHariIni(dariServer);
@@ -36,6 +37,7 @@ export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[
                     {namaHari(a.mulai)}
                     {a.proker.jam && `, ${tulisJam(a.proker.jam)}`}
                   </span>
+                  {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} denganUtc={false} className="text-[15px] font-semibold" />}
                   <span className="flex items-baseline gap-2 text-[15px] font-semibold text-aksen-tua">
                     <span className="size-2.5 flex-none rounded-tombol bg-aksen" />
                     {a.proker.bidang.nama}

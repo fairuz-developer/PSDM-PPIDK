@@ -67,7 +67,7 @@ export function tulisJadwal(p: Pick<Proker, "tanggalMulai" | "tanggalSelesai" | 
 /** "19:00-21:00" menjadi "19.00–21.00". */
 export const tulisJam = (jam: NonNullable<DataProker["jam"]>) => jam.replaceAll(":", ".").replace("-", "–");
 
-const ZONA = "Africa/Cairo";
+export const ZONA = "Africa/Cairo";
 
 /** Tanggal hari ini di Kairo. */
 export function hariIniKairo() {
@@ -78,11 +78,48 @@ export function hariIniKairo() {
 }
 
 /** "UTC+2" atau "UTC+3", karena Mesir memakai waktu musim panas kira-kira akhir April sampai akhir Oktober. */
-export function selisihKairo(tanggal: string) {
-  const bagian = new Intl.DateTimeFormat("en", { timeZone: ZONA, timeZoneName: "shortOffset" })
-    .formatToParts(new Date(`${tanggal}T12:00:00Z`));
-  return bagian.find((b) => b.type === "timeZoneName")?.value.replace("GMT", "UTC") ?? "UTC+2";
+export const selisihKairo = (tanggal: string) => selisihUtc(new Date(`${tanggal}T12:00:00Z`), ZONA);
+
+function selisihUtc(saat: Date, zona: string) {
+  const bagian = new Intl.DateTimeFormat("en", { timeZone: zona, timeZoneName: "shortOffset" }).formatToParts(saat);
+  return bagian.find((b) => b.type === "timeZoneName")!.value.replace(/^GMT(\+0)?$/, "UTC").replace("GMT", "UTC");
 }
 
 /** "19.00–21.00 Kairo (UTC+2)". */
 export const tulisJamKairo = (jam: string, tanggal: string) => `${tulisJam(jam)} Kairo (${selisihKairo(tanggal)})`;
+
+/** Tanggal dan jam di suatu zona waktu: { tanggal: "2027-01-16", jam: "19:00" }. */
+function jamDi(saat: Date, zona: string) {
+  const [tanggal, jam] = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: zona, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+  }).format(saat).split(" ");
+  return { tanggal, jam };
+}
+
+/** Saat yang sebenarnya untuk tanggal dan jam yang ditulis dalam waktu Kairo. */
+function saatKairo(tanggal: string, jam: string) {
+  const tertulis = Date.parse(`${tanggal}T${jam}:00Z`);
+  const geseran = (saat: number) => {
+    const kairo = jamDi(new Date(saat), ZONA);
+    return Date.parse(`${kairo.tanggal}T${kairo.jam}:00Z`) - saat;
+  };
+  return new Date(tertulis - geseran(tertulis - geseran(tertulis)));
+}
+
+/** Jam mulai dan selesai satu acara. Acara yang lewat tengah malam selesai keesokan harinya. */
+export function rentangJam(tanggal: string, jam: string) {
+  const [awal, akhir] = jam.split("-");
+  return {
+    mulai: saatKairo(tanggal, awal),
+    selesai: akhir ? saatKairo(akhir > awal ? tanggal : tambahHari(tanggal, 1), akhir) : null,
+  };
+}
+
+/** "20.00–22.00 di tempatmu (UTC+3)", atau null kalau jamnya sama dengan Kairo. Harinya ikut ditulis kalau berbeda. */
+export function tulisJamSetempat(jam: string, tanggal: string, zona: string, denganUtc = true) {
+  const { mulai, selesai } = rentangJam(tanggal, jam);
+  const awal = jamDi(mulai, zona);
+  if (`${awal.tanggal} ${awal.jam}` === `${tanggal} ${jam.slice(0, 5)}`) return null;
+  const hari = awal.tanggal === tanggal ? "" : `${namaHari(awal.tanggal)}, `;
+  return `${hari}${tulisJam(selesai ? `${awal.jam}-${jamDi(selesai, zona).jam}` : awal.jam)} di tempatmu${denganUtc ? ` (${selisihUtc(mulai, zona)})` : ""}`;
+}

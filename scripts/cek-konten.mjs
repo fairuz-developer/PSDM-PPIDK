@@ -97,6 +97,9 @@ const warnaGelap = (x, salah) => {
 };
 const pilihan = (daftar) => (x, salah) =>
   daftar.includes(x) || salah(`isinya "${x}", padahal harus salah satu dari: ${daftar.join(", ")}.`);
+/** Dipakai sebagai bagian alamat halaman. */
+const kodeAlamat = (misal) => (x, salah) =>
+  /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) || salah(`hanya boleh huruf kecil, angka, dan tanda hubung, misalnya "${misal}".`);
 const tandaBenar = (x, salah) => typeof x === "boolean" || salah("harus true atau false, tanpa tanda kutip.");
 const tanggal = (x, salah) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return salah(`isinya "${x}", padahal harus TAHUN-BULAN-TANGGAL, misalnya "2027-01-16".`);
@@ -120,6 +123,13 @@ const berkasPublik = (boleh) => (x, salah) => {
   }
 };
 
+/** Tautan "https://...", berkas di public/, atau isian sementara dalam kurung siku. */
+const tautanAtauBerkas = (x, salah) => {
+  if (typeof x === "string" && (/^https:\/\/\S+$/.test(x) || /^\[.*\]$/.test(x))) return;
+  if (typeof x === "string" && x.startsWith("/")) return berkasPublik()(x, salah);
+  salah('harus diawali "https://" atau garis miring untuk berkas di folder public, misalnya "/materi/slide.pdf".');
+};
+
 const daftarData = (hasil) => {
   if (!hasil) return [];
   if (Array.isArray(hasil.nilai)) return hasil.nilai;
@@ -141,11 +151,13 @@ const fSitus = muat("situs.json");
 const fTentang = muat("tentang.json");
 const fBidang = muat("bidang.json");
 const fProker = muat("proker.json");
+const fDokumentasi = muat("dokumentasi.json");
 const fStruktur = muat("struktur.json");
 
 const bidang = daftarData(fBidang);
 const proker = daftarData(fProker);
 const pengurus = daftarData(fStruktur);
+const dokumentasi = daftarData(fDokumentasi);
 const slugBidang = fBidang ? cekKembar(bidang, "slug", fBidang.lapor) : new Set();
 const idPengurus = fStruktur ? cekKembar(pengurus, "id", fStruktur.lapor) : new Set();
 if (fProker) cekKembar(proker, "id", fProker.lapor);
@@ -195,7 +207,7 @@ if (fTentang) {
 bidang.forEach((b, i) =>
   periksaBentuk(b, String(i), fBidang.lapor, {
     wajib: {
-      slug: (x, salah) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) || salah('hanya boleh huruf kecil, angka, dan tanda hubung, misalnya "event-komunitas".'),
+      slug: kodeAlamat("event-komunitas"),
       nama: teks, warna: warnaGelap, deskripsi: teks, tupoksi: daftarTeks,
     },
     opsional: { ikon: pilihan(IKON) },
@@ -205,7 +217,7 @@ bidang.forEach((b, i) =>
 proker.forEach((p, i) => {
   const { lapor } = fProker;
   const utuh = periksaBentuk(p, String(i), lapor, {
-    wajib: { id: teks, nama: teks, bidang: slugAda, deskripsi: teks, status: pilihan(STATUS) },
+    wajib: { id: kodeAlamat("bedah-buku"), nama: teks, bidang: slugAda, deskripsi: teks, status: pilihan(STATUS) },
     opsional: {
       tanggalMulai: tanggal, tanggalSelesai: tanggal, jam, tempat: teks,
       pic: (x, salah) => {
@@ -236,6 +248,38 @@ proker.forEach((p, i) => {
   }
 });
 
+const sudahDidokumentasikan = new Set();
+dokumentasi.forEach((d, i) => {
+  const { lapor } = fDokumentasi;
+  const daftar = (kunci, bentuk) => (x, salah) => {
+    if (!Array.isArray(x)) return salah("harus berupa daftar di antara kurung siku [ ].");
+    x.forEach((isi, n) => periksaBentuk(isi, `${i}.${kunci}.${n}`, lapor, { wajib: bentuk }));
+  };
+  const utuh = periksaBentuk(d, String(i), lapor, {
+    wajib: {
+      proker: (x, salah) => {
+        if (fProker && !proker.some((p) => p?.id === x)) salah(`id "${x}" tidak ada di proker.json.`);
+      },
+      ringkasan: teks,
+    },
+    opsional: {
+      tanggal,
+      foto: daftar("foto", { berkas: berkasPublik("boleh kosong"), keterangan: teks }),
+      materi: daftar("materi", { nama: teks, tautan: tautanAtauBerkas }),
+    },
+  });
+  const p = proker.find((x) => x?.id === d?.proker);
+  if (!utuh || !p) return;
+  const akhir = p.tanggalSelesai ?? p.tanggalMulai;
+  if (!akhir) return lapor(`${i}.proker`, `Kolom "proker": "${d.proker}" belum punya tanggal di proker.json.`);
+  if (d.tanggal && (d.tanggal < p.tanggalMulai || d.tanggal > akhir)) {
+    lapor(`${i}.tanggal`, `Kolom "tanggal": ${d.tanggal} berada di luar tanggal proker itu di proker.json.`);
+  }
+  const kunci = `${d.proker} ${d.tanggal ?? akhir}`;
+  if (sudahDidokumentasikan.has(kunci)) lapor(String(i), `Dokumentasi "${d.proker}" untuk tanggal ${d.tanggal ?? akhir} sudah ada. Gabungkan jadi satu.`);
+  sudahDidokumentasikan.add(kunci);
+});
+
 pengurus.forEach((o, i) => {
   const { lapor } = fStruktur;
   const utuh = periksaBentuk(o, String(i), lapor, {
@@ -262,4 +306,4 @@ if (masalah.length) {
   console.error("Perbaiki lalu jalankan lagi. Situs yang sudah online tidak berubah.\n");
   process.exit(1);
 }
-console.log(`Konten aman: ${bidang.length} bidang, ${proker.length} proker, ${pengurus.length} pengurus.`);
+console.log(`Konten aman: ${bidang.length} bidang, ${proker.length} proker, ${pengurus.length} pengurus, ${dokumentasi.length} dokumentasi.`);

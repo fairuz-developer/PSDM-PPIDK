@@ -7,6 +7,7 @@ Semua isi situs ada di folder `content`. Kamu bisa mengubahnya tanpa menyentuh k
 | Berkas | Isinya |
 |---|---|
 | `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
+| `content/dokumentasi.json` | Ringkasan, foto, dan materi dari proker yang sudah berjalan |
 | `content/struktur.json` | Pengurus, foto, dan tugasnya |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
 | `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
@@ -56,11 +57,11 @@ Proker itu langsung muncul di kalender, di halaman bidangnya, dan di kartu pengu
 - **`id`** harus berbeda dari proker lain. Pakai huruf kecil dan tanda hubung.
 - **`bidang`** diisi `kaderisasi`, `kompetensi-karir`, atau `event-komunitas`.
 - **`tanggalMulai` dan `tanggalSelesai`** ditulis tahun-bulan-tanggal. Kalau tanggalnya belum ada, hapus kedua baris itu beserta `jam`. Proker akan tampil sebagai "Jadwal menyusul" di halaman bidang dan tidak masuk kalender.
-- **`jam`** memakai waktu Kairo dan boleh dihapus. Situs menulis UTC+2 atau UTC+3 sesuai tanggalnya.
+- **`jam`** memakai waktu Kairo dan boleh dihapus. Situs menulis UTC+2 atau UTC+3 sesuai tanggalnya, dan menambahkan jam setempat untuk pengunjung di zona waktu lain.
 - **`tempat`** boleh berupa tulisan atau link. Situs ini bisa dibuka siapa saja, jadi jangan menaruh link Zoom acara internal.
 - **`status`** diisi `rencana`, `berjalan`, atau `selesai`. Status tidak berubah sendiri.
 - **`pic`** berisi `id` pengurus dari `struktur.json`. Boleh lebih dari satu: `["najwa", "kom-1"]`.
-- **`contoh`** menandai data contoh. Hapus baris ini kalau datanya sudah asli.
+- **`contoh`** menandai data contoh. Hapus baris ini kalau datanya sudah asli. Selama baris ini ada, acara yang disimpan pengunjung ke kalendernya diberi tanda "(belum pasti)".
 
 Untuk proker dengan beberapa pertemuan, tambahkan `sesi`. Kalender hanya menandai tanggal pertemuannya, bukan seluruh rentangnya:
 
@@ -70,6 +71,34 @@ Untuk proker dengan beberapa pertemuan, tambahkan `sesi`. Kalender hanya menanda
   { "tanggal": "2027-01-30", "judul": "Pertemuan 2" }
 ]
 ```
+
+Tombol "Simpan ke kalendermu" muncul sendiri di setiap proker yang bertanggal dan belum lewat. Kalau `jam` hanya berisi jam mulai, acaranya disimpan dengan lama satu jam. Acara yang sudah disimpan pengunjung tidak ikut berubah kalau kamu mengganti jadwalnya, jadi umumkan perubahannya di grup.
+
+## Menambah dokumentasi
+
+Setelah proker selesai, ubah `status`-nya menjadi `selesai` di `proker.json`, lalu tambahkan satu blok di `content/dokumentasi.json`:
+
+```json
+{
+  "proker": "bedah-buku",
+  "ringkasan": "Diskusi diikuti 25 kader dari enam negara.",
+  "foto": [
+    { "berkas": "/foto/kegiatan/bedah-buku-1.jpg", "keterangan": "Peserta berdiskusi lewat Zoom" }
+  ],
+  "materi": [
+    { "nama": "Slide", "tautan": "https://drive.google.com/..." }
+  ]
+}
+```
+
+- **`proker`** diisi `id` dari `proker.json`. Nama, bidang, dan tanggalnya diambil dari sana.
+- **`tanggal`** ditambahkan kalau prokernya punya beberapa pertemuan, misalnya `"tanggal": "2027-01-30"`. Tulis satu blok untuk tiap pertemuan.
+- **`ringkasan`** boleh lebih dari satu paragraf. Pisahkan paragrafnya dengan `\n\n`.
+- **`foto`** disimpan di `public/foto/kegiatan`. Kecilkan dulu sampai lebarnya sekitar 1600 piksel. `keterangan` wajib diisi karena dibacakan kepada pengunjung tunanetra.
+- **`materi`** berisi link, atau berkas di folder `public`, misalnya `/materi/slide.pdf`.
+- **`foto` dan `materi`** boleh dihapus kalau tidak ada.
+
+Halaman ini dan repo ini bisa dibuka siapa saja. Minta izin peserta sebelum memasang foto mereka, dan pastikan materinya memang boleh dibagikan.
 
 ## Menambah pengurus dan tugasnya
 
