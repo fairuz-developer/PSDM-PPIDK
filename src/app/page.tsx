@@ -39,7 +39,7 @@ export default function Beranda() {
         </div>
         <Sudut
           id="sampul"
-          className="[--dalam:44px] [--ujung:62%] max-md:relative max-md:ml-auto max-md:h-[300px] max-md:w-[214px] md:absolute md:inset-y-0 md:right-0 md:w-[46%] md:[--dalam:clamp(48px,6.5vw,92px)] md:[--ujung:50%]"
+          className="[--dalam:44px] [--ujung:62%] max-md:relative max-md:ml-auto max-md:h-[300px] max-md:w-[214px] min-[680px]:max-md:-mt-[130px] md:absolute md:inset-y-0 md:right-0 md:w-[46%] md:[--dalam:clamp(48px,6.5vw,92px)] md:[--ujung:50%]"
         >
           <Image
             src={situs.logo}
