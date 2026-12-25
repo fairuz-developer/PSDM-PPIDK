@@ -20,11 +20,13 @@
     "asalPPI": "PPI Maroko",
     "foto": "",
     "tugas": [
-      "Menyusun sistem, kurikulum, dan panduan kaderisasi",
-      "Mengelola talent scouting dan talent pool",
-      "Menginternalisasi nilai, visi, misi, dan budaya organisasi"
-    ],
-    "tugasDraf": true
+      "Menyusun sistem, kurikulum dan panduan kaderisasi",
+      "Mengidentifikasi kebutuhan pengembangan kapasitas dan kompetensi kader",
+      "Menyelenggarakan program kaderisasi secara mandiri maupun lintas direktorat",
+      "Melakukan talent scouting dan mengelola talent pool organisasi",
+      "Menginternalisasikan nilai, visi, misi, dan budaya organisasi kepada kader",
+      "Membangun kolaborasi kaderisasi dengan organisasi kemahasiswaan di kawasan Timur Tengah dan Afrika"
+    ]
   },
   {
     "id": "najwa",
@@ -34,11 +36,10 @@
     "asalPPI": "PPI Yaman",
     "foto": "",
     "tugas": [
-      "Mengelola pelatihan hard skill dan soft skill",
-      "Mengelola pusat info kerja dan magang",
-      "Mendampingi karier pasca-studi"
-    ],
-    "tugasDraf": true
+      "Membekali mahasiswa dengan keterampilan praktis (hard skill dan soft skill) yang aplikatif serta relevan dengan perkembangan dunia kerja saat ini",
+      "Menyediakan pusat rujukan informasi peluang kerja, magang, dan kesiapan pra-kerja yang terpercaya dan mudah dijangkau dari seluruh negara kawasan",
+      "Membangun ekosistem pendampingan karier pasca-studi melalui keterlibatan aktif alumni, praktisi, dan mitra profesional"
+    ]
   },
   {
     "id": "sabryan",
@@ -48,11 +49,11 @@
     "asalPPI": "KKMI Libya",
     "foto": "",
     "tugas": [
-      "Mengelola acara seremonial dan internal",
-      "Mengadakan pertemuan santai antar pengurus",
-      "Membina komunitas minat, bakat, dan hobi"
-    ],
-    "tugasDraf": true
+      "Merencanakan dan menyelenggarakan kegiatan seremonial serta acara internal organisasi",
+      "Menginisiasi pertemuan informal atau rekreatif secara berkala untuk mempererat hubungan dan melebur sekat formalitas antar pengurus",
+      "Menciptakan ruang interaksi sosial yang aman, nyaman, inklusif, dan partisipatif",
+      "Membentuk dan mengembangkan komunitas sebagai wadah penyaluran minat, bakat, dan hobi mahasiswa di luar kegiatan akademik"
+    ]
   },
   {
     "id": "kad-1",

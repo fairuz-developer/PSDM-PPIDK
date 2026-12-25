@@ -186,9 +186,8 @@ if (fTentang) {
   };
   periksaBentuk(fTentang.nilai, "", fTentang.lapor, {
     wajib: {
-      pengantar: teks, visi: teks, misi: daftarTeks,
-      fokus: daftar({ nama: "fokus", wajib: { judul: teks, isi: teks, bidang: slugAda } }),
-      programUnggulan: daftar({ nama: "programUnggulan", wajib: { nama: teks, deskripsi: teks }, opsional: { ikon: pilihan(IKON) } }),
+      pengantar: teks, fokus: teks, profil: daftarTeks, visi: teks, misi: daftarTeks,
+      programUnggulan: daftar({ nama: "programUnggulan", wajib: { nama: teks, deskripsi: teks }, opsional: { ikon: pilihan(IKON), fokus: daftarTeks } }),
     },
   });
 }

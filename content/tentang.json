@@ -1,38 +1,43 @@
 {
-  "pengantar": "PPIDK Timtengka adalah Perhimpunan Pelajar Indonesia Dunia Kawasan Timur Tengah dan Afrika. Direktorat PSDM mengurus kaderisasi dan pengembangan sumber daya manusianya untuk periode 2026/2027.",
-  "visi": "[Teks resmi visi PPIDK Timtengka]",
-  "misi": [
-    "[Misi pertama]",
-    "[Misi kedua]",
-    "[Misi ketiga]"
+  "pengantar": "Direktorat Kaderisasi dan Pengembangan Sumber Daya Manusia merupakan direktorat yang berperan sebagai pusat pembentukan kader, pengembangan kompetensi, dan aktualisasi potensi mahasiswa.",
+  "fokus": "Direktorat ini berfokus pada pengembangan sistem kaderisasi, internalisasi nilai organisasi, pembentukan kepemimpinan, dan regenerasi kader, serta peningkatan kompetensi personal, profesional, dan kesiapan karier mahasiswa. Selain itu, direktorat ini berperan dalam memperkuat solidaritas antarpengurus dan mewadahi minat serta bakat mahasiswa melalui kegiatan dan pengembangan komunitas.",
+  "profil": [
+    "Perhimpunan Pelajar Indonesia Dunia Kawasan Timur Tengah dan Afrika (PPIDK Timtengka) merupakan organisasi kawasan yang mewadahi dan menghimpun diaspora pelajar serta mahasiswa Indonesia yang sedang menempuh pendidikan di berbagai negara di kawasan Timur Tengah dan Afrika. PPIDK Timtengka hadir sebagai wadah koordinasi, penyaluran aspirasi, dan pengembangan kapasitas pelajar Indonesia di luar negeri, sekaligus sebagai ruang konsolidasi kontribusi diaspora bagi kepentingan bangsa.",
+    "Dalam menjalankan perannya, PPIDK Timtengka secara konsisten menginisiasi dan menyelenggarakan berbagai kegiatan strategis yang merespons dinamika kawasan dan isu-isu global, mulai dari simposium kawasan, konferensi pelajar, hingga lokakarya tematik lintas negara. Kegiatan-kegiatan tersebut dirancang untuk memperkuat jejaring intelektual, meningkatkan kapasitas kepemimpinan dan keilmuan pelajar, serta mendorong kontribusi nyata diaspora pelajar Indonesia bagi kepentingan nasional dan global.",
+    "PPIDK Timtengka menjadi jembatan yang menghubungkan diaspora pelajar Indonesia yang tersebar di 20 negara."
   ],
-  "fokus": [
-    {
-      "judul": "Membina kader",
-      "isi": "Sistem dan kurikulum kaderisasi, talent scouting, serta internalisasi nilai dan budaya organisasi.",
-      "bidang": "kaderisasi"
-    },
-    {
-      "judul": "Membekali keterampilan dan karier",
-      "isi": "Pelatihan hard skill dan soft skill, info kerja dan magang, serta pendampingan karier pasca-studi.",
-      "bidang": "kompetensi-karir"
-    },
-    {
-      "judul": "Merawat kebersamaan",
-      "isi": "Acara seremonial dan internal, pertemuan santai antar pengurus, serta komunitas minat, bakat, dan hobi.",
-      "bidang": "event-komunitas"
-    }
+  "visi": "Mewujudkan PPIDK Timtengka sebagai organisasi pelajar Indonesia yang unggul, profesional, dan kolaboratif dalam mengembangkan sumber daya manusia, memperkuat tata kelola organisasi, serta membangun jejaring alumni yang berkelanjutan di kawasan Timur Tengah dan Afrika.",
+  "misi": [
+    "Mengembangkan kapasitas kepemimpinan, keorganisasian, dan kompetensi pelajar Indonesia melalui program pembinaan yang terarah dan berkelanjutan.",
+    "Memperkuat sinergi antar-PPI Negara dalam membangun ekosistem organisasi yang profesional, adaptif, dan berorientasi pada pelayanan.",
+    "Mendorong tata kelola organisasi yang efektif, transparan, dan akuntabel melalui penguatan sistem administrasi, koordinasi, dan kolaborasi kawasan.",
+    "Membangun jejaring alumni yang inklusif sebagai mitra strategis dalam mendukung pengembangan kapasitas, karier, serta kontribusi pelajar Indonesia."
   ],
   "programUnggulan": [
     {
       "nama": "Timtengka Leadership Academy",
       "ikon": "panji",
-      "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
+      "deskripsi": "Program pengembangan kepemimpinan dan tata kelola organisasi yang dirancang untuk meningkatkan kapasitas mahasiswa dan pengurus PPI Negara melalui pelatihan, mentoring, forum diskusi, serta pertukaran praktik baik antarorganisasi.",
+      "fokus": [
+        "Leadership Development",
+        "Organizational Management",
+        "Public Policy & Advocacy",
+        "Public Speaking & Communication",
+        "Project Management",
+        "Mentoring Pengurus PPI Negara"
+      ]
     },
     {
       "nama": "Timtengka Alumni Connect",
       "ikon": "jembatan",
-      "deskripsi": "[Penjelasan program: tujuan, peserta, dan bentuk kegiatannya]"
+      "deskripsi": "Program penguatan jejaring alumni sebagai ekosistem kolaborasi yang menghubungkan mahasiswa dengan alumni dalam bidang pengembangan karier, akademik, kepemimpinan, dan pengabdian kepada masyarakat.",
+      "fokus": [
+        "Alumni Mentoring",
+        "Career & Scholarship Sharing",
+        "Professional Networking",
+        "Collaborative Projects",
+        "Alumni Database & Engagement"
+      ]
     }
   ]
 }

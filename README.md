@@ -9,7 +9,7 @@ Semua isi situs ada di folder `content`. Kamu bisa mengubahnya tanpa menyentuh k
 | `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
 | `content/struktur.json` | Pengurus, foto, dan tugasnya |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
-| `content/tentang.json` | Visi, misi, fokus, dan program unggulan |
+| `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
 | `content/situs.json` | Nama, tagline, logo, warna utama, dan kontak |
 
 Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang belum diisi.
@@ -91,6 +91,7 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 - **Proker yang dipegang** tidak ditulis di sini. Daftarnya diambil dari `pic` di `proker.json`.
 - **`id`** yang sudah dipakai di `pic` harus ikut diganti di `proker.json` kalau kamu mengubahnya.
 - **`tugasDraf`** menampilkan label "Draf". Hapus baris ini kalau tugasnya sudah final.
+- Tugas Kepala Bidang diambil dari tupoksi di booklet. Kalau `tupoksi` di `content/bidang.json` berubah, ubah juga `tugas` di sini.
 - Harus ada tepat satu `Direktur`, dan tepat satu `Kepala Bidang` di setiap bidang.
 
 ## Mengganti logo dan warna

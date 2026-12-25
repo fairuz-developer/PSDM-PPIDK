@@ -17,11 +17,14 @@ export type Situs = {
 };
 
 export type Tentang = {
+  /** Paragraf pertama dan kedua dari deskripsi direktorat. */
   pengantar: string;
+  fokus: string;
+  /** Profil PPIDK Timtengka, satu isi per paragraf. */
+  profil: string[];
   visi: string;
   misi: string[];
-  fokus: { judul: string; isi: string; bidang: string }[];
-  programUnggulan: { nama: string; ikon?: string; deskripsi: string }[];
+  programUnggulan: { nama: string; ikon?: string; deskripsi: string; fokus?: string[] }[];
 };
 
 export type Bidang = {

@@ -4,11 +4,14 @@
     "nama": "Kaderisasi",
     "warna": "#5E4223",
     "ikon": "tunas",
-    "deskripsi": "Menyusun jalur kaderisasi pelajar Indonesia di Timur Tengah dan Afrika, dari menemukan calon kader sampai menanamkan nilai organisasi.",
+    "deskripsi": "Menyusun sistem, kurikulum, dan panduan kaderisasi, mengelola talent pool organisasi, serta menginternalisasikan nilai, visi, misi, dan budaya organisasi kepada kader.",
     "tupoksi": [
-      "Sistem, kurikulum, dan panduan kaderisasi",
-      "Talent scouting dan talent pool",
-      "Internalisasi nilai, visi, misi, dan budaya organisasi"
+      "Menyusun sistem, kurikulum dan panduan kaderisasi",
+      "Mengidentifikasi kebutuhan pengembangan kapasitas dan kompetensi kader",
+      "Menyelenggarakan program kaderisasi secara mandiri maupun lintas direktorat",
+      "Melakukan talent scouting dan mengelola talent pool organisasi",
+      "Menginternalisasikan nilai, visi, misi, dan budaya organisasi kepada kader",
+      "Membangun kolaborasi kaderisasi dengan organisasi kemahasiswaan di kawasan Timur Tengah dan Afrika"
     ]
   },
   {
@@ -16,11 +19,11 @@
     "nama": "Pengembangan Kompetensi dan Karir",
     "warna": "#8F6810",
     "ikon": "toga",
-    "deskripsi": "Membekali pelajar dengan keterampilan kerja dan menghubungkan mereka dengan peluang karier selama dan setelah studi.",
+    "deskripsi": "Membekali mahasiswa dengan keterampilan praktis, menyediakan pusat rujukan peluang kerja dan magang, serta membangun ekosistem pendampingan karier pasca-studi.",
     "tupoksi": [
-      "Pelatihan hard skill dan soft skill",
-      "Pusat info kerja dan magang",
-      "Pendampingan karier pasca-studi"
+      "Membekali mahasiswa dengan keterampilan praktis (hard skill dan soft skill) yang aplikatif serta relevan dengan perkembangan dunia kerja saat ini",
+      "Menyediakan pusat rujukan informasi peluang kerja, magang, dan kesiapan pra-kerja yang terpercaya dan mudah dijangkau dari seluruh negara kawasan",
+      "Membangun ekosistem pendampingan karier pasca-studi melalui keterlibatan aktif alumni, praktisi, dan mitra profesional"
     ]
   },
   {
@@ -28,11 +31,12 @@
     "nama": "Event dan Komunitas",
     "warna": "#A81E22",
     "ikon": "orang",
-    "deskripsi": "Merawat kebersamaan pengurus dan pelajar lewat acara, pertemuan santai, dan komunitas sesuai minat.",
+    "deskripsi": "Menyelenggarakan kegiatan seremonial dan acara internal, menciptakan ruang interaksi sosial yang inklusif, serta mengembangkan komunitas minat, bakat, dan hobi mahasiswa.",
     "tupoksi": [
-      "Acara seremonial dan internal",
-      "Pertemuan santai antar pengurus",
-      "Komunitas minat, bakat, dan hobi"
+      "Merencanakan dan menyelenggarakan kegiatan seremonial serta acara internal organisasi",
+      "Menginisiasi pertemuan informal atau rekreatif secara berkala untuk mempererat hubungan dan melebur sekat formalitas antar pengurus",
+      "Menciptakan ruang interaksi sosial yang aman, nyaman, inklusif, dan partisipatif",
+      "Membentuk dan mengembangkan komunitas sebagai wadah penyaluran minat, bakat, dan hobi mahasiswa di luar kegiatan akademik"
     ]
   }
 ]
