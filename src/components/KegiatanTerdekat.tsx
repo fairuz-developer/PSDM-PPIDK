@@ -1,17 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { susunAcara } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import { angkaHari, bulanPendek, namaHari, tulisJam } from "@/lib/tanggal";
-import type { Acara } from "@/lib/tipe";
+import type { Acara, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
+import { useJadwal } from "@/lib/useJadwal";
 import { DetailProker } from "./DetailProker";
 import { JamSetempat } from "./JamSetempat";
 
-export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[]; hariIni: string }) {
+export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: { proker: Proker[]; hariIni: string }) {
+  const { proker } = useJadwal(prokerServer);
   const hariIni = useHariIni(dariServer);
   const [dibuka, setDibuka] = useState<Acara | null>(null);
-  const terdekat = acara.filter((a) => a.mulai >= hariIni).slice(0, 3);
+  const terdekat = susunAcara(proker).filter((a) => a.mulai >= hariIni).slice(0, 3);
   const adaContoh = terdekat.some((a) => a.proker.contoh);
 
   return (
@@ -41,6 +44,7 @@ export function KegiatanTerdekat({ acara, hariIni: dariServer }: { acara: Acara[
                   <span className="flex items-baseline gap-2 text-[15px] font-semibold text-aksen-tua">
                     <span className="size-2.5 flex-none rounded-tombol bg-aksen" />
                     {a.proker.bidang.nama}
+                    {a.proker.jenis && `, ${a.proker.jenis.nama.toLowerCase()}`}
                   </span>
                 </span>
               </button>

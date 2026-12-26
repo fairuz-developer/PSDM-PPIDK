@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
+import { adalahDirektur } from "@/lib/asal";
 import { sudahLewat, tautanGoogle } from "@/lib/simpan";
 import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo, tulisJadwal, tulisJamKairo, tulisTanggal } from "@/lib/tanggal";
@@ -29,12 +30,15 @@ export function DetailProker({
   proker: p,
   tanggal = p.tanggalMulai,
   tautanBidang = true,
+  kelola,
   onTutup,
 }: {
   proker: Proker;
   /** Tanggal acara yang diklik, untuk menandai pertemuannya. */
   tanggal?: string;
   tautanBidang?: boolean;
+  /** Tombol pengurus di bagian bawah. */
+  kelola?: ReactNode;
   onTutup: () => void;
 }) {
   const rincian = [
@@ -49,16 +53,20 @@ export function DetailProker({
       ) : tanggal ? "Tanpa jam tertentu" : "Menyusul",
     ],
     ["Tempat", <Tempat key="tempat" isi={p.tempat} />],
-    ["PIC", p.pic.map((o) => o.nama).join(", ") || "Menyusul"],
+    ...(p.dariForm ? [] : [["PIC", p.pic.map((o) => o.nama).join(", ") || "Menyusul"] as const]),
   ] as const;
 
   const hariIni = hariIniKairo();
   const bisaDisimpan = p.tanggalMulai && !sudahLewat(p, hariIni);
+  const keBidang = tautanBidang && !adalahDirektur(p.bidang);
   const dokumentasi = p.dokumentasi.find((d) => d.tanggal === tanggal) ?? p.dokumentasi[0];
 
   return (
     <Dialog atas={p.bidang.nama} judul={p.nama} gaya={gayaBidang(p.bidang)} onTutup={onTutup}>
       <div className="flex flex-wrap gap-2">
+        {p.jenis && (
+          <span className="rounded-tombol bg-aksen-muda px-3 py-0.5 text-[15px] font-semibold text-aksen-tua">{p.jenis.nama}</span>
+        )}
         <LabelStatus status={p.status} />
         {p.contoh && (
           <span className="rounded-tombol border border-dashed border-putus px-3 py-0.5 text-[15px] font-semibold text-redup">
@@ -66,7 +74,7 @@ export function DetailProker({
           </span>
         )}
       </div>
-      <p className="text-pretty">{p.deskripsi}</p>
+      {p.deskripsi && <p className="text-pretty whitespace-pre-line">{p.deskripsi}</p>}
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 sm:gap-x-5">
         {rincian.map(([nama, isi]) => (
           <div key={nama} className="contents">
@@ -128,20 +136,21 @@ export function DetailProker({
           )}
         </div>
       )}
-      {(tautanBidang || dokumentasi) && (
+      {(keBidang || dokumentasi) && (
         <div className="flex flex-wrap gap-2.5">
           {dokumentasi && (
             <Link href={`/dokumentasi#${dokumentasi.jangkar}`} className={UTAMA}>
               Lihat dokumentasi
             </Link>
           )}
-          {tautanBidang && (
+          {keBidang && (
             <Link href={`/bidang/${p.bidang.slug}`} className={dokumentasi ? TOMBOL : UTAMA}>
               Buka halaman bidang
             </Link>
           )}
         </div>
       )}
+      {kelola}
     </Dialog>
   );
 }

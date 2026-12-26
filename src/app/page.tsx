@@ -5,7 +5,7 @@ import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Medali } from "@/components/Medali";
 import { JudulBlok } from "@/components/Panggung";
 import { Sudut } from "@/components/Sudut";
-import { susunAcara } from "@/lib/kalender";
+import { jadwalServer } from "@/lib/jadwal";
 import { kepalaBidang, semuaBidang, semuaProker, situs } from "@/lib/konten";
 import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
@@ -13,7 +13,7 @@ import { hariIniKairo } from "@/lib/tanggal";
 // Halaman dibuat ulang paling lama sejam sekali, supaya kegiatan terdekat ikut tanggal hari ini.
 export const revalidate = 3600;
 
-export default function Beranda() {
+export default async function Beranda() {
   return (
     <main>
       <section id="isi" className="relative overflow-hidden">
@@ -56,7 +56,7 @@ export default function Beranda() {
         <div className="logam absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
         <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
         <div className="mx-auto flex w-[min(100%-2*var(--spacing-tepi),1440px)] flex-wrap items-stretch gap-3.5">
-          <KegiatanTerdekat acara={susunAcara(semuaProker)} hariIni={hariIniKairo()} />
+          <KegiatanTerdekat proker={[...semuaProker, ...(await jadwalServer())]} hariIni={hariIniKairo()} />
           <Link
             href="/kalender"
             className="di-gelap flex min-h-[150px] flex-[1_1_240px] flex-col justify-between gap-3.5 rounded-kartu border border-emas bg-utama pt-5 pr-5 pb-[22px] pl-6 text-kertas hover:bg-utama-tua"

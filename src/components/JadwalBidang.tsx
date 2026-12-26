@@ -8,6 +8,7 @@ import {
 } from "@/lib/tanggal";
 import type { Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
+import { useJadwal } from "@/lib/useJadwal";
 import { DetailProker } from "./DetailProker";
 import { JamSetempat } from "./JamSetempat";
 import { LabelStatus } from "./LabelStatus";
@@ -15,16 +16,18 @@ import { TombolBulan } from "./TombolBulan";
 
 type Dibuka = { proker: Proker; tanggal?: string };
 
-/** Daftar proker satu bidang beserta kalender mininya. */
-export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: string }) {
+/** Daftar proker dan jadwal satu bidang beserta kalender mininya. */
+export function JadwalBidang({ bidang, proker: dariServer, hariIni }: { bidang: string; proker: Proker[]; hariIni: string }) {
+  const proker = useJadwal(dariServer).proker.filter((p) => p.bidang.slug === bidang);
   const [dibuka, setDibuka] = useState<Dibuka | null>(null);
-  const urut = proker.toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
+  // Jadwal pengurus yang sudah lewat cukup dilihat di kalender, supaya daftar ini tidak memanjang.
+  const urut = proker.filter((p) => !p.dariForm || p.status !== "selesai").toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
 
   return (
     <div className="panel flex flex-wrap items-start gap-10 bg-aksen-muda p-isi">
       <section aria-labelledby="jadwal" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
         <h2 id="jadwal" className="mb-1 judul text-3xl leading-tight">
-          Jadwal Proker
+          Jadwal Bidang
         </h2>
         {urut.map((p) => (
           <button
@@ -42,6 +45,7 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-1.5">
               <span className="min-w-0 flex-[1_1_280px]">
                 <span className="block text-lg font-bold">{p.nama}</span>
+                {p.jenis && <span className="block font-semibold text-aksen-tua">{p.jenis.nama}</span>}
                 <span className="block text-redup">
                   {tulisJadwal(p)}
                   {p.jam && (
@@ -56,7 +60,7 @@ export function JadwalBidang({ proker, hariIni }: { proker: Proker[]; hariIni: s
             </span>
           </button>
         ))}
-        {!urut.length && <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada proker di bidang ini.</p>}
+        {!urut.length && <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada jadwal di bidang ini.</p>}
         <p className="mt-1 text-base text-redup">{catatan(proker)}Jam mengikuti waktu Kairo.</p>
       </section>
       <KalenderMini proker={proker} hariIni={hariIni} onBuka={setDibuka} />

@@ -6,6 +6,7 @@ import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
 import { Sudut } from "@/components/Sudut";
 import { anggotaBidang, cariBidang, kepalaBidang, semuaBidang, semuaProker } from "@/lib/konten";
+import { jadwalServer } from "@/lib/jadwal";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
 
@@ -106,7 +107,11 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
         </section>
       </div>
 
-      <JadwalBidang proker={semuaProker.filter((p) => p.bidang.slug === b.slug)} hariIni={hariIniKairo()} />
+      <JadwalBidang
+        bidang={b.slug}
+        proker={[...semuaProker, ...(await jadwalServer())].filter((p) => p.bidang.slug === b.slug)}
+        hariIni={hariIniKairo()}
+      />
     </main>
   );
 }

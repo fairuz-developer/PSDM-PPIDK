@@ -150,16 +150,19 @@ function cekKembar(daftar, kunci, lapor) {
 const fSitus = muat("situs.json");
 const fTentang = muat("tentang.json");
 const fBidang = muat("bidang.json");
+const fJenis = muat("jenis-acara.json");
 const fProker = muat("proker.json");
 const fDokumentasi = muat("dokumentasi.json");
 const fStruktur = muat("struktur.json");
 
 const bidang = daftarData(fBidang);
 const proker = daftarData(fProker);
+const jenisAcara = daftarData(fJenis);
 const pengurus = daftarData(fStruktur);
 const dokumentasi = daftarData(fDokumentasi);
 const slugBidang = fBidang ? cekKembar(bidang, "slug", fBidang.lapor) : new Set();
 const idPengurus = fStruktur ? cekKembar(pengurus, "id", fStruktur.lapor) : new Set();
+const idJenis = fJenis ? cekKembar(jenisAcara, "id", fJenis.lapor) : new Set();
 if (fProker) cekKembar(proker, "id", fProker.lapor);
 
 const slugAda = (x, salah) => {
@@ -182,7 +185,7 @@ if (fSitus) {
           salah(`warna ${x} terlalu dekat dengan warnaUtama, jadi tulisan sulit dibaca. Pilih warna yang lebih terang.`);
         }
       },
-      warnaSorotan: warna,
+      warnaSorotan: warna, warnaDirektur: warnaGelap,
       kontak: (x, salah) => {
         if (!objek(x)) return salah("harus diapit kurung kurawal { }.");
         periksaBentuk(x, "kontak", fSitus.lapor, { wajib: { email: teks, instagram: teks } });
@@ -207,11 +210,18 @@ if (fTentang) {
 bidang.forEach((b, i) =>
   periksaBentuk(b, String(i), fBidang.lapor, {
     wajib: {
-      slug: kodeAlamat("event-komunitas"),
+      slug: (x, salah) => {
+        if (x === "direktur") return salah('"direktur" sudah dipakai untuk jadwal dari Direktur. Pilih slug lain.');
+        kodeAlamat("event-komunitas")(x, salah);
+      },
       nama: teks, warna: warnaGelap, deskripsi: teks, tupoksi: daftarTeks,
     },
     opsional: { ikon: pilihan(IKON) },
   }),
+);
+
+jenisAcara.forEach((j, i) =>
+  periksaBentuk(j, String(i), fJenis.lapor, { wajib: { id: kodeAlamat("bedah-buku"), nama: teks } }),
 );
 
 proker.forEach((p, i) => {
@@ -219,6 +229,9 @@ proker.forEach((p, i) => {
   const utuh = periksaBentuk(p, String(i), lapor, {
     wajib: { id: kodeAlamat("bedah-buku"), nama: teks, bidang: slugAda, deskripsi: teks, status: pilihan(STATUS) },
     opsional: {
+      jenis: (x, salah) => {
+        if (fJenis && !idJenis.has(x)) salah(`jenis "${x}" tidak ada di jenis-acara.json. Pilihannya: ${[...idJenis].join(", ")}.`);
+      },
       tanggalMulai: tanggal, tanggalSelesai: tanggal, jam, tempat: teks,
       pic: (x, salah) => {
         daftarTeks(x, salah);

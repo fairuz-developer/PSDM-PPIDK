@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Ikon } from "./Ikon";
 
-/** Jendela detail. Escape, klik di luar, dan tombol silang menutupnya; fokus kembali ke tombol yang membukanya. */
+/** Jendela detail. Escape, tombol silang, dan (kecuali di formulir) klik di luar menutupnya; fokus kembali ke tombol yang membukanya. */
 export function Dialog({
   atas,
   judul,
@@ -11,6 +11,7 @@ export function Dialog({
   gaya,
   latar = "bg-aksen",
   lebar = "max-w-[560px]",
+  tutupDiLuar = true,
   onTutup,
   children,
 }: {
@@ -20,12 +21,16 @@ export function Dialog({
   gaya?: React.CSSProperties;
   latar?: string;
   lebar?: string;
+  /** Matikan di formulir, supaya isian tidak hilang karena salah sentuh. */
+  tutupDiLuar?: boolean;
   onTutup: () => void;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const idJudul = useId();
 
-  useEffect(() => {
+  // Layout effect, supaya jendela ditutup sebelum dilepas dan fokusnya sempat kembali.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
     return () => dialog?.close();
@@ -34,20 +39,20 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      aria-labelledby="judul-dialog"
+      aria-labelledby={idJudul}
       style={gaya}
       onClose={(e) => {
         if (!e.currentTarget.open) onTutup();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) e.currentTarget.close();
+        if (tutupDiLuar && e.target === e.currentTarget) e.currentTarget.close();
       }}
       className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
     >
       <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-5 pr-5 pb-6 pl-5 text-kertas sm:pl-7 ${latar}`}>
         <div className="min-w-0 flex-1 pt-2">
           <p className="text-base font-semibold">{atas}</p>
-          <h2 id="judul-dialog" className="mt-1 judul text-[26px] leading-tight">
+          <h2 id={idJudul} className="mt-1 judul text-[26px] leading-tight">
             {judul}
           </h2>
           {bawah && <p className="mt-1">{bawah}</p>}

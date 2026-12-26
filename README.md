@@ -2,11 +2,12 @@
 
 Website Direktorat Kaderisasi dan Pengembangan SDM (PSDM), PPIDK Timtengka 2026/2027.
 
-Semua isi situs ada di folder `content`. Kamu bisa mengubahnya tanpa menyentuh kode:
+Jadwal harian ditambahkan langsung di halaman Kalender (lihat [Menambah jadwal lewat website](#menambah-jadwal-lewat-website)). Isi lainnya ada di folder `content`, dan kamu bisa mengubahnya tanpa menyentuh kode:
 
 | Berkas | Isinya |
 |---|---|
 | `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
+| `content/jenis-acara.json` | Pilihan jenis acara, misalnya Rapat atau Seremoni |
 | `content/dokumentasi.json` | Ringkasan, foto, dan materi dari proker yang sudah berjalan |
 | `content/struktur.json` | Pengurus, foto, dan tugasnya |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
@@ -33,7 +34,29 @@ Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang be
 
 5. Buka http://localhost:3000. Perubahan di folder `content` langsung terlihat di sana.
 
+## Menambah jadwal lewat website
+
+1. Buka halaman **Kalender**, lalu pilih **Tambah jadwal**.
+2. Pilih kamu masuk sebagai siapa, lalu tulis kodemu. Browser itu mengingatmu selama 30 hari.
+3. Isi nama acara, asalnya, jenis acara, tanggal, dan jam Kairo, lalu simpan. Jadwalnya langsung tampil untuk semua orang.
+
+Untuk mengubah atau menghapus, buka jadwalnya di kalender, lalu pilih **Ubah** atau **Hapus**. Setiap bidang hanya bisa mengelola jadwalnya sendiri. Direktur bisa mengelola semuanya.
+
+**Kode pengurus.** Direktur membuat kode untuk setiap bidang lewat **Kode pengurus** di halaman Kalender. Kode hanya tampil sekali, jadi salin sebelum ditutup. Kalau kode bocor atau pengurusnya berganti, pilih **Ganti kode**: kode lama langsung tidak berlaku, dan semua yang masuk dengan kode itu harus masuk lagi.
+
+**Kalau Direktur lupa kodenya:** buka proyek "PPIDK PSDM TIMTENGKA" di [Supabase](https://supabase.com/dashboard), pilih **SQL Editor**, lalu jalankan perintah ini. Hasilnya adalah kode baru.
+
+```sql
+select rahasia.ganti_kode('direktur');
+```
+
+**Kalau penyimpanannya terjeda:** paket gratis Supabase menjeda proyek yang sepi selama tujuh hari, dan mengirim email peringatan ke pemilik proyek sebelumnya. Kalau terjadi, buka proyeknya di Supabase, lalu pilih **Resume project**. Jadwalnya tidak hilang.
+
+Jadwal dari sini disimpan di Supabase, bukan di repo ini. Skema dan aturan aksesnya ada di `supabase/migrations`. Jadwal yang ditulis di `proker.json` hanya bisa diubah di berkasnya.
+
 ## Menambah proker
+
+Pakai cara ini untuk program kerja yang punya penanggung jawab, beberapa pertemuan, atau dokumentasi.
 
 Buka `content/proker.json`, salin satu proker dari `{` sampai `}`, tempel di bawahnya, lalu ubah isinya. Beri koma di antara dua proker.
 
@@ -42,6 +65,7 @@ Buka `content/proker.json`, salin satu proker dari `{` sampai `}`, tempel di baw
   "id": "bedah-buku",
   "nama": "Bedah Buku Kader",
   "bidang": "kaderisasi",
+  "jenis": "diskusi",
   "deskripsi": "Diskusi buku bulanan untuk kader baru.",
   "tanggalMulai": "2027-02-19",
   "tanggalSelesai": "2027-02-19",
@@ -52,10 +76,11 @@ Buka `content/proker.json`, salin satu proker dari `{` sampai `}`, tempel di baw
 }
 ```
 
-Proker itu langsung muncul di kalender, di halaman bidangnya, dan di kartu pengurus yang menjadi PIC.
+Setelah situsnya di-deploy, proker itu muncul di kalender, di halaman bidangnya, dan di kartu pengurus yang menjadi PIC.
 
 - **`id`** harus berbeda dari proker lain. Pakai huruf kecil dan tanda hubung.
 - **`bidang`** diisi `kaderisasi`, `kompetensi-karir`, atau `event-komunitas`.
+- **`jenis`** diisi salah satu `id` di `content/jenis-acara.json`, misalnya `diskusi`. Boleh dihapus.
 - **`tanggalMulai` dan `tanggalSelesai`** ditulis tahun-bulan-tanggal. Kalau tanggalnya belum ada, hapus kedua baris itu beserta `jam`. Proker akan tampil sebagai "Jadwal menyusul" di halaman bidang dan tidak masuk kalender.
 - **`jam`** memakai waktu Kairo dan boleh dihapus. Situs menulis UTC+2 atau UTC+3 sesuai tanggalnya, dan menambahkan jam setempat untuk pengunjung di zona waktu lain.
 - **`tempat`** boleh berupa tulisan atau link. Situs ini bisa dibuka siapa saja, jadi jangan menaruh link Zoom acara internal.
@@ -130,8 +155,14 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
   - `warnaUtama`: cokelat tua untuk bilah menu, tombol, blok judul, dan tulisan.
   - `warnaSorotan`: emas untuk garis dan bingkai foto.
   - `warnaLatar`: warna pasir di belakang halaman.
+- **Warna jadwal Direktur:** ubah `warnaDirektur` di `content/situs.json`.
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
+
+## Mengubah jenis acara dan bidang
+
+- **Jenis acara:** ubah atau tambah baris di `content/jenis-acara.json`. `nama` boleh diganti kapan saja. `id` yang sudah dipakai jangan diganti, karena jadwal yang tersimpan memakainya.
+- **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya lewat **Kode pengurus** di halaman Kalender. `slug` bidang yang sudah punya jadwal jangan diganti.
 
 ## Memeriksa isi
 

@@ -4,6 +4,7 @@ import dataProker from "@content/proker.json";
 import dataSitus from "@content/situs.json";
 import dataStruktur from "@content/struktur.json";
 import dataTentang from "@content/tentang.json";
+import { cariJenis } from "./asal";
 import type { Bidang, DataDokumentasi, DataProker, Pengurus, Proker, Situs, Tentang } from "./tipe";
 
 // Bentuk isinya sudah diperiksa scripts/cek-konten.mjs sebelum situs dijalankan atau di-build.
@@ -23,6 +24,7 @@ const dokumentasi = (dataDokumentasi as DataDokumentasi[]).map((d) => {
 export const semuaProker: Proker[] = (dataProker as DataProker[]).map((p) => ({
   ...p,
   bidang: cariBidang(p.bidang)!,
+  jenis: p.jenis ? cariJenis(p.jenis) : undefined,
   pic: (p.pic ?? []).map((id) => ({ id, nama: semuaPengurus.find((o) => o.id === id)!.nama })),
   dokumentasi: dokumentasi.filter((d) => d.proker === p.id).map(({ tanggal, jangkar }) => ({ tanggal, jangkar })),
 }));

@@ -1,0 +1,9 @@
+[
+  { "id": "rapat", "nama": "Rapat" },
+  { "id": "pelatihan", "nama": "Kelas dan pelatihan" },
+  { "id": "diskusi", "nama": "Diskusi dan mentoring" },
+  { "id": "seleksi", "nama": "Pendaftaran dan seleksi" },
+  { "id": "silaturahmi", "nama": "Silaturahmi dan komunitas" },
+  { "id": "seremoni", "nama": "Seremoni" },
+  { "id": "lainnya", "nama": "Lainnya" }
+]

@@ -13,6 +13,8 @@ export type Situs = {
   warnaUtama: string;
   warnaSorotan: string;
   warnaLatar: string;
+  /** Warna jadwal yang dibuat Direktur di kalender. */
+  warnaDirektur: string;
   kontak: { email: string; instagram: string };
 };
 
@@ -36,12 +38,16 @@ export type Bidang = {
   tupoksi: string[];
 };
 
+export type JenisAcara = { id: string; nama: string };
+
 export type Sesi = { tanggal: string; judul?: string };
 
 export type DataProker = {
   id: string;
   nama: string;
   bidang: string;
+  /** `id` di jenis-acara.json. */
+  jenis?: string;
   deskripsi: string;
   tanggalMulai?: string;
   tanggalSelesai?: string;
@@ -66,11 +72,15 @@ export type Pengurus = {
 };
 
 /** Proker yang sudah digabung dengan data bidang dan nama penanggung jawabnya. */
-export type Proker = Omit<DataProker, "bidang" | "pic"> & {
+export type Proker = Omit<DataProker, "bidang" | "pic" | "jenis"> & {
+  /** Asal jadwalnya. Untuk jadwal dari Direktur, isinya "Direktur" dari lib/asal.ts. */
   bidang: Bidang;
+  jenis?: JenisAcara;
   pic: { id: string; nama: string }[];
   /** Dokumentasi yang sudah ada, untuk tautan ke halaman Dokumentasi. */
   dokumentasi: { tanggal: string; jangkar: string }[];
+  /** Ditambahkan pengurus lewat kalender, bukan dari proker.json. */
+  dariForm?: boolean;
 };
 
 export type FotoKegiatan = { berkas: string; keterangan: string };
