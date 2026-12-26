@@ -26,7 +26,7 @@ export function Panggung({ judul, ikon, children }: { judul: string; ikon: strin
       </Sudut>
       <div className="relative flex flex-col gap-5 px-pinggir pt-9 pb-11 md:max-w-[66%] md:pr-0 md:pt-[84px] md:pb-16">
         <JudulBlok baris={[judul]} className="text-[clamp(38px,4.8vw,62px)] leading-[1.04]" />
-        <p className="max-w-[40em] text-[17.5px] font-medium text-pretty">{children}</p>
+        <p className="gerak-[naik] max-w-[40em] [--tunda:200ms] text-[17.5px] font-medium text-pretty">{children}</p>
       </div>
     </section>
   );

@@ -46,7 +46,7 @@ export function GaleriFoto({ foto, judul, gaya }: { foto: FotoKegiatan[]; judul:
       {aktif && dibuka !== null && (
         <Dialog atas={`Foto ${dibuka + 1} dari ${ada.length}`} judul={judul} gaya={gaya} lebar="max-w-[960px]" onTutup={() => setDibuka(null)}>
           <div className="relative h-[min(44dvh,620px)] sm:h-[min(56dvh,620px)]">
-            <Image key={aktif.berkas} src={aktif.berkas} alt={aktif.keterangan} fill sizes="(min-width: 960px) 900px, 100vw" className="object-contain" />
+            <Image key={aktif.berkas} src={aktif.berkas} alt={aktif.keterangan} fill sizes="(min-width: 960px) 900px, 100vw" className="gerak-[pudar] object-contain" />
           </div>
           <p aria-live="polite" className="text-pretty">
             {aktif.keterangan}

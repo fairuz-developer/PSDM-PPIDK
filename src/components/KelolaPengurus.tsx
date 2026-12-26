@@ -91,7 +91,7 @@ export function KelolaPengurus({ sesi }: { sesi: Sesi }) {
   const pesan = (untuk: string) => <PesanGalat>{galat?.untuk === untuk && galat.pesan}</PesanGalat>;
 
   return (
-    <div className="panel flex flex-wrap items-start gap-x-10 gap-y-10 p-[clamp(18px,3vw,44px)]">
+    <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-10 [--tunda:120ms] gap-y-10 p-[clamp(18px,3vw,44px)]">
       <section aria-labelledby="kode-bidang" className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
         <h2 id="kode-bidang" className="judul text-[27px] leading-tight">
           Kode bidang
@@ -217,7 +217,7 @@ export function KelolaPengurus({ sesi }: { sesi: Sesi }) {
 function KodeBaru({ kode, undangan }: { kode: string; undangan?: string }) {
   const [tersalin, setTersalin] = useState(false);
   return (
-    <div role="status" className="flex w-full flex-col gap-2.5 rounded-tombol border-2 border-emas bg-lembut p-4">
+    <div role="status" className="gerak-[naik] flex w-full flex-col gap-2.5 rounded-tombol border-2 border-emas bg-lembut p-4">
       <p className="font-mono text-[clamp(18px,5.6vw,23px)] font-bold break-all select-all">{kode}</p>
       <p className="text-base">Kode ini hanya tampil sekali, jadi salin sekarang.</p>
       <button

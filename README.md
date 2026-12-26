@@ -175,6 +175,8 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
 
+Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
+
 ## Mengubah jenis acara dan bidang
 
 - **Jenis acara:** ubah atau tambah baris di `content/jenis-acara.json`. `nama` boleh diganti kapan saja. `id` yang sudah dipakai jangan diganti, karena jadwal yang tersimpan memakainya.

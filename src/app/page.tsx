@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Ikon } from "@/components/Ikon";
 import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Medali } from "@/components/Medali";
+import { Muncul } from "@/components/Muncul";
 import { JudulBlok } from "@/components/Panggung";
 import { Sudut } from "@/components/Sudut";
 import { TautanPengurus } from "@/components/TautanPengurus";
@@ -14,20 +15,24 @@ import { hariIniKairo } from "@/lib/tanggal";
 // Halaman dibuat ulang paling lama sejam sekali, supaya kegiatan terdekat ikut tanggal hari ini.
 export const revalidate = 3600;
 
+// Panah di dalam tautan ikut bergeser saat tautannya disentuh kursor.
+const GESER = "transition-[translate] duration-300 group-hover:translate-x-1";
+const SERONG = "transition-[translate] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5";
+
 export default async function Beranda() {
   return (
     <main>
       <section id="isi" className="relative overflow-hidden">
         <div className="relative z-[1] flex flex-col items-start gap-5 px-pinggir pt-9 md:min-h-[560px] md:max-w-[58%] md:pr-0 md:justify-center md:pt-[76px] md:pb-14">
           <JudulBlok baris={situs.judulBeranda} className="text-[clamp(33px,4.8vw,66px)] leading-[1.06]" />
-          <p className="max-w-[27em] text-[19px] font-medium text-pretty">{situs.tagline}</p>
-          <div className="flex flex-wrap gap-3">
+          <p className="gerak-[naik] max-w-[27em] [--tunda:200ms] text-[19px] font-medium text-pretty">{situs.tagline}</p>
+          <div className="gerak-[naik] flex flex-wrap gap-3 [--tunda:300ms]">
             <Link
               href="/kalender"
-              className="flex min-h-[54px] items-center gap-3.5 rounded-tombol bg-utama px-6 font-semibold text-kertas hover:bg-utama-tua"
+              className="group flex min-h-[54px] items-center gap-3.5 rounded-tombol bg-utama px-6 font-semibold text-kertas hover:bg-utama-tua"
             >
               Buka kalender PSDM
-              <Ikon nama="panah" />
+              <Ikon nama="panah" className={GESER} />
             </Link>
             <Link
               href="/struktur"
@@ -61,10 +66,10 @@ export default async function Beranda() {
           <KegiatanTerdekat proker={[...semuaProker, ...(await jadwalServer())]} hariIni={hariIniKairo()} />
           <Link
             href="/kalender"
-            className="di-gelap flex min-h-[150px] flex-[1_1_240px] flex-col justify-between gap-3.5 rounded-kartu border border-emas bg-utama pt-5 pr-5 pb-[22px] pl-6 text-kertas hover:bg-utama-tua"
+            className="group di-gelap flex min-h-[150px] flex-[1_1_240px] flex-col justify-between gap-3.5 rounded-kartu border border-emas bg-utama pt-5 pr-5 pb-[22px] pl-6 text-kertas hover:bg-utama-tua"
           >
             <span className="grid size-12 place-items-center self-end rounded-tombol bg-lembut text-utama">
-              <Ikon nama="serong" />
+              <Ikon nama="serong" className={SERONG} />
             </span>
             <span className="judul text-2xl leading-tight">Semua jadwal bidang dalam satu kalender</span>
           </Link>
@@ -72,7 +77,7 @@ export default async function Beranda() {
       </div>
 
       <section aria-labelledby="bidang" className="mx-auto flex w-[min(100%-2*var(--spacing-tepi),1440px)] flex-col gap-5 pt-[clamp(28px,3.6vw,52px)] pb-14">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-1">
+        <Muncul className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-1">
           <h2 id="bidang" className="judul text-[clamp(32px,3.6vw,46px)] leading-tight">
             {semuaBidang.length === 3 ? "Tiga bidang" : "Bidang kami"}
           </h2>
@@ -82,19 +87,19 @@ export default async function Beranda() {
           >
             Tentang direktorat
           </Link>
-        </div>
+        </Muncul>
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-tepi">
           {semuaBidang.map((b) => {
             const kabid = kepalaBidang(b.slug);
             return (
-              <li key={b.slug} style={gayaBidang(b)} className="flex">
+              <Muncul sebagai="li" key={b.slug} style={gayaBidang(b)} className="flex">
                 <Link
                   href={`/bidang/${b.slug}`}
-                  className="group relative flex w-full flex-col overflow-hidden rounded-panel border border-garis bg-panel shadow-[0_10px_30px_rgb(56_38_14/0.16)]"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-panel border border-garis bg-panel shadow-[0_10px_30px_rgb(56_38_14/0.16)] hover:-translate-y-1.5 hover:border-emas"
                 >
                   <Medali ikon={b.ikon ?? "bintang"} />
                   <span className="absolute top-3.5 right-3.5 grid size-11 place-items-center rounded-tombol bg-lembut text-utama group-hover:bg-kertas">
-                    <Ikon nama="serong" />
+                    <Ikon nama="serong" className={SERONG} />
                   </span>
                   <div className="flex flex-1 flex-col gap-2 border-t-4 border-aksen px-[22px] pt-5 pb-[22px]">
                     <h3 className="judul text-[27px] leading-[1.15] text-aksen-tua">{b.nama}</h3>
@@ -107,7 +112,7 @@ export default async function Beranda() {
                     </div>
                   </div>
                 </Link>
-              </li>
+              </Muncul>
             );
           })}
         </ul>

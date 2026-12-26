@@ -17,11 +17,11 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
   const adaKosong = kolom.some((k) => k.anggota.some((o) => belumDiisi(o.nama)));
 
   return (
-    <div className="panel flex flex-col p-[clamp(14px,2.4vw,36px)]">
+    <div className="gerak-[naik] panel flex flex-col p-[clamp(14px,2.4vw,36px)] [--tunda:260ms]">
       <button
         type="button"
         onClick={() => setDibuka({ orang: direktur })}
-        className="flex w-full max-w-[440px] items-center gap-5 self-center rounded-kartu bg-utama p-[18px] text-left leading-snug text-kertas hover:bg-utama-tua max-lg:mb-5"
+        className="flex w-full max-w-[440px] items-center gap-5 self-center rounded-kartu bg-utama p-[18px] text-left leading-snug text-kertas hover:-translate-y-1 hover:bg-utama-tua max-lg:mb-5"
       >
         <Foto orang={direktur} ukuran="h-[114px] w-[96px]" className="bg-perunggu" />
         <span className="min-w-0">
@@ -32,23 +32,26 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
       </button>
 
       <div aria-hidden="true" className="hidden flex-col items-center lg:flex">
-        <div className="h-7 w-[3px] bg-utama" />
-        <div className="h-[3px] bg-utama" style={{ width: `calc((100% + 28px) * ${(n - 1) / n} + 3px)` }} />
+        <div className="gerak-[tarik-turun] h-7 w-[3px] origin-top bg-utama [--lama:0.4s] [--tunda:350ms]" />
+        <div className="gerak-[tarik] h-[3px] bg-utama [--lama:0.6s] [--tunda:430ms]" style={{ width: `calc((100% + 28px) * ${(n - 1) / n} + 3px)` }} />
       </div>
 
       <div
         style={{ "--kolom": n } as CSSProperties}
         className="grid grid-cols-[repeat(auto-fit,minmax(min(310px,100%),1fr))] gap-x-7 lg:grid-cols-[repeat(var(--kolom),minmax(0,1fr))]"
       >
-        {kolom.map(({ bidang, kabid, anggota }) => (
+        {kolom.map(({ bidang, kabid, anggota }, i) => (
           <section key={bidang.slug} aria-label={bidang.nama} style={gayaBidang(bidang)} className="flex flex-col">
-            <div aria-hidden="true" className="hidden h-7 w-[3px] self-center bg-aksen lg:block" />
-            <div className="mb-5 flex flex-1 flex-col gap-3 rounded-kartu bg-aksen-muda p-4">
+            <div aria-hidden="true" className="gerak-[tarik-turun] hidden h-7 w-[3px] origin-top self-center bg-aksen [--lama:0.4s] [--tunda:560ms] lg:block" />
+            <div
+              style={{ "--kolom": i } as CSSProperties}
+              className="gerak-[naik] mb-5 flex flex-1 flex-col gap-3 rounded-kartu bg-aksen-muda p-4 [--tunda:calc(400ms+var(--kolom)*100ms)] lg:[--tunda:calc(600ms+var(--kolom)*100ms)]"
+            >
               <h2 className="flex min-h-[2.5em] items-center judul text-[19px] leading-tight text-aksen-tua">{bidang.nama}</h2>
               <button
                 type="button"
                 onClick={() => setDibuka({ orang: kabid, bidang })}
-                className="flex min-h-[124px] w-full items-center gap-4 rounded-kartu bg-aksen p-3.5 text-left text-base leading-snug text-kertas hover:bg-aksen-tua"
+                className="flex min-h-[124px] w-full items-center gap-4 rounded-kartu bg-aksen p-3.5 text-left text-base leading-snug text-kertas hover:-translate-y-1 hover:bg-aksen-tua"
               >
                 <Foto orang={kabid} ukuran="h-[92px] w-[78px]" className="bg-aksen-tua" />
                 <span className="min-w-0">

@@ -57,63 +57,65 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
           </button>
         ))}
       </div>
-      <Kolom nama={baru ? "Bidang" : "Masuk sebagai"}>
-        <select required {...kolom("asal")} className={ISIAN}>
-          <option value="" disabled>
-            Pilih dulu
-          </option>
-          {semuaAsal
-            .filter((a) => !baru || !adalahDirektur(a))
-            .map((a) => (
-              <option key={a.slug} value={a.slug}>
-                {baru || adalahDirektur(a) ? a.nama : `Bidang ${a.nama}`}
-              </option>
-            ))}
-        </select>
-      </Kolom>
-      {baru && (
-        <Kolom nama="Jabatan">
-          <select required {...kolom("jabatan")} className={ISIAN}>
+      <div key={String(baru)} className="gerak-[naik] flex flex-col gap-5 [--lama:0.5s]">
+        <Kolom nama={baru ? "Bidang" : "Masuk sebagai"}>
+          <select required {...kolom("asal")} className={ISIAN}>
             <option value="" disabled>
               Pilih dulu
             </option>
-            {semuaJabatan.map((j) => (
-              <option key={j.id} value={j.id}>
-                {j.nama}
-              </option>
-            ))}
+            {semuaAsal
+              .filter((a) => !baru || !adalahDirektur(a))
+              .map((a) => (
+                <option key={a.slug} value={a.slug}>
+                  {baru || adalahDirektur(a) ? a.nama : `Bidang ${a.nama}`}
+                </option>
+              ))}
           </select>
         </Kolom>
-      )}
-      {!direktur && (
-        <Kolom nama="Nama" bantuan={baru ? "Dipakai setiap kali masuk. Hanya Direktur yang bisa melihat daftarnya." : "Tulis persis seperti saat mendaftar."}>
-          <input required minLength={3} maxLength={80} autoComplete="username" autoCapitalize="words" spellCheck={false} {...kolom("nama")} className={ISIAN} />
-        </Kolom>
-      )}
-      {baru && (
-        <KolomKode
-          nama="Kode bidang"
-          bantuan="Kode dari Direktur, sebagai tanda bahwa kamu pengurus bidang ini."
-          autoComplete="off"
-          {...kolom("kodeBidang")}
-        />
-      )}
-      {baru ? (
-        <KolomKode
-          nama="Buat kode pribadi"
-          bantuan="Minimal 8 karakter dengan huruf dan angka, tanpa namamu. Kode ini yang kamu pakai untuk masuk dan menambah jadwal."
-          autoComplete="new-password"
-          minLength={8}
-          {...kolom("kode")}
-        />
-      ) : (
-        <KolomKode
-          nama={direktur ? "Kode Direktur" : "Kode pribadi"}
-          bantuan={direktur ? "Kalau lupa, buat kode baru lewat Supabase. Caranya ada di README." : "Kalau lupa, minta Direktur menggantinya."}
-          autoComplete="current-password"
-          {...kolom("kode")}
-        />
-      )}
+        {baru && (
+          <Kolom nama="Jabatan">
+            <select required {...kolom("jabatan")} className={ISIAN}>
+              <option value="" disabled>
+                Pilih dulu
+              </option>
+              {semuaJabatan.map((j) => (
+                <option key={j.id} value={j.id}>
+                  {j.nama}
+                </option>
+              ))}
+            </select>
+          </Kolom>
+        )}
+        {!direktur && (
+          <Kolom nama="Nama" bantuan={baru ? "Dipakai setiap kali masuk. Hanya Direktur yang bisa melihat daftarnya." : "Tulis persis seperti saat mendaftar."}>
+            <input required minLength={3} maxLength={80} autoComplete="username" autoCapitalize="words" spellCheck={false} {...kolom("nama")} className={ISIAN} />
+          </Kolom>
+        )}
+        {baru && (
+          <KolomKode
+            nama="Kode bidang"
+            bantuan="Kode dari Direktur, sebagai tanda bahwa kamu pengurus bidang ini."
+            autoComplete="off"
+            {...kolom("kodeBidang")}
+          />
+        )}
+        {baru ? (
+          <KolomKode
+            nama="Buat kode pribadi"
+            bantuan="Minimal 8 karakter dengan huruf dan angka, tanpa namamu. Kode ini yang kamu pakai untuk masuk dan menambah jadwal."
+            autoComplete="new-password"
+            minLength={8}
+            {...kolom("kode")}
+          />
+        ) : (
+          <KolomKode
+            nama={direktur ? "Kode Direktur" : "Kode pribadi"}
+            bantuan={direktur ? "Kalau lupa, buat kode baru lewat Supabase. Caranya ada di README." : "Kalau lupa, minta Direktur menggantinya."}
+            autoComplete="current-password"
+            {...kolom("kode")}
+          />
+        )}
+      </div>
       <PesanGalat>{galat}</PesanGalat>
       <button type="submit" disabled={sibuk} className={TOMBOL_UTAMA}>
         {sibuk ? "Memeriksa" : baru ? "Daftar dan masuk" : "Masuk"}

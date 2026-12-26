@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { susunAcara } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import { angkaHari, bulanPendek, namaHari, tulisJam } from "@/lib/tanggal";
@@ -27,8 +27,12 @@ export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: 
       </div>
       {terdekat.length ? (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(236px,100%),1fr))] gap-x-[22px] gap-y-3.5">
-          {terdekat.map((a) => (
-            <li key={a.kunci} style={gayaBidang(a.proker.bidang)} className="border-t border-garis pt-3.5">
+          {terdekat.map((a, i) => (
+            <li
+              key={a.kunci}
+              style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${350 + i * 110}ms` } as CSSProperties}
+              className="gerak-[naik] border-t border-garis pt-3.5"
+            >
               <button type="button" onClick={() => setDibuka(a)} className="group flex w-full items-start gap-3.5 rounded-lg text-left">
                 <span className="w-[58px] flex-none text-center leading-none">
                   <span className="block judul text-[44px]">{angkaHari(a.mulai)}</span>

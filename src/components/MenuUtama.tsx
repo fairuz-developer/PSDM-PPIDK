@@ -49,7 +49,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
       </button>
       <ul
         id="daftar-menu"
-        className={`${buka ? "" : "max-[1080px]:hidden"} flex gap-0.5 max-[1080px]:absolute max-[1080px]:top-[calc(100%+8px)] max-[1080px]:right-0 max-[1080px]:w-[240px] max-[1080px]:flex-col max-[1080px]:rounded-kartu max-[1080px]:border max-[1080px]:border-emas max-[1080px]:bg-utama max-[1080px]:p-2 max-[1080px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
+        className={`${buka ? "gerak-[naik] [--lama:0.35s]" : "max-[1080px]:hidden"} flex gap-0.5 max-[1080px]:absolute max-[1080px]:top-[calc(100%+8px)] max-[1080px]:right-0 max-[1080px]:w-[240px] max-[1080px]:flex-col max-[1080px]:rounded-kartu max-[1080px]:border max-[1080px]:border-emas max-[1080px]:bg-utama max-[1080px]:p-2 max-[1080px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
       >
         {menu.map((m) => {
           const aktif = m.awalan === "/" ? alamat === "/" : alamat.startsWith(m.awalan);

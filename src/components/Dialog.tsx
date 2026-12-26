@@ -36,6 +36,15 @@ export function Dialog({
     return () => dialog?.close();
   }, []);
 
+  // Tunggu gerak tutupnya selesai. Tanpa animasi, daftarnya kosong dan jendelanya langsung tertutup.
+  async function tutup() {
+    const dialog = ref.current;
+    if (!dialog || "tutup" in dialog.dataset) return;
+    dialog.dataset.tutup = "";
+    await Promise.allSettled(dialog.getAnimations().map((a) => a.finished));
+    dialog.close();
+  }
+
   return (
     <dialog
       ref={ref}
@@ -44,8 +53,13 @@ export function Dialog({
       onClose={(e) => {
         if (!e.currentTarget.open) onTutup();
       }}
+      onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        tutup();
+      }}
       onClick={(e) => {
-        if (tutupDiLuar && e.target === e.currentTarget) e.currentTarget.close();
+        if (tutupDiLuar && e.target === e.currentTarget) tutup();
       }}
       className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
     >
@@ -60,7 +74,7 @@ export function Dialog({
         <button
           type="button"
           aria-label="Tutup"
-          onClick={() => ref.current?.close()}
+          onClick={tutup}
           className="grid size-11 flex-none place-items-center rounded-tombol bg-kertas/20 hover:bg-kertas/30"
         >
           <Ikon nama="tutup" tebal={2.4} />

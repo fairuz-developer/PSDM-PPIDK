@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { Foto } from "@/components/Foto";
 import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
@@ -54,20 +55,24 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
               </Link>
             ))}
           </nav>
-          <h1 className="judul text-[clamp(34px,4.6vw,58px)] leading-[1.12] tracking-[-0.01em] text-balance">{b.nama}</h1>
-          <p className="max-w-[34em] text-xl text-pretty">{b.deskripsi}</p>
+          <h1 className="gerak-[naik] judul text-[clamp(34px,4.6vw,58px)] leading-[1.12] tracking-[-0.01em] text-balance">{b.nama}</h1>
+          <p className="gerak-[naik] max-w-[34em] [--tunda:120ms] text-xl text-pretty">{b.deskripsi}</p>
         </div>
         <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
       </section>
 
-      <div className="panel flex flex-wrap gap-x-16 gap-y-10 p-[clamp(20px,3vw,44px)]">
+      <div className="gerak-[naik] panel flex flex-wrap gap-x-16 [--tunda:260ms] gap-y-10 p-[clamp(20px,3vw,44px)]">
         <section aria-labelledby="tupoksi" className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5">
           <h2 id="tupoksi" className="judul text-3xl leading-tight">
             Tupoksi
           </h2>
           <ul>
-            {b.tupoksi.map((t) => (
-              <li key={t} className="flex items-start gap-3.5 border-b border-garis-muda py-3.5 text-lg font-medium">
+            {b.tupoksi.map((t, i) => (
+              <li
+                key={t}
+                style={{ "--tunda": `${450 + i * 90}ms` } as CSSProperties}
+                className="gerak-[mundur] flex items-start gap-3.5 border-b border-garis-muda py-3.5 text-lg font-medium"
+              >
                 <svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true" className="mt-0.5 flex-none fill-aksen">
                   <rect x="-8" y="-8" width="16" height="16" />
                   <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" />

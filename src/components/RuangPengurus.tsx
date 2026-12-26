@@ -43,7 +43,7 @@ export function RuangPengurus({ namaDirektur }: { namaDirektur: string }) {
     );
   }
   return (
-    <div className="panel flex flex-wrap items-start gap-x-14 gap-y-10 p-[clamp(18px,3vw,44px)]">
+    <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-14 [--tunda:260ms] gap-y-10 p-[clamp(18px,3vw,44px)]">
       <section aria-label="Masuk atau daftar" className="min-w-0 flex-[1_1_360px] rounded-kartu border border-garis bg-kertas p-[clamp(16px,2vw,28px)]">
         <PintuPengurus key={String(daftar)} daftar={daftar} />
       </section>
@@ -86,7 +86,7 @@ function Akun({ sesi, nama }: { sesi: Sesi; nama: string }) {
     <section
       aria-labelledby="akun"
       style={gayaBidang(cariAsal(sesi.asal))}
-      className="panel flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-l-[6px] border-l-aksen p-[clamp(18px,3vw,44px)]"
+      className="gerak-[naik] panel flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-l-[6px] border-l-aksen p-[clamp(18px,3vw,44px)]"
     >
       <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
         <p className="font-semibold text-redup">Kamu masuk sebagai</p>

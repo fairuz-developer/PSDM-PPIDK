@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
 import { susunAcara, susunBulan, type Batang } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
@@ -38,11 +38,19 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
   const [bulan, setBulan] = useState(() =>
     bulanDari(susunAcara(proker).find((a) => a.mulai >= dariServer)?.mulai ?? dariServer),
   );
+  // Arah geser kotak bulan. Kosong sampai bulannya diganti.
+  const [gerak, setGerak] = useState("");
 
   const jenisAda = semuaJenis.filter((j) => proker.some((p) => p.jenis?.id === j.id));
   const acara = susunAcara(proker.filter((p) => (!asal || p.bidang.slug === asal) && (!jenis || p.jenis?.id === jenis)));
   const bulanIni = acara.filter((a) => bulanDari(a.mulai) <= bulan && bulanDari(a.selesai) >= bulan);
   const perBulan = [...new Set(acara.map((a) => bulanDari(a.mulai)))];
+
+  function pindahBulan(tujuan: string) {
+    if (tujuan === bulan) return;
+    setGerak(tujuan > bulan ? "gerak-[maju] [--lama:0.45s]" : "gerak-[mundur] [--lama:0.45s]");
+    setBulan(tujuan);
+  }
 
   const sesiHabis = () => {
     aturSesi(null);
@@ -53,14 +61,14 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
     taruh(baris);
     setFormulir(null);
     // Pastikan jadwalnya langsung terlihat.
-    setBulan(bulanDari(baris.tanggal_mulai));
+    pindahBulan(bulanDari(baris.tanggal_mulai));
     if (asal !== baris.asal) setAsal(null);
     if (jenis !== baris.jenis) setJenis("");
     setKabar(`“${baris.nama}” sudah tersimpan dan tampil di kalender.`);
   }
 
   return (
-    <div className="panel flex flex-col gap-5 p-[clamp(14px,2vw,28px)]">
+    <div className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(14px,2vw,28px)] [--tunda:260ms]">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-garis pb-5">
         <button
           type="button"
@@ -100,7 +108,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           <p className="text-base text-redup">Khusus pengurus PSDM yang sudah mendaftar.</p>
         )}
       </div>
-      <p role="status" className={kabar ? "rounded-tombol border-l-4 border-emas bg-lembut px-4 py-3 font-semibold" : "sr-only"}>
+      <p role="status" className={kabar ? "gerak-[naik] rounded-tombol border-l-4 border-emas bg-lembut px-4 py-3 font-semibold" : "sr-only"}>
         {kabar}
       </p>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -148,21 +156,21 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
                 {namaBulan(bulan)}
               </h2>
               <div className="flex gap-2">
-                <TombolBulan arah="kiri" onClick={() => setBulan(geserBulan(bulan, -1))} className="border border-garis bg-kertas hover:bg-lembut" />
-                <TombolBulan arah="kanan" onClick={() => setBulan(geserBulan(bulan, 1))} className="border border-garis bg-kertas hover:bg-lembut" />
+                <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="border border-garis bg-kertas hover:bg-lembut" />
+                <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="border border-garis bg-kertas hover:bg-lembut" />
                 <button
                   type="button"
-                  onClick={() => setBulan(bulanDari(hariIni))}
+                  onClick={() => pindahBulan(bulanDari(hariIni))}
                   className="min-h-11 rounded-tombol border border-garis bg-kertas px-4 text-base font-semibold hover:bg-lembut"
                 >
                   Hari ini
                 </button>
               </div>
             </div>
-            <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} onBuka={setDibuka} />
+            <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} gerak={gerak} onBuka={setDibuka} />
           </div>
           {bulanIni.length ? (
-            <div className="md:hidden">
+            <div key={bulan} className="md:hidden">
               <Agenda judul={`Agenda ${namaBulan(bulan)}`} acara={bulanIni} onBuka={setDibuka} />
             </div>
           ) : (
@@ -258,11 +266,13 @@ function KotakBulan({
   bulan,
   acara,
   hariIni,
+  gerak,
   onBuka,
 }: {
   bulan: string;
   acara: Acara[];
   hariIni: string;
+  gerak: string;
   onBuka: (a: Acara) => void;
 }) {
   return (
@@ -274,44 +284,50 @@ function KotakBulan({
           </span>
         ))}
       </div>
-      {susunBulan(bulan, acara).map((m) => (
-        <div
-          key={m.hari[0].tanggal}
-          style={{ "--jalur": Math.max(3, m.jumlahJalur) } as React.CSSProperties}
-          className="grid min-h-16 grid-cols-7 grid-rows-[34px_repeat(var(--jalur),minmax(4px,auto))_1fr] gap-y-[3px] border-t border-garis md:min-h-[124px] md:grid-rows-[40px_repeat(var(--jalur),minmax(4px,auto))_1fr]"
-        >
-          {m.hari.map((h, i) => (
-            <div
-              key={h.tanggal}
-              style={{ gridColumn: i + 1 }}
-              className={`row-[1/-1] p-1.5 ${i ? "border-l border-garis-muda" : ""} ${h.diLuarBulan ? "bg-kapas text-putus" : "bg-kertas"}`}
-            >
-              <span
-                aria-current={h.tanggal === hariIni ? "date" : undefined}
-                className={`grid size-7 place-items-center rounded-tombol text-[15px] font-semibold ${h.tanggal === hariIni ? "bg-utama text-kertas" : ""}`}
+      <div key={bulan} className={gerak}>
+        {susunBulan(bulan, acara).map((m, i) => (
+          <div
+            key={m.hari[0].tanggal}
+            style={{ "--jalur": Math.max(3, m.jumlahJalur), "--pekan": i } as CSSProperties}
+            className="grid min-h-16 grid-cols-7 grid-rows-[34px_repeat(var(--jalur),minmax(4px,auto))_1fr] gap-y-[3px] border-t border-garis md:min-h-[124px] md:grid-rows-[40px_repeat(var(--jalur),minmax(4px,auto))_1fr]"
+          >
+            {m.hari.map((h, i) => (
+              <div
+                key={h.tanggal}
+                style={{ gridColumn: i + 1 }}
+                className={`row-[1/-1] p-1.5 ${i ? "border-l border-garis-muda" : ""} ${h.diLuarBulan ? "bg-kapas text-putus" : "bg-kertas"}`}
               >
-                {angkaHari(h.tanggal)}
-              </span>
-            </div>
-          ))}
-          {m.batang.map((b) => (
-            <BatangAcara key={b.acara.kunci} batang={b} onBuka={onBuka} />
-          ))}
-        </div>
-      ))}
+                <span
+                  aria-current={h.tanggal === hariIni ? "date" : undefined}
+                  className={`grid size-7 place-items-center rounded-tombol text-[15px] font-semibold ${h.tanggal === hariIni ? "bg-utama text-kertas" : ""}`}
+                >
+                  {angkaHari(h.tanggal)}
+                </span>
+              </div>
+            ))}
+            {m.batang.map((b) => (
+              <BatangAcara key={b.acara.kunci} batang={b} awal={!gerak} onBuka={onBuka} />
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function BatangAcara({ batang: b, onBuka }: { batang: Batang; onBuka: (a: Acara) => void }) {
+function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolean; onBuka: (a: Acara) => void }) {
   const { proker, mulai, selesai } = b.acara;
   return (
     <button
       type="button"
       onClick={() => onBuka(b.acara)}
       aria-label={`${proker.nama}, ${tulisAntara(mulai, selesai)}`}
-      style={{ ...gayaBidang(proker.bidang), gridColumn: `${b.kolom + 1} / span ${b.lebar}`, gridRow: b.jalur + 2 }}
+      style={{ ...gayaBidang(proker.bidang), gridColumn: `${b.kolom + 1} / span ${b.lebar}`, gridRow: b.jalur + 2, "--kolom": b.kolom } as CSSProperties}
       className={[
+        "gerak-[lukis] [--lama:0.6s]",
+        // Tergambar dari kiri atas ke kanan bawah. Saat halaman baru dibuka, menunggu panelnya naik dulu.
+        awal ? "[--mulai:650ms]" : "[--mulai:120ms]",
+        "[--tunda:calc(var(--mulai)+var(--pekan)*70ms+var(--kolom)*35ms)]",
         "z-[1] min-h-2 text-left text-sm leading-tight font-semibold hover:brightness-90 md:min-h-[30px] md:px-2 md:py-[5px]",
         proker.status === "selesai" ? "bg-aksen-muda text-aksen-tua" : "bg-aksen text-kertas",
         b.mulaiDiSini ? "ml-1 rounded-l-md" : "",
@@ -330,13 +346,13 @@ function Agenda({ judul, acara, onBuka }: { judul: string; acara: Acara[]; onBuk
   return (
     <section className="flex flex-col gap-2.5">
       <h2 className="judul text-[22px] leading-tight">{judul}</h2>
-      {acara.map((a) => (
+      {acara.map((a, i) => (
         <button
           key={a.kunci}
           type="button"
           onClick={() => onBuka(a)}
-          style={gayaBidang(a.proker.bidang)}
-          className="flex w-full items-center gap-4 rounded-tombol border border-garis-muda bg-kertas p-3 text-left text-base leading-snug hover:border-aksen"
+          style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${Math.min(i, 8) * 45}ms` } as CSSProperties}
+          className="gerak-[naik] flex w-full items-center gap-4 rounded-tombol border border-garis-muda bg-kertas p-3 text-left text-base leading-snug hover:border-aksen"
         >
           <span className="w-[60px] flex-none rounded-lg bg-aksen py-2 text-center leading-[1.1] text-kertas">
             <span className="block judul text-[26px]">{angkaHari(a.mulai)}</span>

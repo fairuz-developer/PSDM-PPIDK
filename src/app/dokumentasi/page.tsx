@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GaleriFoto } from "@/components/GaleriFoto";
 import { Isian } from "@/components/Isian";
+import { Muncul } from "@/components/Muncul";
 import { Panggung } from "@/components/Panggung";
 import { semuaDokumentasi } from "@/lib/konten";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
@@ -20,7 +21,8 @@ export default function HalamanDokumentasi() {
       </Panggung>
 
       {semuaDokumentasi.map(({ proker: p, ...d }) => (
-        <article
+        <Muncul
+          sebagai="article"
           key={d.jangkar}
           id={d.jangkar}
           aria-labelledby={`judul-${d.jangkar}`}
@@ -73,7 +75,7 @@ export default function HalamanDokumentasi() {
               <GaleriFoto foto={d.foto} judul={p.nama} gaya={gayaBidang(p.bidang)} />
             </div>
           )}
-        </article>
+        </Muncul>
       ))}
 
       {!semuaDokumentasi.length && (

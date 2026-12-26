@@ -13,10 +13,10 @@ export function Kepala() {
           <path d="M34 78L112 0V26L60 78Z" className="fill-perunggu" strokeWidth="1.5" />
         </svg>
       </div>
-      <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
+      <div className="gerak-[tarik] logam absolute inset-x-0 bottom-0 h-[3px] origin-left [--lama:1.4s]" aria-hidden="true" />
       <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[76px] md:gap-x-6 min-[1200px]:pr-[max(136px,var(--spacing-pinggir))]">
         <Link href="/" className="flex min-w-0 items-center gap-3 self-start md:min-h-[73px] md:gap-4">
-          <span className="grid h-[70px] w-[64px] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[112px] md:w-[96px] md:border-b-[7px]">
+          <span className="gerak-[jatuh] grid h-[70px] w-[64px] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[112px] md:w-[96px] md:border-b-[7px]">
             <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[52px] object-contain md:size-[80px]" />
           </span>
           <span className="flex flex-col leading-tight">

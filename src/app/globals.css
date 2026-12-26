@@ -15,6 +15,25 @@
   --color-kertas: #fcf9f1;
 }
 
+/* Batas blok gelap di judul. Didaftarkan sebagai ukuran supaya bisa bergerak halus. */
+@property --potong {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Jeda dan lama gerak. Tidak menurun, supaya jeda panel tidak ikut dipakai isi di dalamnya. */
+@property --tunda {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0s;
+}
+@property --lama {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0.8s;
+}
+
 @theme inline {
   --font-sans: var(--font-jakarta), "Segoe UI", sans-serif;
 
@@ -86,15 +105,15 @@
 
 /* Judul besar dengan blok gelap di awal kata dan warna huruf yang terbalik di dalamnya. */
 @utility judul-blok {
-  --potong: 2.1em;
   --sisi: 0.18em;
+  --potong: calc(2.1em + var(--sisi));
   width: fit-content;
-  padding: 0.1em 0 0.16em var(--sisi);
-  background: linear-gradient(90deg, var(--utama) calc(var(--potong) + var(--sisi)), transparent 0);
+  padding: 0.1em 0 0.16em;
+  background: linear-gradient(90deg, var(--utama) var(--potong), transparent 0);
   & > span {
     display: block;
     /* Ruang bawahnya dilebihkan supaya ekor huruf g dan p tidak terpotong, lalu ditarik lagi. */
-    padding: 0.03em 0.14em 0.25em 0;
+    padding: 0.03em 0.14em 0.25em var(--sisi);
     margin-bottom: -0.2em;
     background: linear-gradient(90deg, var(--color-kertas) var(--potong), var(--utama) 0);
     background-clip: text;
@@ -147,3 +166,160 @@
   }
 }
 
+
+/* Gerak. Hampir semuanya hanya memakai posisi dan kepekatan, supaya tetap halus di HP. Pengunjung yang meminta
+   gerak dikurangi di perangkatnya melihat halaman tanpa animasi.
+   Pakai `gerak-[nama]` dengan nama dari @keyframes di bawah. `--tunda` mengatur jedanya, `--lama` lamanya. */
+@utility gerak-* {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: --value([*]) var(--lama) var(--halus) var(--tunda) backwards;
+  }
+}
+
+@layer base {
+  :root {
+    --halus: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    a,
+    button,
+    select {
+      transition: 0.22s ease-out;
+      transition-property: color, background-color, border-color, translate, scale;
+    }
+    a:active,
+    button:not(:disabled):active {
+      scale: 0.98;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .judul-blok {
+    animation: sapu 1.3s 0.25s backwards;
+  }
+
+  /* Bagian yang baru terlihat saat halaman digulir. Lihat src/components/Muncul.tsx. */
+  [data-muncul="tunggu"] {
+    opacity: 0;
+  }
+  [data-muncul="tampil"] {
+    animation: naik 0.8s var(--halus) var(--giliran, 0s) backwards;
+    .ketupat {
+      animation: putar 1.2s var(--halus) var(--giliran, 0s) backwards;
+    }
+    .ketupat-isi {
+      animation: putar-balik 1.2s var(--halus) var(--giliran, 0s) backwards;
+    }
+  }
+
+  /* Jendela detail. `data-tutup` dipasang Dialog.tsx sesaat sebelum jendelanya ditutup. */
+  dialog[open] {
+    animation: naik 0.4s var(--halus);
+    &::backdrop {
+      animation: pudar 0.3s ease-out;
+    }
+  }
+  dialog[data-tutup] {
+    animation: turun 0.16s ease-in forwards;
+    &::backdrop {
+      animation: hilang 0.16s ease-in forwards;
+    }
+  }
+}
+
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hilang {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes turun {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Label logo turun dari tepi atas layar. */
+@keyframes jatuh {
+  from {
+    transform: translateY(-120%);
+  }
+}
+/* Isi bergeser masuk dari kanan (maju) atau dari kiri (mundur). */
+@keyframes maju {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+@keyframes mundur {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+/* Ketupat besar membuka dari kanan. */
+@keyframes buka {
+  from {
+    transform: translateX(min(100%, 30vw));
+  }
+}
+@keyframes timbul {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+/* Garis tergambar mendatar atau ke bawah. Titik awalnya ikut `transform-origin`. */
+@keyframes tarik {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tarik-turun {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* Batang acara tergambar dari kiri. */
+@keyframes lukis {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* Ketupat berputar, sementara ikon di dalamnya tetap tegak. */
+@keyframes putar {
+  from {
+    transform: rotate(-90deg) scale(0.7);
+  }
+}
+@keyframes putar-balik {
+  from {
+    transform: rotate(90deg);
+  }
+}
+/* Blok gelap menyapu seluruh judul, lalu kembali ke tempatnya. */
+@keyframes sapu {
+  from {
+    --potong: 0px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  50% {
+    --potong: 100%;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
