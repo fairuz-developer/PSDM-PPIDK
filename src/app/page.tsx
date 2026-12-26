@@ -5,6 +5,7 @@ import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Medali } from "@/components/Medali";
 import { JudulBlok } from "@/components/Panggung";
 import { Sudut } from "@/components/Sudut";
+import { TautanPengurus } from "@/components/TautanPengurus";
 import { jadwalServer } from "@/lib/jadwal";
 import { kepalaBidang, semuaBidang, semuaProker, situs } from "@/lib/konten";
 import { gayaBidang } from "@/lib/tampilan";
@@ -36,6 +37,7 @@ export default async function Beranda() {
               Kenali pengurusnya
             </Link>
           </div>
+          <TautanPengurus />
         </div>
         <Sudut
           id="sampul"

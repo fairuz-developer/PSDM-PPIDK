@@ -36,15 +36,31 @@ Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang be
 
 ## Menambah jadwal lewat website
 
-1. Buka halaman **Kalender**, lalu pilih **Tambah jadwal**.
-2. Pilih kamu masuk sebagai siapa, lalu tulis kodemu. Browser itu mengingatmu selama 30 hari.
-3. Isi nama acara, asalnya, jenis acara, tanggal, dan jam Kairo, lalu simpan. Jadwalnya langsung tampil untuk semua orang.
+Pengurus perlu punya akun dulu. Mendaftarnya cukup sekali:
 
-Untuk mengubah atau menghapus, buka jadwalnya di kalender, lalu pilih **Ubah** atau **Hapus**. Setiap bidang hanya bisa mengelola jadwalnya sendiri. Direktur bisa mengelola semuanya.
+1. Minta **kode bidang** ke Direktur.
+2. Buka halaman **Ruang Pengurus** (`/pengurus`), lalu pilih **Daftar baru**.
+3. Isi bidang, jabatan, nama, dan kode bidang, lalu buat **kode pribadi**. Setelah itu kamu langsung masuk, dan browser itu mengingatmu selama 30 hari.
 
-**Kode pengurus.** Direktur membuat kode untuk setiap bidang lewat **Kode pengurus** di halaman Kalender. Kode hanya tampil sekali, jadi salin sebelum ditutup. Kalau kode bocor atau pengurusnya berganti, pilih **Ganti kode**: kode lama langsung tidak berlaku, dan semua yang masuk dengan kode itu harus masuk lagi.
+Untuk menambah jadwal, buka halaman **Kalender**, pilih **Tambah jadwal**, isi formulirnya, lalu simpan. Jadwalnya langsung tampil untuk semua orang. Untuk mengubah atau menghapus, buka jadwalnya di kalender, lalu pilih **Ubah** atau **Hapus**.
 
-**Kalau Direktur lupa kodenya:** buka proyek "PPIDK PSDM TIMTENGKA" di [Supabase](https://supabase.com/dashboard), pilih **SQL Editor**, lalu jalankan perintah ini. Hasilnya adalah kode baru.
+| Jabatan | Jadwal yang bisa ditambah | Jadwal yang bisa diubah dan dihapus |
+|---|---|---|
+| Anggota Bidang | Bidangnya sendiri | Yang ia tambahkan sendiri |
+| Kepala dan Sekretaris Bidang | Bidangnya sendiri | Semua jadwal bidangnya |
+| Direktur | Semua | Semua |
+
+### Mengelola pengurus
+
+Direktur masuk di **Ruang Pengurus** dengan kode Direktur. Di sana Direktur bisa:
+
+- **Membuat kode bidang** dan menyalin undangannya. Kode hanya tampil sekali. Kalau bocor, pilih **Ganti kode**: kode lama tidak bisa dipakai mendaftar lagi, dan akun yang sudah ada tetap jalan.
+- **Memeriksa akun yang terdaftar.** Siapa pun yang punya kode bidang bisa memilih jabatannya sendiri, dengan satu Kepala Bidang di tiap bidang. Kalau ada yang keliru, ubah jabatannya atau hapus akunnya. Jadwal yang pernah ia buat tetap ada.
+- **Mengganti kode pribadi** pengurus yang lupa. Kirim kode barunya ke orangnya.
+
+Nama pengurus yang terdaftar hanya bisa dilihat Direktur.
+
+**Kalau Direktur lupa kodenya:** buka proyek "PPIDK PSDM TIMTENGKA" di [Supabase](https://supabase.com/dashboard), pilih **SQL Editor**, lalu jalankan perintah ini. Hasilnya adalah kode Direktur yang baru.
 
 ```sql
 select rahasia.ganti_kode('direktur');
@@ -52,7 +68,7 @@ select rahasia.ganti_kode('direktur');
 
 **Kalau penyimpanannya terjeda:** paket gratis Supabase menjeda proyek yang sepi selama tujuh hari, dan mengirim email peringatan ke pemilik proyek sebelumnya. Kalau terjadi, buka proyeknya di Supabase, lalu pilih **Resume project**. Jadwalnya tidak hilang.
 
-Jadwal dari sini disimpan di Supabase, bukan di repo ini. Skema dan aturan aksesnya ada di `supabase/migrations`. Jadwal yang ditulis di `proker.json` hanya bisa diubah di berkasnya.
+Jadwal dan akun dari sini disimpan di Supabase, bukan di repo ini. Skema dan aturan aksesnya ada di `supabase/migrations`. Jadwal yang ditulis di `proker.json` hanya bisa diubah di berkasnya.
 
 ## Menambah proker
 
@@ -162,7 +178,7 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 ## Mengubah jenis acara dan bidang
 
 - **Jenis acara:** ubah atau tambah baris di `content/jenis-acara.json`. `nama` boleh diganti kapan saja. `id` yang sudah dipakai jangan diganti, karena jadwal yang tersimpan memakainya.
-- **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya lewat **Kode pengurus** di halaman Kalender. `slug` bidang yang sudah punya jadwal jangan diganti.
+- **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya di halaman Ruang Pengurus. `slug` bidang yang sudah punya jadwal jangan diganti.
 
 ## Memeriksa isi
 

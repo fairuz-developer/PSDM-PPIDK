@@ -18,9 +18,10 @@ export type BarisJadwal = {
   jam_selesai: string | null;
   tempat: string | null;
   keterangan: string | null;
+  pembuat: string | null;
 };
 
-const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,jam_mulai,jam_selesai,tempat,keterangan";
+const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,jam_mulai,jam_selesai,tempat,keterangan,pembuat";
 
 export async function ambilJadwal(opsi: RequestInit, id?: string): Promise<BarisJadwal[]> {
   const cari = new URLSearchParams({ select: KOLOM, order: "tanggal_mulai,jam_mulai", ...(id && { id: `eq.${id}` }) });
@@ -61,6 +62,7 @@ export function jadiProker(b: BarisJadwal): Proker {
     pic: [],
     dokumentasi: [],
     dariForm: true,
+    pembuat: b.pembuat ?? undefined,
   };
 }
 
@@ -69,10 +71,18 @@ const PESAN = {
   koneksi: "Tidak bisa terhubung. Cek internetmu, lalu coba lagi.",
   gangguan: "Penyimpanan jadwal sedang bermasalah. Coba lagi beberapa menit lagi.",
   "kode-salah": "Kodenya tidak cocok. Cek lagi pilihan di atas dan kodenya.",
+  "akun-salah": "Bidang, nama, atau kodenya tidak cocok. Tulis nama persis seperti saat mendaftar.",
+  "kode-bidang-salah": "Kode bidangnya tidak cocok. Cek lagi bidang yang kamu pilih, atau minta kode terbaru ke Direktur.",
+  "kode-lemah": "Kode pribadinya belum cukup aman. Pakai minimal 8 karakter dengan huruf dan angka, tanpa namamu, dan jangan sama dengan kode bidang.",
+  "nama-ada": "Nama itu sudah terdaftar di bidang ini. Kalau itu kamu, pilih “Sudah terdaftar”.",
+  "kepala-ada": "Bidang ini sudah punya Kepala Bidang. Hubungi Direktur kalau orangnya berganti.",
+  "akun-tidak-lengkap": "Nama harus 3 sampai 80 huruf, dan jabatannya harus dipilih.",
+  "akun-tidak-ada": "Akun ini sudah dihapus. Muat ulang halamannya.",
+  "bidang-penuh": "Bidang ini sudah punya terlalu banyak akun. Minta Direktur menghapus yang tidak dipakai.",
   "terlalu-sering": "Terlalu banyak percobaan. Coba lagi 15 menit lagi.",
-  "sesi-habis": "Kamu perlu masuk lagi dengan kodemu.",
+  "sesi-habis": "Kamu perlu masuk lagi.",
   "bukan-hak": "Kamu hanya bisa menambah jadwal untuk bidangmu sendiri.",
-  "tidak-ada": "Jadwal ini sudah dihapus atau bukan milik bidangmu.",
+  "tidak-ada": "Jadwal ini sudah dihapus, atau kamu tidak berhak mengelolanya.",
   "isian-salah": "Ada isian yang tidak bisa disimpan. Cek lagi tanggal dan jamnya.",
   penuh: "Tempat penyimpanan jadwal sudah penuh. Hapus dulu jadwal yang lama.",
 };

@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useSesi } from "@/lib/useSesi";
 import { Ikon } from "./Ikon";
 
-/** Menu berjajar di layar lebar, dan tombol "Menu" yang membuka daftar di layar di bawah 960px. */
+/** Menu berjajar di layar lebar, dan tombol "Menu" yang membuka daftar di layar di bawah 1080px. */
 export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan: string }[] }) {
   const alamat = usePathname();
+  const sesi = useSesi();
   const [buka, setBuka] = useState(false);
   const wadah = useRef<HTMLElement>(null);
   const tombol = useRef<HTMLButtonElement>(null);
@@ -40,14 +42,14 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
         aria-expanded={buka}
         aria-controls="daftar-menu"
         onClick={() => setBuka(!buka)}
-        className="flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] border-emas px-3 text-base max-[380px]:px-2.5 font-semibold hover:bg-kertas/10 min-[960px]:hidden"
+        className="flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] border-emas px-3 text-base max-[380px]:px-2.5 font-semibold hover:bg-kertas/10 min-[1080px]:hidden"
       >
         <Ikon nama={buka ? "tutup" : "menu"} />
         <span className="max-[380px]:sr-only">Menu</span>
       </button>
       <ul
         id="daftar-menu"
-        className={`${buka ? "" : "max-[960px]:hidden"} flex gap-0.5 max-[960px]:absolute max-[960px]:top-[calc(100%+8px)] max-[960px]:right-0 max-[960px]:w-[240px] max-[960px]:flex-col max-[960px]:rounded-kartu max-[960px]:border max-[960px]:border-emas max-[960px]:bg-utama max-[960px]:p-2 max-[960px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
+        className={`${buka ? "" : "max-[1080px]:hidden"} flex gap-0.5 max-[1080px]:absolute max-[1080px]:top-[calc(100%+8px)] max-[1080px]:right-0 max-[1080px]:w-[240px] max-[1080px]:flex-col max-[1080px]:rounded-kartu max-[1080px]:border max-[1080px]:border-emas max-[1080px]:bg-utama max-[1080px]:p-2 max-[1080px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
       >
         {menu.map((m) => {
           const aktif = m.awalan === "/" ? alamat === "/" : alamat.startsWith(m.awalan);
@@ -57,13 +59,24 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
                 href={m.href}
                 onClick={() => setBuka(false)}
                 aria-current={aktif ? (alamat === m.href ? "page" : "true") : undefined}
-                className={`flex min-h-11 items-center rounded-tombol px-[clamp(11px,1.3vw,18px)] text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[960px]:min-h-12 max-[960px]:px-4 max-[960px]:text-[17px] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+                className={`flex min-h-11 items-center rounded-tombol px-[clamp(11px,1.3vw,18px)] text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
               >
                 {m.nama}
               </Link>
             </li>
           );
         })}
+        <li className="min-[1080px]:ml-2 max-[1080px]:mt-1.5 max-[1080px]:border-t max-[1080px]:border-emas/60 max-[1080px]:pt-1.5">
+          <Link
+            href="/pengurus"
+            onClick={() => setBuka(false)}
+            aria-current={alamat === "/pengurus" ? "page" : undefined}
+            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] min-[1080px]:border-[1.5px] min-[1080px]:border-emas ${alamat === "/pengurus" ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+          >
+            <Ikon nama="orang" />
+            {sesi ? "Akun" : "Masuk"}
+          </Link>
+        </li>
       </ul>
     </nav>
   );

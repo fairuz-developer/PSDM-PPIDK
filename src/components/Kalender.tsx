@@ -1,23 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { adalahDirektur, cariAsal, semuaAsal, semuaJenis } from "@/lib/asal";
+import { semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
 import { susunAcara, susunBulan, type Batang } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import {
   HARI_PENDEK, angkaHari, awalBulan, bulanDari, bulanPendek, geserBulan, namaBulan, tulisAntara, tulisJam, tulisJamKairo,
 } from "@/lib/tanggal";
-import { panggil, type BarisJadwal } from "@/lib/jadwal";
+import type { BarisJadwal } from "@/lib/jadwal";
 import type { Acara, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
-import { aturSesi, useSesi } from "@/lib/useSesi";
+import { aturSesi, bolehKelola, keluar, useSesi } from "@/lib/useSesi";
 import { AksiJadwal } from "./AksiJadwal";
 import { DetailProker } from "./DetailProker";
 import { FormJadwal } from "./FormJadwal";
 import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
-import { KelolaKode } from "./KelolaKode";
 import { LabelStatus } from "./LabelStatus";
 import { MasukPengurus } from "./MasukPengurus";
 import { TombolBulan } from "./TombolBulan";
@@ -32,7 +32,6 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
   const [dibuka, setDibuka] = useState<Acara | null>(null);
   // Jendela pengurus. Jendela masuk bisa muncul di atas formulir kalau sesinya habis saat menyimpan.
   const [formulir, setFormulir] = useState<{ lama?: Proker } | null>(null);
-  const [kelolaKode, setKelolaKode] = useState(false);
   const [masuk, setMasuk] = useState<"tambah" | "ulang" | null>(null);
   const [kabar, setKabar] = useState("");
   // Kalender dibuka di bulan kegiatan terdekat.
@@ -45,7 +44,6 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
   const bulanIni = acara.filter((a) => bulanDari(a.mulai) <= bulan && bulanDari(a.selesai) >= bulan);
   const perBulan = [...new Set(acara.map((a) => bulanDari(a.mulai)))];
 
-  const saya = sesi && cariAsal(sesi.asal);
   const sesiHabis = () => {
     aturSesi(null);
     setMasuk("ulang");
@@ -76,22 +74,20 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           <Ikon nama="simpan" />
           Tambah jadwal
         </button>
-        {saya ? (
+        {sesi ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <p className="text-base">
-              Masuk sebagai <strong>{adalahDirektur(saya) ? saya.nama : `Bidang ${saya.nama}`}</strong>
+              Masuk sebagai <strong>{sesi.nama ?? tulisJabatan(sesi)}</strong>
+              {sesi.nama && `, ${tulisJabatan(sesi)}`}
             </p>
             <div className="flex gap-x-5">
-              {adalahDirektur(saya) && (
-                <button type="button" onClick={() => setKelolaKode(true)} className={TAUTAN}>
-                  Kode pengurus
-                </button>
-              )}
+              <Link href="/pengurus" className={`flex items-center ${TAUTAN}`}>
+                {sesi.nama ? "Akunku" : "Kelola pengurus"}
+              </Link>
               <button
                 type="button"
                 onClick={() => {
-                  panggil("keluar", { p_token: sesi.token });
-                  aturSesi(null);
+                  keluar(sesi);
                   setKabar("");
                 }}
                 className={TAUTAN}
@@ -101,7 +97,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
             </div>
           </div>
         ) : (
-          <p className="text-base text-redup">Khusus Direktur dan Kepala Bidang, memakai kode masing-masing.</p>
+          <p className="text-base text-redup">Khusus pengurus PSDM yang sudah mendaftar.</p>
         )}
       </div>
       <p role="status" className={kabar ? "rounded-tombol border-l-4 border-emas bg-lembut px-4 py-3 font-semibold" : "sr-only"}>
@@ -198,9 +194,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           onTutup={() => setDibuka(null)}
           kelola={
             sesi &&
-            saya &&
-            dibuka.proker.dariForm &&
-            (adalahDirektur(saya) || saya.slug === dibuka.proker.bidang.slug) && (
+            bolehKelola(sesi, dibuka.proker) && (
               <AksiJadwal
                 id={dibuka.proker.id}
                 sesi={sesi}
@@ -230,7 +224,6 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           onTutup={() => setFormulir(null)}
         />
       )}
-      {kelolaKode && sesi && <KelolaKode sesi={sesi} onSesiHabis={sesiHabis} onTutup={() => setKelolaKode(false)} />}
       {masuk && (
         <MasukPengurus
           onTutup={() => setMasuk(null)}

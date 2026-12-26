@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { adalahDirektur, cariAsal, semuaAsal, semuaJenis } from "@/lib/asal";
+import { adalahDirektur, cariAsal, semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
 import { panggil, tulisGalat, type BarisJadwal } from "@/lib/jadwal";
 import { tambahHari, tulisJamKairo } from "@/lib/tanggal";
 import type { Proker } from "@/lib/tipe";
@@ -69,7 +69,7 @@ export function FormJadwal({
 
   return (
     <Dialog
-      atas={saya ? `Masuk sebagai ${saya.nama}` : "Khusus pengurus"}
+      atas={sesi ? [sesi.nama, tulisJabatan(sesi)].filter(Boolean).join(", ") : "Khusus pengurus"}
       judul={lama ? "Ubah jadwal" : "Tambah jadwal"}
       latar="bg-utama"
       tutupDiLuar={false}

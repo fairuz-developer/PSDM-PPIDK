@@ -40,6 +40,8 @@ export type Bidang = {
 
 export type JenisAcara = { id: string; nama: string };
 
+export type Jabatan = "kepala" | "sekretaris" | "anggota";
+
 export type Sesi = { tanggal: string; judul?: string };
 
 export type DataProker = {
@@ -81,6 +83,8 @@ export type Proker = Omit<DataProker, "bidang" | "pic" | "jenis"> & {
   dokumentasi: { tanggal: string; jangkar: string }[];
   /** Ditambahkan pengurus lewat kalender, bukan dari proker.json. */
   dariForm?: boolean;
+  /** `id` akun yang menambahkannya. Kosong untuk jadwal dari Direktur. */
+  pembuat?: string;
 };
 
 export type FotoKegiatan = { berkas: string; keterangan: string };

@@ -93,7 +93,9 @@
   background: linear-gradient(90deg, var(--utama) calc(var(--potong) + var(--sisi)), transparent 0);
   & > span {
     display: block;
-    padding: 0.03em 0.14em 0.05em 0;
+    /* Ruang bawahnya dilebihkan supaya ekor huruf g dan p tidak terpotong, lalu ditarik lagi. */
+    padding: 0.03em 0.14em 0.25em 0;
+    margin-bottom: -0.2em;
     background: linear-gradient(90deg, var(--color-kertas) var(--potong), var(--utama) 0);
     background-clip: text;
     color: transparent;
