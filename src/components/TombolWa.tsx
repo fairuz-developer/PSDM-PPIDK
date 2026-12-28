@@ -10,7 +10,7 @@ export function TombolWa({ orang, bidang, tulisan, className = "" }: { orang: Pe
       target="_blank"
       rel="noopener"
       aria-label={`${tulisan}: ${orang.nama}, lewat WhatsApp`}
-      className={`flex min-h-12 items-center justify-center gap-2.5 rounded-tombol bg-chat px-5 font-semibold text-kertas hover:bg-chat-tua ${className}`}
+      className={`flex min-h-12 items-center justify-center gap-2.5 pejal-chat-tua rounded-tombol bg-chat px-5 font-semibold text-kertas ${className}`}
     >
       <LogoWa />
       {tulisan}

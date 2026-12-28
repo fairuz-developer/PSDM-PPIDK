@@ -37,6 +37,26 @@
   initial-value: 0.8s;
 }
 
+/* Memotong isi yang keluar batas tanpa membuat wadah gulir, supaya lambang di dalamnya bisa mengikuti guliran halaman. */
+@utility potong {
+  overflow: hidden;
+  @supports (overflow: clip) {
+    overflow: clip;
+  }
+}
+
+/* Letak kursor di dalam elemen ber-`data-arah`, dari -1 sampai 1. Lihat src/components/Arah.tsx. */
+@property --mx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --my {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @theme inline {
   --font-sans: var(--font-jakarta), "Segoe UI", sans-serif;
 
@@ -44,6 +64,8 @@
   --color-utama-tua: color-mix(in srgb, var(--utama) 72%, black);
   --color-perunggu: color-mix(in srgb, var(--utama) 72%, var(--sorotan));
   --color-emas: var(--sorotan);
+  --color-sisi-emas: var(--sisi-emas);
+  --color-hitam: color-mix(in srgb, var(--utama) 38%, black);
   --color-emas-muda: color-mix(in srgb, var(--sorotan) 42%, #fff3d2);
 
   --color-latar: var(--latar);
@@ -112,19 +134,39 @@
    `--potong` hanya berubah selama blok itu menyapu dari kiri. */
 @utility judul-blok {
   --potong: 100%;
+  position: relative;
+  isolation: isolate;
   display: inline-block;
+  margin-bottom: 0.08em;
   border-radius: 0.12em;
-  background: linear-gradient(90deg, var(--utama) var(--potong), transparent 0);
   & > span {
     display: block;
+    text-shadow: none;
     /* Ruang bawahnya dilebihkan supaya ekor huruf g dan p tidak terpotong. */
     padding: 0.06em 0.24em 0.18em 0.18em;
     background: linear-gradient(90deg, var(--color-kertas) var(--potong), var(--utama) 0);
     background-clip: text;
     color: transparent;
   }
+  /* Muka blok, dan sisi emas yang terlihat di bawahnya. */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--utama) var(--potong), transparent 0);
+  }
+  &::before {
+    translate: 0 0.085em;
+    background: linear-gradient(90deg, var(--sisi-emas) var(--potong), transparent 0);
+  }
   @media (forced-colors: active) {
-    background: none;
+    &::before,
+    &::after {
+      content: none;
+    }
     & > span {
       background: none;
       color: CanvasText;
@@ -137,7 +179,8 @@
   @media (width < 40rem) {
     margin-inline: calc(-1 * clamp(14px, 2vw, 28px));
     padding: 5px clamp(14px, 2vw, 28px);
-    margin-block: -5px;
+    padding-bottom: 12px;
+    margin-block: -5px -12px;
     max-width: 100vw;
     overflow-x: auto;
     scrollbar-width: none;
@@ -162,7 +205,10 @@
   border: 1px solid var(--color-garis);
   border-radius: var(--radius-panel);
   background: var(--color-panel);
-  box-shadow: 0 6px 24px rgb(56 38 14 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 6px 0 var(--sisi, var(--color-garis)),
+    0 20px 34px rgb(56 38 14 / 0.14);
 }
 
 /* Bilah cokelat bergaris emas di tepi bawah, seperti kaki halaman booklet. */
@@ -174,6 +220,87 @@
     height: 14px;
     border-top: 3px solid var(--sorotan);
     background: var(--utama);
+  }
+}
+
+/* Tiga dimensi. Cahayanya selalu datang dari atas: muka benda terang di tepi atasnya, dan sisi bawahnya terlihat.
+
+   `pejal-[warna]` memberi benda ketebalan setinggi `--tebal` dengan warna sisi itu. Tombol dan tautan yang pejal
+   terangkat saat disentuh kursor, dan turun setebal sisinya saat ditekan. */
+@utility pejal-* {
+  --sisi: --value(--color-*);
+  --tinggi: calc(var(--tebal, 5px) + var(--angkat, 0px));
+  background-image: linear-gradient(transparent 35%, rgb(96 62 14 / 0.1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 var(--tinggi) 0 var(--sisi),
+    0 calc(var(--tinggi) * 1.8) calc(var(--tinggi) * 2.6) rgb(40 26 8 / 0.24);
+  &[aria-pressed="true"] {
+    --angkat: calc(1px - var(--tebal, 5px));
+    translate: 0 calc(var(--tebal, 5px) - 1px);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &:is(a, button):not(:disabled) {
+      @media (hover: hover) {
+        &:where(:not([aria-pressed="true"])):hover {
+          --angkat: 2px;
+          translate: 0 -2px;
+        }
+      }
+      &:active {
+        --angkat: calc(1px - var(--tebal, 5px));
+        translate: 0 calc(var(--tebal, 5px) - 1px);
+        scale: 1;
+      }
+    }
+  }
+}
+
+/* Ketupat tebal. Kotaknya diputar 45 derajat, jadi bayangan serong di sini jatuh lurus ke bawah. */
+@utility ketupat-pejal {
+  --sisi: color-mix(in srgb, var(--color-lembut) 78%, var(--utama));
+  box-shadow:
+    inset 1px 1px 0 #fff,
+    1px 1px 0 var(--sisi),
+    2px 2px 0 var(--sisi),
+    3px 3px 0 var(--sisi),
+    4px 4px 0 var(--sisi),
+    5px 5px 0 var(--sisi),
+    14px 14px 22px rgb(0 0 0 / 0.42);
+}
+
+/* Lambang dan ikon besar yang tebal. Di laptop miring mengikuti kursor, di HP berpaling sambil halaman digulir. */
+@utility lambang {
+  filter: drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas))) drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas)))
+    drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas))) drop-shadow(0 12px 12px rgb(0 0 0 / 0.38));
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transform: perspective(900px) rotateY(calc(var(--mx) * 18deg)) rotateX(calc(var(--my) * -14deg));
+    transition: transform 0.5s ease-out;
+  }
+}
+
+/* Kartu yang miring mengikuti kursor, dengan `melayang-[angka]` untuk isi yang ikut terangkat dari mukanya.
+   Isinya harus anak langsung kartu itu, karena pembungkus tanpa efek 3D meratakannya. */
+@utility miring {
+  @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: perspective(1100px) rotateY(calc(var(--mx) * var(--sudut, 5deg))) rotateX(calc(var(--my) * -1 * var(--sudut, 5deg)));
+    transform-style: preserve-3d;
+  }
+}
+@utility melayang-* {
+  @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: transform 0.3s ease-out;
+    [data-arah]:hover & {
+      transform: translateZ(calc(--value(integer) * 1px));
+    }
+  }
+}
+
+/* Lapisan latar yang bergeser berlawanan dengan kursor. Makin besar angkanya, makin dekat kelihatannya. */
+@utility lapis-* {
+  @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    translate: calc(var(--mx) * --value(integer) * -1px) calc(var(--my) * --value(integer) * -0.6px);
+    transition: translate 0.5s ease-out;
   }
 }
 
@@ -189,13 +316,21 @@
 @layer base {
   :root {
     --halus: cubic-bezier(0.22, 1, 0.36, 1);
+    --sisi-emas: color-mix(in srgb, var(--sorotan) 72%, black);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+    }
   }
   @media screen and (prefers-reduced-motion: no-preference) {
     a,
     button,
     select {
       transition: 0.22s ease-out;
-      transition-property: color, background-color, border-color, translate, scale;
+      transition-property: color, background-color, border-color, box-shadow, transform, translate, scale;
     }
     a:active,
     button:not(:disabled):active {
@@ -215,6 +350,9 @@
   }
   [data-muncul="tampil"] {
     animation: naik 0.8s var(--halus) var(--giliran, 0s) backwards;
+    &:is(li, article) {
+      animation-name: bangkit;
+    }
     .ketupat {
       animation: putar 1.2s var(--halus) var(--giliran, 0s) backwards;
     }
@@ -223,9 +361,20 @@
     }
   }
 
+  /* Di layar sentuh, lambang berpaling mengikuti guliran halaman. Browser yang belum bisa menampilkannya diam. */
+  @supports (animation-timeline: view()) {
+    @media (hover: none) {
+      .lambang {
+        animation: berpaling linear both;
+        animation-timeline: view();
+        animation-range: entry 99% exit 99%;
+      }
+    }
+  }
+
   /* Jendela detail. `data-tutup` dipasang Dialog.tsx sesaat sebelum jendelanya ditutup. */
   dialog[open] {
-    animation: naik 0.4s var(--halus);
+    animation: bangkit 0.45s var(--halus);
     &::backdrop {
       animation: pudar 0.3s ease-out;
     }
@@ -252,6 +401,13 @@
   from {
     opacity: 0;
     transform: translateY(26px);
+  }
+}
+/* Seperti naik, tetapi sambil tegak dari posisi rebah. */
+@keyframes bangkit {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 44px, -90px) rotateX(-16deg);
   }
 }
 @keyframes turun {
@@ -305,10 +461,10 @@
 /* Batang acara tergambar dari kiri. */
 @keyframes lukis {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% -8px 0);
   }
   to {
-    clip-path: inset(0);
+    clip-path: inset(0 0 -8px 0);
   }
 }
 /* Ketupat berputar, sementara ikon di dalamnya tetap tegak. */
@@ -320,6 +476,15 @@
 @keyframes putar-balik {
   from {
     transform: rotate(90deg);
+  }
+}
+/* Lambang berpaling ke arah sebaliknya. */
+@keyframes berpaling {
+  from {
+    transform: perspective(700px) rotateY(24deg) rotateX(-6deg);
+  }
+  to {
+    transform: perspective(700px) rotateY(-24deg) rotateX(12deg);
   }
 }
 /* Blok gelap menyapu kata pertama judul dari kiri. */

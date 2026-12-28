@@ -77,29 +77,29 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           </h2>
           {tampilan === "bulan" && (
             <div className="flex gap-2">
-              <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="border border-garis bg-kertas hover:bg-lembut" />
-              <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="border border-garis bg-kertas hover:bg-lembut" />
+              <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="pejal-garis bg-kertas [--tebal:4px]" />
+              <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="pejal-garis bg-kertas [--tebal:4px]" />
             </div>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-2.5 max-sm:w-full">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-4 max-sm:w-full">
           {tampilan === "bulan" && (
             <button
               type="button"
               onClick={() => pindahBulan(bulanDari(hariIni))}
-              className="min-h-[52px] rounded-tombol border border-garis bg-kertas px-4 text-base font-semibold hover:bg-lembut"
+              className="pejal-garis min-h-[52px] rounded-tombol bg-kertas px-4 text-base font-semibold [--tebal:4px]"
             >
               Hari ini
             </button>
           )}
-          <div role="group" aria-label="Tampilan" className="flex flex-auto rounded-tombol bg-lembut p-1">
+          <div role="group" aria-label="Tampilan" className="flex flex-auto rounded-tombol bg-lembut p-1 shadow-[inset_0_2px_5px_rgb(56_38_14/0.22)]">
             {(["bulan", "daftar"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 aria-pressed={tampilan === t}
                 onClick={() => setTampilan(t)}
-                className={`min-h-11 flex-1 rounded-[7px] px-[18px] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas shadow-[0_1px_4px_rgb(56_38_14/0.2)]" : "hover:bg-kertas/50"}`}
+                className={`min-h-11 flex-1 rounded-[7px] px-[18px] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas shadow-[inset_0_1px_0_#fff,0_2px_0_var(--color-garis),0_4px_8px_rgb(56_38_14/0.2)]" : "hover:bg-kertas/50"}`}
               >
                 {t}
               </button>
@@ -112,7 +112,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
               if (sesi) setFormulir({});
               else setMasuk("tambah");
             }}
-            className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas hover:bg-utama-tua"
+            className="flex min-h-[52px] items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas"
           >
             <Ikon nama="simpan" />
             Tambah jadwal
@@ -120,7 +120,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-garis-muda pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-garis-muda pt-5">
         <div role="group" aria-label="Saring menurut asal" className="geser-samping flex gap-2 sm:flex-wrap">
           <Saring nama="Semua" warna="var(--utama)" aktif={!asal} onClick={() => setAsal(null)} />
           {semuaAsal.map((a) => (
@@ -258,7 +258,7 @@ function Saring({ nama, warna, aktif, onClick }: { nama: string; warna: string; 
       aria-pressed={aktif}
       onClick={onClick}
       style={gayaBidang({ warna })}
-      className={`flex min-h-11 items-center gap-2 rounded-tombol flex-none border-[1.5px] px-3.5 py-1 text-left text-base leading-tight font-semibold ${aktif ? "border-aksen bg-aksen text-kertas" : "border-garis bg-kertas hover:border-aksen hover:bg-aksen-muda"}`}
+      className={`flex min-h-11 items-center gap-2 rounded-tombol flex-none px-3.5 py-1 text-left text-base leading-tight font-semibold [--tebal:4px] ${aktif ? "pejal-aksen-tua bg-aksen text-kertas" : "pejal-garis bg-kertas"}`}
     >
       <span className={`size-3 flex-none rounded ${aktif ? "bg-kertas" : "bg-aksen"}`} />
       {nama}
@@ -332,7 +332,7 @@ function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolea
         // Tergambar dari kiri atas ke kanan bawah. Saat halaman baru dibuka, menunggu panelnya naik dulu.
         awal ? "[--mulai:650ms]" : "[--mulai:120ms]",
         "[--tunda:calc(var(--mulai)+var(--pekan)*70ms+var(--kolom)*35ms)]",
-        "z-[1] min-h-2 text-left text-sm leading-tight font-semibold hover:brightness-90 md:min-h-[30px] md:px-2 md:py-[5px]",
+        "z-[1] min-h-2 [--tebal:2px] md:pejal-aksen-tua text-left text-sm leading-tight font-semibold md:min-h-[30px] md:px-2 md:py-[5px]",
         proker.status === "selesai" ? "bg-aksen-muda text-aksen-tua" : "bg-aksen text-kertas",
         b.mulaiDiSini ? "ml-1 rounded-l-md" : "",
         b.selesaiDiSini ? "mr-1 rounded-r-md" : "",

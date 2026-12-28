@@ -24,21 +24,21 @@ export default async function Beranda() {
   return (
     <main>
       <Sambutan teks={situs.sambutan} />
-      <section id="isi" className="relative overflow-hidden bg-linear-to-b from-latar to-latar/30">
+      <section id="isi" data-arah className="potong relative bg-linear-to-b from-latar to-latar/30">
         <div className="relative z-[1] flex flex-col items-start gap-6 px-pinggir pt-10 pb-10 md:min-h-[540px] md:max-w-[60%] md:justify-center md:py-16 md:pr-0">
           <JudulBlok baris={situs.judulBeranda} className="text-[clamp(33px,4.7vw,66px)] leading-[1.1]" />
           <p className="gerak-[naik] max-w-[27em] text-[19px] leading-relaxed font-medium text-pretty [--tunda:200ms]">{situs.tagline}</p>
-          <div className="gerak-[naik] flex flex-wrap gap-3 [--tunda:300ms]">
+          <div className="gerak-[naik] flex flex-wrap gap-x-4 gap-y-5 [--tunda:300ms]">
             <Link
               href="/kalender"
-              className="group flex min-h-[54px] items-center gap-3.5 rounded-tombol bg-utama px-6 font-semibold text-kertas hover:bg-utama-tua"
+              className="group flex min-h-[54px] items-center gap-3.5 pejal-hitam rounded-tombol bg-utama px-6 font-semibold text-kertas [--tebal:6px]"
             >
               Buka kalender PSDM
               <Ikon nama="panah" className={GESER} />
             </Link>
             <Link
               href="/struktur"
-              className="flex min-h-[54px] items-center gap-3 rounded-tombol border-[1.5px] border-utama bg-panel px-5 font-semibold hover:bg-kertas"
+              className="flex min-h-[54px] items-center gap-3 pejal-garis rounded-tombol bg-kertas px-5 font-semibold [--tebal:6px]"
             >
               <Ikon nama="bagan" ukuran={22} tebal={1.7} />
               Kenali pengurusnya
@@ -56,7 +56,7 @@ export default async function Beranda() {
             width={300}
             height={300}
             preload
-            className="absolute top-(--ujung) size-[clamp(104px,34vw,140px)] max-md:right-[clamp(8px,4vw,60px)] -translate-y-1/2 object-contain md:left-[calc(var(--dalam)*2)] md:size-[clamp(180px,23vw,300px)]"
+            className="lambang absolute top-(--ujung) size-[clamp(104px,34vw,140px)] max-md:right-[clamp(8px,4vw,60px)] -translate-y-1/2 object-contain md:left-[calc(var(--dalam)*2)] md:size-[clamp(180px,23vw,300px)]"
           />
         </Sudut>
       </section>
@@ -70,17 +70,17 @@ export default async function Beranda() {
           </h2>
           <Link
             href="/tentang"
-            className="flex min-h-12 items-center rounded-tombol border-[1.5px] border-utama px-[22px] font-semibold hover:bg-kertas/50"
+            className="pejal-garis flex min-h-12 items-center rounded-tombol bg-kertas px-[22px] font-semibold"
           >
             Tentang direktorat
           </Link>
         </Muncul>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-[clamp(16px,1.8vw,24px)]">
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-[clamp(20px,1.9vw,26px)]">
           {semuaBidang.map((b) => {
             const kabid = kepalaBidang(b.slug);
             return (
-              <Muncul sebagai="li" key={b.slug} style={gayaBidang(b)} className="flex">
-                <article className="group relative flex w-full flex-col overflow-hidden rounded-panel border border-garis bg-panel shadow-[0_6px_24px_rgb(56_38_14/0.09)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgb(56_38_14/0.18)]">
+              <Muncul sebagai="li" key={b.slug} data-arah style={gayaBidang(b)} className="flex">
+                <article className="group miring pejal-garis relative flex w-full flex-col rounded-panel bg-panel transition-transform duration-300 ease-out [--tebal:8px]">
                   <Medali ikon={b.ikon ?? "bintang"} />
                   <div className="flex flex-1 flex-col gap-2.5 px-6 pt-6 pb-6">
                     <h3 className="judul text-[25px] leading-[1.2] text-aksen-tua">
@@ -99,7 +99,7 @@ export default async function Beranda() {
                         <p className="font-bold">{kabid.nama}</p>
                         <p>{kabid.asalPPI}</p>
                       </div>
-                      <TombolWa orang={kabid} bidang={b} tulisan="Hubungi" className="relative z-[1] px-4!" />
+                      <TombolWa orang={kabid} bidang={b} tulisan="Hubungi" className="relative z-[1] px-4! [--tebal:4px]" />
                     </div>
                   </div>
                 </article>

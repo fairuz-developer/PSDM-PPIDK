@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 const JAUH = 1800;
 const KETUPAT = `${JAUH},${-JAUH} 0,0 ${JAUH},${JAUH}`;
+/** Sisi bawah ketupat, supaya terlihat tebal. */
+const SISI = (tebal: number) => `${JAUH},${-JAUH} 0,0 0,${tebal} ${JAUH},${JAUH + tebal}`;
 
 /**
  * Ketupat bergaris emas seperti di sampul booklet. Ujungnya menempel di tepi kiri wadah, lalu melebar
@@ -23,7 +25,7 @@ export function Sudut({
   const emas = `url(#${id}-emas)`;
   return (
     <div className={`pointer-events-none ${className}`}>
-      <Lapis>
+      <Lapis kedalaman="lapis-4">
         <defs>
           <linearGradient id={`${id}-emas`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="0" spreadMethod="reflect">
             <stop stopColor="var(--color-emas)" />
@@ -43,24 +45,26 @@ export function Sudut({
         {[44, 38, 32, 26, 20, 14].map((tebal) => (
           <polyline key={tebal} points={KETUPAT} fill="none" stroke="#2a1c08" strokeOpacity=".05" strokeWidth={tebal} />
         ))}
+        <polygon points={SISI(18)} fill="var(--sisi-emas)" />
         <polygon points={KETUPAT} fill={`url(#${id}-gelap)`} />
         <polyline points={KETUPAT} fill="none" stroke={emas} strokeWidth="5" />
       </Lapis>
-      <Lapis className="[--tunda:140ms]" geser="translate-x-(--dalam)">
+      <Lapis className="[--tunda:140ms]" kedalaman="lapis-10" geser="translate-x-(--dalam)">
+        <polygon points={SISI(14)} fill="#000" fillOpacity=".38" />
         <polygon points={KETUPAT} fill={isi} />
         <polygon points={KETUPAT} fill={`url(#${id}-redup)`} />
         <polyline points={KETUPAT} fill="none" stroke={emas} strokeWidth="3" />
       </Lapis>
-      {children && <div className="gerak-[timbul] absolute inset-0 [--tunda:420ms]">{children}</div>}
+      {children && <div className="gerak-[timbul] lapis-20 absolute inset-0 [--tunda:420ms]">{children}</div>}
     </div>
   );
 }
 
 /** Satu ketupat yang membuka dari kanan. Wadahnya dilebihkan ke kiri dan atas untuk bayangan dan sudut yang keluar batas. */
-function Lapis({ className = "", geser = "", children }: { className?: string; geser?: string; children: ReactNode }) {
+function Lapis({ className = "", geser = "", kedalaman, children }: { className?: string; geser?: string; kedalaman: string; children: ReactNode }) {
   return (
     <div aria-hidden="true" className={`gerak-[buka] absolute -top-40 right-0 bottom-0 -left-12 overflow-hidden [--lama:1.1s] ${className}`}>
-      <div className="absolute top-40 right-0 bottom-0 left-12">
+      <div className={`absolute top-40 right-0 bottom-0 left-12 ${kedalaman}`}>
         <svg className={`absolute top-(--ujung) left-0 size-px overflow-visible ${geser}`}>{children}</svg>
       </div>
     </div>

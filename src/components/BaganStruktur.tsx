@@ -22,9 +22,12 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
       <button
         type="button"
         onClick={() => setDibuka({ orang: direktur })}
-        className="flex w-full max-w-[440px] items-center gap-5 self-center rounded-kartu bg-utama p-[18px] text-left leading-snug text-kertas hover:-translate-y-1 hover:bg-utama-tua max-lg:mb-5"
+        data-arah
+        className="miring pejal-hitam flex w-full max-w-[440px] items-center gap-5 self-center rounded-kartu bg-utama p-[18px] text-left leading-snug text-kertas [--sudut:4deg] [--tebal:7px] max-lg:mb-7"
       >
-        <Foto orang={direktur} ukuran="h-[114px] w-[96px]" className="bg-perunggu" />
+        <span className="melayang-26 flex-none">
+          <Foto orang={direktur} ukuran="h-[114px] w-[96px]" className="bg-perunggu" />
+        </span>
         <span className="min-w-0">
           <span className="block font-semibold text-kertas/85">{direktur.jabatan}</span>
           <span className="mt-0.5 mb-1 block judul text-[21px] leading-tight">{direktur.nama}</span>
@@ -52,9 +55,12 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
               <button
                 type="button"
                 onClick={() => setDibuka({ orang: kabid, bidang })}
-                className="flex min-h-[124px] w-full items-center gap-4 rounded-kartu bg-aksen p-3.5 text-left text-base leading-snug text-kertas hover:-translate-y-1 hover:bg-aksen-tua"
+                data-arah
+                className="miring pejal-aksen-tua mb-1.5 flex min-h-[124px] w-full items-center gap-4 rounded-kartu bg-aksen p-3.5 text-left text-base leading-snug text-kertas [--tebal:6px]"
               >
-                <Foto orang={kabid} ukuran="h-[92px] w-[78px]" className="bg-aksen-tua" />
+                <span className="melayang-26 flex-none">
+                  <Foto orang={kabid} ukuran="h-[92px] w-[78px]" className="bg-aksen-tua" />
+                </span>
                 <span className="min-w-0">
                   <span className="block font-semibold">{kabid.jabatan}</span>
                   <span className="mt-0.5 mb-1 block judul text-lg leading-tight">{kabid.nama}</span>

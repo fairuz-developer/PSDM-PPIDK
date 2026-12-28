@@ -32,7 +32,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
 
   return (
     <main style={gayaBidang(b)} className="flex flex-col gap-6 pb-10">
-      <section id="isi" className="di-gelap relative overflow-hidden bg-utama text-kertas">
+      <section id="isi" data-arah className="di-gelap potong relative bg-utama text-kertas">
         <Sudut
           id="bidang"
           isi="var(--aksen)"
@@ -42,7 +42,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
             nama={b.ikon ?? "bintang"}
             ukuran={132}
             tebal={1.2}
-            className="absolute top-1/2 left-[clamp(120px,48%,330px)] -translate-y-1/2 text-kertas"
+            className="lambang absolute top-1/2 left-[clamp(120px,48%,330px)] -translate-y-1/2 text-kertas [--sisi:color-mix(in_srgb,var(--aksen)_45%,black)]"
           />
         </Sudut>
         <div className="relative flex flex-col gap-[18px] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[72px] md:pb-16">

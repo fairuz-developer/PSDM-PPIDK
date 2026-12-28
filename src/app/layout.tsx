@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
+import { Arah } from "@/components/Arah";
 import { Kaki } from "@/components/Kaki";
 import { Kepala } from "@/components/Kepala";
 import { situs } from "@/lib/konten";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Kaki />
         </div>
+        <Arah />
       </body>
     </html>
   );

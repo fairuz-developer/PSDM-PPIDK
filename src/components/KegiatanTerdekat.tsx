@@ -34,7 +34,7 @@ export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: 
           </div>
           <Link
             href="/kalender"
-            className="group flex min-h-12 items-center gap-3 rounded-tombol border-[1.5px] border-emas px-5 font-semibold hover:bg-kertas/10"
+            className="group flex min-h-12 items-center gap-3 pejal-sisi-emas rounded-tombol bg-emas px-5 font-semibold text-utama-tua"
           >
             Lihat semua jadwal
             <Ikon nama="panah" className="transition-[translate] duration-300 group-hover:translate-x-1" />
@@ -46,14 +46,17 @@ export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: 
               <li
                 key={a.kunci}
                 style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${350 + i * 110}ms` } as CSSProperties}
+                data-arah
                 className="gerak-[naik] flex"
               >
                 <button
                   type="button"
                   onClick={() => setDibuka(a)}
-                  className="flex w-full items-center gap-4 rounded-kartu bg-kertas p-4 text-left leading-snug text-tinta hover:-translate-y-1"
+                  className="miring pejal-garis flex w-full items-center gap-4 rounded-kartu bg-kertas p-4 text-left leading-snug text-tinta [--sudut:4deg] [--tebal:6px]"
                 >
-                  <KotakTanggal tanggal={a.mulai} />
+                  <span className="melayang-26 flex-none">
+                    <KotakTanggal tanggal={a.mulai} />
+                  </span>
                   <span className="min-w-0">
                     <span className="block text-lg leading-snug font-bold">{a.proker.nama}</span>
                     <span className="mt-1 block text-base text-redup">

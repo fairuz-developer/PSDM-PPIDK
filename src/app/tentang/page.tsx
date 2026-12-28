@@ -86,7 +86,7 @@ export default function HalamanTentang() {
         </section>
       </Muncul>
 
-      <Muncul sebagai="section" aria-labelledby="unggulan" className="di-gelap panel flex flex-col gap-6 border-emas bg-utama p-[clamp(16px,3vw,44px)]">
+      <Muncul sebagai="section" aria-labelledby="unggulan" className="di-gelap panel flex flex-col gap-6 border-emas bg-utama p-[clamp(16px,3vw,44px)] [--sisi:var(--sisi-emas)]">
         <h2 id="unggulan" className="judul text-4xl leading-tight text-kertas max-sm:px-2 max-sm:pt-2">
           Program unggulan kabinet
         </h2>
@@ -96,7 +96,7 @@ export default function HalamanTentang() {
               sebagai="article"
               key={p.nama}
               style={gayaBidang({ warna: "var(--color-perunggu)" })}
-              className="flex flex-col overflow-hidden rounded-kartu border border-emas bg-panel text-tinta"
+              className="pejal-garis flex flex-col rounded-kartu bg-panel text-tinta [--tebal:7px]"
             >
               <Medali ikon={p.ikon ?? "bintang"} />
               <div className="flex flex-col gap-4 px-[clamp(20px,2.4vw,28px)] pt-6 pb-7">

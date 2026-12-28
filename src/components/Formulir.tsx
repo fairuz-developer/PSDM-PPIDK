@@ -3,9 +3,9 @@ import { useId, useState, type ReactNode } from "react";
 // Bentuk isian dan tombol yang dipakai bersama oleh jendela pengurus.
 export const ISIAN = "min-h-12 w-full min-w-0 rounded-tombol border border-putus bg-white px-3.5 py-2 text-[17px]";
 export const TOMBOL_UTAMA =
-  "flex min-h-12 items-center justify-center gap-2.5 rounded-tombol bg-utama px-5 font-semibold text-kertas hover:bg-utama-tua disabled:opacity-70";
+  "flex min-h-12 items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 font-semibold text-kertas disabled:opacity-70";
 export const TOMBOL_BIASA =
-  "flex min-h-12 items-center justify-center gap-2.5 rounded-tombol border-[1.5px] border-utama px-4 font-semibold hover:bg-lembut";
+  "flex min-h-12 items-center justify-center gap-2.5 pejal-garis rounded-tombol bg-kertas px-4 font-semibold";
 
 export function Kolom({ nama, bantuan, children }: { nama: string; bantuan?: ReactNode; children: ReactNode }) {
   return (

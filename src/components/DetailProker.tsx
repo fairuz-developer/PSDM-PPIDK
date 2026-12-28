@@ -12,9 +12,9 @@ import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
 import { LabelStatus } from "./LabelStatus";
 
-const UTAMA = "flex min-h-12 items-center rounded-tombol bg-aksen px-5 font-semibold text-kertas hover:bg-aksen-tua";
+const UTAMA = "flex min-h-12 items-center pejal-aksen-tua rounded-tombol bg-aksen px-5 font-semibold text-kertas";
 const TOMBOL =
-  "flex min-h-12 items-center gap-2.5 rounded-tombol border-[1.5px] border-aksen px-4 text-base leading-tight font-semibold hover:bg-aksen-muda";
+  "flex min-h-12 items-center gap-2.5 pejal-garis rounded-tombol bg-white px-4 text-base leading-tight font-semibold";
 
 function Tempat({ isi }: { isi?: string }) {
   if (!isi) return "Menyusul";
