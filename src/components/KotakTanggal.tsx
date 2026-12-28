@@ -1,0 +1,13 @@
+import { angkaHari, bulanPendek } from "@/lib/tanggal";
+
+/** Tanggal dan bulan di kotak berwarna `--aksen`, atau kotak putus-putus kalau tanggalnya belum ada. */
+export function KotakTanggal({ tanggal }: { tanggal?: string }) {
+  return (
+    <span
+      className={`grid size-[68px] flex-none place-content-center rounded-tombol text-center leading-none ${tanggal ? "bg-aksen text-kertas" : "border-2 border-dashed border-aksen text-aksen-tua"}`}
+    >
+      <span className="judul text-[27px] leading-none">{tanggal ? angkaHari(tanggal) : "–"}</span>
+      <span className="mt-1 text-sm font-semibold">{tanggal ? bulanPendek(tanggal) : "Nanti"}</span>
+    </span>
+  );
+}

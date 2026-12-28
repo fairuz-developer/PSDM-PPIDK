@@ -4,9 +4,11 @@ import { useState, type CSSProperties } from "react";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
 import { tulisJadwal } from "@/lib/tanggal";
 import type { Bidang, Pengurus, Proker } from "@/lib/tipe";
+import { AnggotaMenyusul } from "./AnggotaMenyusul";
 import { Dialog } from "./Dialog";
 import { Foto } from "./Foto";
 import { LabelStatus } from "./LabelStatus";
+import { TombolWa } from "./TombolWa";
 
 type Kolom = { bidang: Bidang; kabid: Pengurus; anggota: Pengurus[] };
 type Dibuka = { orang: Pengurus; bidang?: Bidang };
@@ -14,7 +16,6 @@ type Dibuka = { orang: Pengurus; bidang?: Bidang };
 export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus; kolom: Kolom[]; proker: Proker[] }) {
   const [dibuka, setDibuka] = useState<Dibuka | null>(null);
   const n = kolom.length;
-  const adaKosong = kolom.some((k) => k.anggota.some((o) => belumDiisi(o.nama)));
 
   return (
     <div className="gerak-[naik] panel flex flex-col p-[clamp(14px,2.4vw,36px)] [--tunda:260ms]">
@@ -60,12 +61,12 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
                   <span className="block">{kabid.asalPPI}</span>
                 </span>
               </button>
-              {anggota.map((o) => (
+              {anggota.filter((o) => !belumDiisi(o.nama)).map((o) => (
                 <button
                   key={o.id}
                   type="button"
                   onClick={() => setDibuka({ orang: o, bidang })}
-                  className={`flex w-full items-center gap-3.5 rounded-kartu border-[1.5px] border-aksen bg-kertas px-3.5 py-2.5 text-left text-base leading-snug hover:bg-aksen-muda ${belumDiisi(o.nama) ? "border-dashed" : ""}`}
+                  className="flex w-full items-center gap-3.5 rounded-kartu border-[1.5px] border-aksen bg-kertas px-3.5 py-2.5 text-left text-base leading-snug hover:bg-aksen-muda"
                 >
                   <Foto orang={o} kecil ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
                   <span className="min-w-0">
@@ -76,11 +77,11 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
                   </span>
                 </button>
               ))}
+              <AnggotaMenyusul jumlah={anggota.filter((o) => belumDiisi(o.nama)).length} />
             </div>
           </section>
         ))}
       </div>
-      {adaKosong && <p className="mt-1 text-base text-samar">Kartu bergaris putus-putus adalah tempat untuk anggota yang belum diisi.</p>}
       {dibuka && (
         <PanelPengurus {...dibuka} proker={proker.filter((p) => p.pic.some((x) => x.id === dibuka.orang.id))} onTutup={() => setDibuka(null)} />
       )}
@@ -98,6 +99,7 @@ function PanelPengurus({ orang, bidang, proker, onTutup }: Dibuka & { proker: Pr
       gaya={gayaBidang(bidang ?? { warna: "var(--utama)" })}
       onTutup={onTutup}
     >
+      {bidang && <TombolWa orang={orang} bidang={bidang} tulisan="Kirim pesan" className="self-start" />}
       <section className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-[19px] font-bold">Tugas dan tanggung jawab</h3>

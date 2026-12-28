@@ -1,15 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { susunAcara } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
-import { angkaHari, bulanPendek, namaHari, tulisJam } from "@/lib/tanggal";
+import { namaHari, tulisJam } from "@/lib/tanggal";
 import type { Acara, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
 import { DetailProker } from "./DetailProker";
+import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
+import { KotakTanggal } from "./KotakTanggal";
 
+/** Pita cokelat di Beranda berisi tiga kegiatan berikutnya. */
 export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: { proker: Proker[]; hariIni: string }) {
   const { proker } = useJadwal(prokerServer);
   const hariIni = useHariIni(dariServer);
@@ -18,46 +22,55 @@ export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: 
   const adaContoh = terdekat.some((a) => a.proker.contoh);
 
   return (
-    <section aria-labelledby="terdekat" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-kartu bg-panel px-6 py-5 text-tinta">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-0.5">
-        <h2 id="terdekat" className="text-lg font-bold">
-          Kegiatan terdekat
-        </h2>
-        <p className="text-[15px] text-redup">{adaContoh ? "Tanggal masih contoh, jam waktu Kairo" : "Jam waktu Kairo"}</p>
+    <section aria-labelledby="terdekat" className="di-gelap relative bg-utama py-[clamp(32px,4.2vw,56px)] text-kertas">
+      <div className="logam absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+      <div className="flex flex-col gap-6 px-pinggir">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <div>
+            <h2 id="terdekat" className="judul text-[clamp(28px,3vw,38px)] leading-tight">
+              Kegiatan terdekat
+            </h2>
+            <p className="mt-1 text-kertas/80">{adaContoh ? "Jam waktu Kairo. Sebagian tanggal masih contoh." : "Jam waktu Kairo."}</p>
+          </div>
+          <Link
+            href="/kalender"
+            className="group flex min-h-12 items-center gap-3 rounded-tombol border-[1.5px] border-emas px-5 font-semibold hover:bg-kertas/10"
+          >
+            Lihat semua jadwal
+            <Ikon nama="panah" className="transition-[translate] duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
+        {terdekat.length ? (
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
+            {terdekat.map((a, i) => (
+              <li
+                key={a.kunci}
+                style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${350 + i * 110}ms` } as CSSProperties}
+                className="gerak-[naik] flex"
+              >
+                <button
+                  type="button"
+                  onClick={() => setDibuka(a)}
+                  className="flex w-full items-center gap-4 rounded-kartu bg-kertas p-4 text-left leading-snug text-tinta hover:-translate-y-1"
+                >
+                  <KotakTanggal tanggal={a.mulai} />
+                  <span className="min-w-0">
+                    <span className="block text-lg leading-snug font-bold">{a.proker.nama}</span>
+                    <span className="mt-1 block text-base text-redup">
+                      {namaHari(a.mulai)}
+                      {a.proker.jam && `, ${tulisJam(a.proker.jam)}`}
+                    </span>
+                    {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} denganUtc={false} className="text-base text-redup" />}
+                    <span className="mt-1 block text-base font-semibold text-aksen-tua">{a.proker.bidang.namaPendek ?? a.proker.bidang.nama}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-kartu border border-dashed border-emas p-5 text-kertas/85">Belum ada kegiatan bertanggal berikutnya.</p>
+        )}
       </div>
-      {terdekat.length ? (
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(236px,100%),1fr))] gap-x-[22px] gap-y-3.5">
-          {terdekat.map((a, i) => (
-            <li
-              key={a.kunci}
-              style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${350 + i * 110}ms` } as CSSProperties}
-              className="gerak-[naik] border-t border-garis pt-3.5"
-            >
-              <button type="button" onClick={() => setDibuka(a)} className="group flex w-full items-start gap-3.5 rounded-lg text-left">
-                <span className="w-[58px] flex-none text-center leading-none">
-                  <span className="block judul text-[44px]">{angkaHari(a.mulai)}</span>
-                  <span className="text-[15px] font-semibold">{bulanPendek(a.mulai)}</span>
-                </span>
-                <span className="flex min-w-0 flex-col gap-[3px] leading-[1.35]">
-                  <span className="font-bold group-hover:underline group-hover:underline-offset-4">{a.proker.nama}</span>
-                  <span className="text-[15px] text-redup">
-                    {namaHari(a.mulai)}
-                    {a.proker.jam && `, ${tulisJam(a.proker.jam)}`}
-                  </span>
-                  {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} denganUtc={false} className="text-[15px] font-semibold" />}
-                  <span className="flex items-baseline gap-2 text-[15px] font-semibold text-aksen-tua">
-                    <span className="size-2.5 flex-none rounded-tombol bg-aksen" />
-                    {a.proker.bidang.nama}
-                    {a.proker.jenis && `, ${a.proker.jenis.nama.toLowerCase()}`}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="border-t border-garis pt-3.5 text-redup">Belum ada kegiatan bertanggal berikutnya.</p>
-      )}
       {dibuka && <DetailProker proker={dibuka.proker} tanggal={dibuka.mulai} onTutup={() => setDibuka(null)} />}
     </section>
   );

@@ -20,12 +20,14 @@ export default function HalamanTentang() {
       </Panggung>
 
       <section aria-labelledby="fokus" className="gerak-[naik] panel flex flex-col gap-6 p-[clamp(20px,3vw,44px)] [--tunda:260ms]">
-        <h2 id="fokus" className="judul text-4xl leading-tight">
-          Fokus direktorat
-        </h2>
-        <div className="flex max-w-[44em] flex-col gap-4 text-[17.5px] text-pretty">
-          <p>{tentang.fokus}</p>
-          <p>Dalam menjalankan tugas dan fungsinya, direktorat ini membawahi bidang-bidang sebagai berikut:</p>
+        <div className="flex flex-wrap gap-x-14 gap-y-4">
+          <h2 id="fokus" className="judul flex-[1_1_260px] text-4xl leading-tight">
+            Fokus direktorat
+          </h2>
+          <div className="flex flex-[2_1_520px] flex-col gap-4 text-pretty">
+            <p>{tentang.fokus}</p>
+            <p>Dalam menjalankan tugas dan fungsinya, direktorat ini membawahi bidang-bidang sebagai berikut:</p>
+          </div>
         </div>
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
           {semuaBidang.map((b) => {
@@ -34,7 +36,7 @@ export default function HalamanTentang() {
               <li key={b.slug} style={gayaBidang(b)} className="flex">
                 <Link
                   href={`/bidang/${b.slug}`}
-                  className="group flex w-full flex-col gap-1 hover:-translate-y-1 rounded-kartu border border-garis border-t-4 border-t-aksen bg-kertas px-5 pt-4 pb-5 hover:bg-aksen-muda"
+                  className="group flex w-full flex-col gap-1 rounded-kartu bg-aksen-muda px-5 pt-4 pb-5 hover:-translate-y-1"
                 >
                   <span className="judul text-[21px] leading-snug text-aksen-tua group-hover:underline group-hover:underline-offset-4">
                     Bidang {b.nama}
@@ -84,7 +86,7 @@ export default function HalamanTentang() {
         </section>
       </Muncul>
 
-      <Muncul sebagai="section" aria-labelledby="unggulan" className="di-gelap panel flex flex-col gap-6 border-emas bg-utama p-[clamp(14px,3vw,44px)]">
+      <Muncul sebagai="section" aria-labelledby="unggulan" className="di-gelap panel flex flex-col gap-6 border-emas bg-utama p-[clamp(16px,3vw,44px)]">
         <h2 id="unggulan" className="judul text-4xl leading-tight text-kertas max-sm:px-2 max-sm:pt-2">
           Program unggulan kabinet
         </h2>

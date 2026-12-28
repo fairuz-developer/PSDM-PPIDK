@@ -8,7 +8,7 @@ import { Ikon } from "./Ikon";
 export function TautanPengurus() {
   const sesi = useSesi();
   return (
-    <Link href="/pengurus" className="gerak-[naik] flex min-h-11 [--tunda:380ms] items-center gap-2.5 font-semibold underline underline-offset-4 hover:decoration-2">
+    <Link href="/pengurus" className="gerak-[naik] flex min-h-11 items-center gap-2.5 font-semibold underline underline-offset-4 hover:decoration-2 [--tunda:380ms]">
       <Ikon nama="orang" />
       {sesi ? "Buka akun pengurusmu" : "Masuk sebagai pengurus"}
     </Link>

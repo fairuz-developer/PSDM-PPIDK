@@ -9,10 +9,10 @@ Jadwal harian ditambahkan langsung di halaman Kalender (lihat [Menambah jadwal l
 | `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
 | `content/jenis-acara.json` | Pilihan jenis acara, misalnya Rapat atau Seremoni |
 | `content/dokumentasi.json` | Ringkasan, foto, dan materi dari proker yang sudah berjalan |
-| `content/struktur.json` | Pengurus, foto, dan tugasnya |
+| `content/struktur.json` | Pengurus, foto, tugas, dan nomor WhatsApp kepala bidang |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
 | `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
-| `content/situs.json` | Nama, tagline, logo, warna utama, dan kontak |
+| `content/situs.json` | Nama, tagline, tulisan sambutan, logo, warna utama, dan kontak |
 
 Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang belum diisi.
 
@@ -158,6 +158,7 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 ```
 
 - **Foto:** simpan berkasnya di `public/foto`, lalu tulis `/foto/nama-berkas.jpg`. Kosongkan (`""`) kalau belum ada.
+- **`whatsapp`** (boleh dihapus) ditulis dengan kode negara, misalnya `"+62 812-3456-7890"`. Kalau Kepala Bidang punya nomor, tombol untuk menghubunginya muncul di Beranda, di halaman bidangnya, dan di Struktur. Situs dan repo ini terbuka untuk umum, jadi minta izin pemilik nomornya dulu. Pesan pembukanya bisa diubah di `src/lib/whatsapp.ts`.
 - **Proker yang dipegang** tidak ditulis di sini. Daftarnya diambil dari `pic` di `proker.json`.
 - **`id`** yang sudah dipakai di `pic` harus ikut diganti di `proker.json` kalau kamu mengubahnya.
 - **`tugasDraf`** menampilkan label "Draf". Hapus baris ini kalau tugasnya sudah final.
@@ -172,7 +173,9 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
   - `warnaSorotan`: emas untuk garis dan bingkai foto.
   - `warnaLatar`: warna pasir di belakang halaman.
 - **Warna jadwal Direktur:** ubah `warnaDirektur` di `content/situs.json`.
+- **Tulisan berjalan di Beranda:** ubah `sambutan` di `content/situs.json`.
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
+- **Nama pendek bidang:** isi `namaPendek` di `content/bidang.json` kalau nama bidangnya panjang. Nama ini dipakai di tombol yang sempit.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
 
 Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.

@@ -5,21 +5,24 @@
    Warna lain di sini diturunkan dari sana. */
 
 @theme {
-  --radius-panel: 12px;
-  --radius-kartu: 10px;
-  --radius-tombol: 6px;
+  --radius-panel: 20px;
+  --radius-kartu: 14px;
+  --radius-tombol: 10px;
   --spacing-tepi: clamp(10px, 1.6vw, 22px);
   --spacing-isi: clamp(16px, 3.4vw, 52px);
   /* Jarak isi dari tepi layar; di layar lebar sejajar dengan panel selebar 1440px. */
   --spacing-pinggir: max(var(--spacing-isi), (100vw - 1440px) / 2);
   --color-kertas: #fcf9f1;
+  /* Hanya untuk tombol WhatsApp. */
+  --color-chat: #0d694a;
+  --color-chat-tua: #094e37;
 }
 
 /* Batas blok gelap di judul. Didaftarkan sebagai ukuran supaya bisa bergerak halus. */
 @property --potong {
-  syntax: "<length-percentage>";
+  syntax: "<percentage>";
   inherits: true;
-  initial-value: 0px;
+  initial-value: 100%;
 }
 
 /* Jeda dan lama gerak. Tidak menurun, supaya jeda panel tidak ikut dipakai isi di dalamnya. */
@@ -44,8 +47,9 @@
   --color-emas-muda: color-mix(in srgb, var(--sorotan) 42%, #fff3d2);
 
   --color-latar: var(--latar);
+  --color-halaman: color-mix(in srgb, var(--latar) 60%, #fffdf6);
   --color-lembut: color-mix(in srgb, var(--latar) 58%, #fffdf6);
-  --color-panel: color-mix(in srgb, var(--latar) 32%, #fffdf6);
+  --color-panel: color-mix(in srgb, var(--latar) 16%, #fffdf6);
   --color-kapas: color-mix(in srgb, var(--latar) 24%, #fffdf6);
 
   --color-tinta: color-mix(in srgb, var(--utama) 82%, black);
@@ -62,9 +66,9 @@
 
 @layer base {
   html {
-    background: var(--latar);
+    background: var(--color-halaman);
   }
-  /* Relief pasir diam di belakang isi halaman. */
+  /* Relief pasir diam di belakang isi halaman. Dibuat samar supaya tidak mengganggu bacaan. */
   body::before {
     content: "";
     position: fixed;
@@ -72,6 +76,7 @@
     height: 100lvh;
     z-index: -1;
     background: url("/pola/relief.svg") center / cover;
+    opacity: 0.4;
   }
   /* Di HP, halaman di belakang jendela detail tidak ikut bergeser. */
   @media (pointer: coarse) {
@@ -103,18 +108,17 @@
   letter-spacing: -0.02em;
 }
 
-/* Judul besar dengan blok gelap di awal kata dan warna huruf yang terbalik di dalamnya. */
+/* Blok gelap yang menutup satu kata utuh di awal judul besar, seperti judul di booklet.
+   `--potong` hanya berubah selama blok itu menyapu dari kiri. */
 @utility judul-blok {
-  --sisi: 0.18em;
-  --potong: calc(2.1em + var(--sisi));
-  width: fit-content;
-  padding: 0.1em 0 0.16em;
+  --potong: 100%;
+  display: inline-block;
+  border-radius: 0.12em;
   background: linear-gradient(90deg, var(--utama) var(--potong), transparent 0);
   & > span {
     display: block;
-    /* Ruang bawahnya dilebihkan supaya ekor huruf g dan p tidak terpotong, lalu ditarik lagi. */
-    padding: 0.03em 0.14em 0.25em var(--sisi);
-    margin-bottom: -0.2em;
+    /* Ruang bawahnya dilebihkan supaya ekor huruf g dan p tidak terpotong. */
+    padding: 0.06em 0.24em 0.18em 0.18em;
     background: linear-gradient(90deg, var(--color-kertas) var(--potong), var(--utama) 0);
     background-clip: text;
     color: transparent;
@@ -125,6 +129,18 @@
       background: none;
       color: CanvasText;
     }
+  }
+}
+
+/* Deretan tombol yang di HP cukup satu baris dan digeser ke samping sampai tepi panel. */
+@utility geser-samping {
+  @media (width < 40rem) {
+    margin-inline: calc(-1 * clamp(14px, 2vw, 28px));
+    padding: 5px clamp(14px, 2vw, 28px);
+    margin-block: -5px;
+    max-width: 100vw;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 
@@ -139,11 +155,6 @@
   );
 }
 
-/* Alur tegak halus di bidang cokelat. */
-@utility beralur {
-  background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, rgb(255 255 255 / 0.03) 2px 4px, transparent 4px 8px);
-}
-
 /* Panel isi di atas relief pasir. */
 @utility panel {
   width: min(100% - 2 * var(--spacing-tepi), 1440px);
@@ -151,7 +162,7 @@
   border: 1px solid var(--color-garis);
   border-radius: var(--radius-panel);
   background: var(--color-panel);
-  box-shadow: 0 10px 30px rgb(56 38 14 / 0.16);
+  box-shadow: 0 6px 24px rgb(56 38 14 / 0.09);
 }
 
 /* Bilah cokelat bergaris emas di tepi bawah, seperti kaki halaman booklet. */
@@ -165,7 +176,6 @@
     background: var(--utama);
   }
 }
-
 
 /* Gerak. Hampir semuanya hanya memakai posisi dan kepekatan, supaya tetap halus di HP. Pengunjung yang meminta
    gerak dikurangi di perangkatnya melihat halaman tanpa animasi.
@@ -196,7 +206,7 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .judul-blok {
-    animation: sapu 1.3s 0.25s backwards;
+    animation: sapu 0.9s var(--halus) 0.25s backwards;
   }
 
   /* Bagian yang baru terlihat saat halaman digulir. Lihat src/components/Muncul.tsx. */
@@ -312,14 +322,31 @@
     transform: rotate(90deg);
   }
 }
-/* Blok gelap menyapu seluruh judul, lalu kembali ke tempatnya. */
+/* Blok gelap menyapu kata pertama judul dari kiri. */
 @keyframes sapu {
   from {
-    --potong: 0px;
-    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    --potong: 0%;
   }
-  50% {
-    --potong: 100%;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+/* Tulisan sambutan yang berjalan di Beranda; lihat src/components/Sambutan.tsx. Paruh kedua isinya
+   sama dengan paruh pertama, jadi setelah bergeser separuh lebarnya tulisan itu bersambung lagi tanpa terlihat putus. */
+@utility jalan {
+  animation: jalan var(--lama) linear infinite;
+  [data-jeda] & {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes jalan {
+  to {
+    transform: translateX(-50%);
   }
 }

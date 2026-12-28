@@ -27,7 +27,7 @@ export default function HalamanDokumentasi() {
           id={d.jangkar}
           aria-labelledby={`judul-${d.jangkar}`}
           style={gayaBidang(p.bidang)}
-          className="panel flex scroll-mt-6 flex-wrap gap-x-12 gap-y-7 border-t-4 border-t-aksen p-[clamp(20px,3vw,44px)]"
+          className="panel flex scroll-mt-6 flex-wrap gap-x-12 gap-y-7 p-[clamp(20px,3vw,44px)]"
         >
           <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
             <div>

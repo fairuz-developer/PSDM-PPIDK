@@ -6,7 +6,7 @@ import { semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
 import { susunAcara, susunBulan, type Batang } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import {
-  HARI_PENDEK, angkaHari, awalBulan, bulanDari, bulanPendek, geserBulan, namaBulan, tulisAntara, tulisJam, tulisJamKairo,
+  HARI_PENDEK, angkaHari, awalBulan, bulanDari, geserBulan, namaBulan, tulisAntara, tulisJam, tulisJamKairo,
 } from "@/lib/tanggal";
 import type { BarisJadwal } from "@/lib/jadwal";
 import type { Acara, Proker } from "@/lib/tipe";
@@ -18,6 +18,7 @@ import { DetailProker } from "./DetailProker";
 import { FormJadwal } from "./FormJadwal";
 import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
+import { KotakTanggal } from "./KotakTanggal";
 import { LabelStatus } from "./LabelStatus";
 import { MasukPengurus } from "./MasukPengurus";
 import { TombolBulan } from "./TombolBulan";
@@ -69,106 +70,108 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
 
   return (
     <div className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(14px,2vw,28px)] [--tunda:260ms]">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-garis pb-5">
-        <button
-          type="button"
-          onClick={() => {
-            setKabar("");
-            if (sesi) setFormulir({});
-            else setMasuk("tambah");
-          }}
-          className="flex min-h-12 items-center gap-2.5 rounded-tombol bg-utama px-5 font-semibold text-kertas hover:bg-utama-tua"
-        >
-          <Ikon nama="simpan" />
-          Tambah jadwal
-        </button>
-        {sesi ? (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <p className="text-base">
-              Masuk sebagai <strong>{sesi.nama ?? tulisJabatan(sesi)}</strong>
-              {sesi.nama && `, ${tulisJabatan(sesi)}`}
-            </p>
-            <div className="flex gap-x-5">
-              <Link href="/pengurus" className={`flex items-center ${TAUTAN}`}>
-                {sesi.nama ? "Akunku" : "Kelola pengurus"}
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  keluar(sesi);
-                  setKabar("");
-                }}
-                className={TAUTAN}
-              >
-                Keluar
-              </button>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <div className="flex items-center gap-x-5 max-sm:w-full max-sm:justify-between">
+          <h2 aria-live="polite" className="judul sm:min-w-[8.4em] text-[clamp(26px,2.4vw,32px)] leading-tight">
+            {tampilan === "bulan" ? namaBulan(bulan) : "Semua jadwal"}
+          </h2>
+          {tampilan === "bulan" && (
+            <div className="flex gap-2">
+              <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="border border-garis bg-kertas hover:bg-lembut" />
+              <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="border border-garis bg-kertas hover:bg-lembut" />
             </div>
-          </div>
-        ) : (
-          <p className="text-base text-redup">Khusus pengurus PSDM yang sudah mendaftar.</p>
-        )}
-      </div>
-      <p role="status" className={kabar ? "gerak-[naik] rounded-tombol border-l-4 border-emas bg-lembut px-4 py-3 font-semibold" : "sr-only"}>
-        {kabar}
-      </p>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div role="group" aria-label="Saring menurut asal" className="flex flex-wrap gap-2">
-          <Saring nama="Semua" warna="var(--utama)" aktif={!asal} onClick={() => setAsal(null)} />
-          {semuaAsal.map((a) => (
-            <Saring key={a.slug} nama={a.nama} warna={a.warna} aktif={asal === a.slug} onClick={() => setAsal(a.slug)} />
-          ))}
+          )}
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <select
-            aria-label="Jenis acara"
-            value={jenis}
-            onChange={(e) => setJenis(e.target.value)}
-            className="min-h-[52px] max-w-full rounded-tombol border border-putus bg-kertas px-3 text-base font-semibold"
-          >
-            <option value="">Semua jenis acara</option>
-            {jenisAda.map((j) => (
-              <option key={j.id} value={j.id}>
-                {j.nama}
-              </option>
-            ))}
-          </select>
-          <div role="group" aria-label="Tampilan" className="flex rounded-tombol bg-lembut p-1">
+        <div className="flex flex-wrap items-center gap-2.5 max-sm:w-full">
+          {tampilan === "bulan" && (
+            <button
+              type="button"
+              onClick={() => pindahBulan(bulanDari(hariIni))}
+              className="min-h-[52px] rounded-tombol border border-garis bg-kertas px-4 text-base font-semibold hover:bg-lembut"
+            >
+              Hari ini
+            </button>
+          )}
+          <div role="group" aria-label="Tampilan" className="flex flex-auto rounded-tombol bg-lembut p-1">
             {(["bulan", "daftar"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 aria-pressed={tampilan === t}
                 onClick={() => setTampilan(t)}
-                className={`min-h-11 rounded-tombol px-[18px] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas" : "hover:bg-kertas/50"}`}
+                className={`min-h-11 flex-1 rounded-[7px] px-[18px] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas shadow-[0_1px_4px_rgb(56_38_14/0.2)]" : "hover:bg-kertas/50"}`}
               >
                 {t}
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setKabar("");
+              if (sesi) setFormulir({});
+              else setMasuk("tambah");
+            }}
+            className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas hover:bg-utama-tua"
+          >
+            <Ikon nama="simpan" />
+            Tambah jadwal
+          </button>
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-garis-muda pt-5">
+        <div role="group" aria-label="Saring menurut asal" className="geser-samping flex gap-2 sm:flex-wrap">
+          <Saring nama="Semua" warna="var(--utama)" aktif={!asal} onClick={() => setAsal(null)} />
+          {semuaAsal.map((a) => (
+            <Saring key={a.slug} nama={a.namaPendek ?? a.nama} warna={a.warna} aktif={asal === a.slug} onClick={() => setAsal(a.slug)} />
+          ))}
+        </div>
+        <select
+          aria-label="Jenis acara"
+          value={jenis}
+          onChange={(e) => setJenis(e.target.value)}
+          className="min-h-11 max-w-full rounded-tombol border border-putus max-sm:w-full bg-kertas px-3 text-base font-semibold"
+        >
+          <option value="">Semua jenis acara</option>
+          {jenisAda.map((j) => (
+            <option key={j.id} value={j.id}>
+              {j.nama}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {sesi && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-tombol bg-lembut px-4 py-1.5">
+          <p className="py-1.5 text-base">
+            Masuk sebagai <strong>{sesi.nama ?? tulisJabatan(sesi)}</strong>
+            {sesi.nama && `, ${tulisJabatan(sesi)}`}
+          </p>
+          <div className="flex gap-x-5">
+            <Link href="/pengurus" className={`flex items-center ${TAUTAN}`}>
+              {sesi.nama ? "Akunku" : "Kelola pengurus"}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                keluar(sesi);
+                setKabar("");
+              }}
+              className={TAUTAN}
+            >
+              Keluar
+            </button>
+          </div>
+        </div>
+      )}
+      <p role="status" className={kabar ? "gerak-[naik] rounded-tombol border border-emas bg-lembut px-4 py-3 font-semibold" : "sr-only"}>
+        {kabar}
+      </p>
+
       {tampilan === "bulan" ? (
         <>
-          <div className="flex flex-col gap-3.5">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-              <h2 aria-live="polite" className="min-w-[8.4em] judul text-[26px] leading-tight">
-                {namaBulan(bulan)}
-              </h2>
-              <div className="flex gap-2">
-                <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="border border-garis bg-kertas hover:bg-lembut" />
-                <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="border border-garis bg-kertas hover:bg-lembut" />
-                <button
-                  type="button"
-                  onClick={() => pindahBulan(bulanDari(hariIni))}
-                  className="min-h-11 rounded-tombol border border-garis bg-kertas px-4 text-base font-semibold hover:bg-lembut"
-                >
-                  Hari ini
-                </button>
-              </div>
-            </div>
-            <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} gerak={gerak} onBuka={setDibuka} />
-          </div>
+          <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} gerak={gerak} onBuka={setDibuka} />
           {bulanIni.length ? (
             <div key={bulan} className="md:hidden">
               <Agenda judul={`Agenda ${namaBulan(bulan)}`} acara={bulanIni} onBuka={setDibuka} />
@@ -193,6 +196,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
       <p className="text-base text-samar">
         {acara.some((a) => a.proker.contoh) && "Sebagian tanggal di sini masih contoh dan ditandai di detailnya. "}
         Proker yang belum punya tanggal tidak tampil di kalender dan muncul sebagai “Jadwal menyusul” di halaman bidangnya.
+        {!sesi && " Tombol “Tambah jadwal” khusus pengurus PSDM yang sudah mendaftar."}
       </p>
 
       {dibuka && (
@@ -254,7 +258,7 @@ function Saring({ nama, warna, aktif, onClick }: { nama: string; warna: string; 
       aria-pressed={aktif}
       onClick={onClick}
       style={gayaBidang({ warna })}
-      className={`flex min-h-11 items-center gap-2 rounded-tombol border-2 border-aksen px-4 py-1 text-left text-base leading-tight font-semibold ${aktif ? "bg-aksen text-kertas" : "bg-kertas hover:bg-aksen-muda"}`}
+      className={`flex min-h-11 items-center gap-2 rounded-tombol flex-none border-[1.5px] px-3.5 py-1 text-left text-base leading-tight font-semibold ${aktif ? "border-aksen bg-aksen text-kertas" : "border-garis bg-kertas hover:border-aksen hover:bg-aksen-muda"}`}
     >
       <span className={`size-3 flex-none rounded ${aktif ? "bg-kertas" : "bg-aksen"}`} />
       {nama}
@@ -345,31 +349,28 @@ function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolea
 function Agenda({ judul, acara, onBuka }: { judul: string; acara: Acara[]; onBuka: (a: Acara) => void }) {
   return (
     <section className="flex flex-col gap-2.5">
-      <h2 className="judul text-[22px] leading-tight">{judul}</h2>
+      <h3 className="judul text-[22px] leading-tight">{judul}</h3>
       {acara.map((a, i) => (
         <button
           key={a.kunci}
           type="button"
           onClick={() => onBuka(a)}
           style={{ ...gayaBidang(a.proker.bidang), "--tunda": `${Math.min(i, 8) * 45}ms` } as CSSProperties}
-          className="gerak-[naik] flex w-full items-center gap-4 rounded-tombol border border-garis-muda bg-kertas p-3 text-left text-base leading-snug hover:border-aksen"
+          className="gerak-[naik] flex w-full items-center gap-4 rounded-kartu border border-garis-muda bg-kertas p-3 text-left text-base leading-snug hover:border-aksen"
         >
-          <span className="w-[60px] flex-none rounded-lg bg-aksen py-2 text-center leading-[1.1] text-kertas">
-            <span className="block judul text-[26px]">{angkaHari(a.mulai)}</span>
-            <span className="text-sm font-semibold">{bulanPendek(a.mulai)}</span>
-          </span>
+          <KotakTanggal tanggal={a.mulai} />
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-1">
             <span className="min-w-0 flex-[1_1_260px]">
               <span className="block text-[17px] font-bold">{a.proker.nama}</span>
               <span className="block font-semibold text-aksen-tua">
-                {a.proker.bidang.nama}
+                {a.proker.bidang.namaPendek ?? a.proker.bidang.nama}
                 {a.proker.jenis && `, ${a.proker.jenis.nama.toLowerCase()}`}
               </span>
             </span>
             <span className="min-w-0 flex-[1_1_240px] text-redup">
               <span className="block">{tulisAntara(a.mulai, a.selesai)}</span>
               <span className="block">{a.proker.jam ? tulisJamKairo(a.proker.jam, a.mulai) : "Tanpa jam tertentu"}</span>
-              {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} className="font-semibold text-tinta" />}
+              {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} denganUtc={false} className="" />}
             </span>
             <LabelStatus status={a.proker.status} />
           </span>

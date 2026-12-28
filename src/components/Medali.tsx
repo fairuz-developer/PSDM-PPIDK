@@ -1,19 +1,17 @@
 import { Ikon } from "./Ikon";
 
 /**
- * Bidang cokelat dengan ketupat bergaris emas dan ikon di tengahnya. Warna ketupatnya ikut `--aksen`.
+ * Kepala kartu berwarna `--aksen` dengan ikon di dalam ketupat.
  * Di dalam kartu ber-`group`, ketupatnya berputar seperempat saat disentuh kursor.
  */
 export function Medali({ ikon }: { ikon: string }) {
   return (
-    <div className="beralur relative grid h-[196px] place-items-center overflow-hidden bg-utama">
-      <svg aria-hidden="true" viewBox="0 0 400 196" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full fill-none stroke-emas">
-        <path d="M-10 108L108 -10M-10 130L130 -10M410 88L292 206M410 66L270 206" strokeWidth="2" />
+    <div className="relative grid h-[172px] place-items-center overflow-hidden bg-linear-to-br from-aksen to-aksen-tua">
+      <svg aria-hidden="true" viewBox="-200 -86 400 172" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full fill-none stroke-kertas">
+        <path d="M0 -122L122 0L0 122L-122 0ZM0 -176L176 0L0 176L-176 0ZM0 -230L230 0L0 230L-230 0Z" strokeOpacity=".16" strokeWidth="1.5" />
       </svg>
-      <div className="ketupat logam relative grid size-[118px] rotate-45 transition-[rotate] duration-700 ease-(--halus) group-hover:rotate-[135deg] place-items-center p-[3px] shadow-[0_0_0_9px_var(--color-utama),0_0_0_10px_var(--color-emas),0_10px_30px_rgb(0_0_0/0.5)]">
-        <div className="grid size-full place-items-center bg-aksen text-kertas">
-          <Ikon nama={ikon} ukuran={60} tebal={1.5} className="ketupat-isi -rotate-45 transition-[rotate] duration-700 ease-(--halus) group-hover:-rotate-[135deg]" />
-        </div>
+      <div className="ketupat grid size-[92px] rotate-45 place-items-center rounded-[14px] bg-kertas text-aksen-tua shadow-[0_8px_22px_rgb(0_0_0/0.28)] transition-[rotate] duration-700 ease-(--halus) group-hover:rotate-[135deg]">
+        <Ikon nama={ikon} ukuran={50} tebal={1.6} className="ketupat-isi -rotate-45 transition-[rotate] duration-700 ease-(--halus) group-hover:-rotate-[135deg]" />
       </div>
     </div>
   );

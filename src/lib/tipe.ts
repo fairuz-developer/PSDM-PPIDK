@@ -9,6 +9,8 @@ export type Situs = {
   organisasiLengkap: string;
   periode: string;
   tagline: string;
+  /** Tulisan berjalan di Beranda. */
+  sambutan: string;
   logo: string;
   warnaUtama: string;
   warnaSorotan: string;
@@ -32,6 +34,8 @@ export type Tentang = {
 export type Bidang = {
   slug: string;
   nama: string;
+  /** Dipakai di tombol yang sempit. */
+  namaPendek?: string;
   warna: string;
   ikon?: string;
   deskripsi: string;
@@ -69,6 +73,8 @@ export type Pengurus = {
   bidang?: string;
   asalPPI: string;
   foto?: string;
+  /** Nomor WhatsApp dengan kode negara, misalnya "+62 812-3456-7890". */
+  whatsapp?: string;
   tugas: string[];
   tugasDraf?: boolean;
 };

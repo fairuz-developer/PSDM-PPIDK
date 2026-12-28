@@ -100,6 +100,10 @@ const pilihan = (daftar) => (x, salah) =>
 /** Dipakai sebagai bagian alamat halaman. */
 const kodeAlamat = (misal) => (x, salah) =>
   /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) || salah(`hanya boleh huruf kecil, angka, dan tanda hubung, misalnya "${misal}".`);
+/** Kode negara wajib, karena tautan wa.me tidak mengenali nomor yang diawali 0. */
+const nomorWa = (x, salah) =>
+  (/^\+[1-9][\d -]*$/.test(x) && /^\d{9,15}$/.test(x.replace(/\D/g, ""))) ||
+  salah(`isinya "${x}", padahal harus memakai kode negara, misalnya "+62 812-3456-7890".`);
 const tandaBenar = (x, salah) => typeof x === "boolean" || salah("harus true atau false, tanpa tanda kutip.");
 const tanggal = (x, salah) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return salah(`isinya "${x}", padahal harus TAHUN-BULAN-TANGGAL, misalnya "2027-01-16".`);
@@ -172,7 +176,7 @@ const slugAda = (x, salah) => {
 if (fSitus) {
   periksaBentuk(fSitus.nilai, "", fSitus.lapor, {
     wajib: {
-      nama: teks, namaPendek: teks, organisasi: teks, organisasiLengkap: teks, periode: teks, tagline: teks,
+      nama: teks, namaPendek: teks, organisasi: teks, organisasiLengkap: teks, periode: teks, tagline: teks, sambutan: teks,
       judulBeranda: (x, salah, d) => {
         daftarTeks(x, salah);
         if (Array.isArray(x) && adaTeks(d.nama) && x.join(" ") !== d.nama) {
@@ -216,7 +220,7 @@ bidang.forEach((b, i) =>
       },
       nama: teks, warna: warnaGelap, deskripsi: teks, tupoksi: daftarTeks,
     },
-    opsional: { ikon: pilihan(IKON) },
+    opsional: { ikon: pilihan(IKON), namaPendek: teks },
   }),
 );
 
@@ -297,7 +301,7 @@ pengurus.forEach((o, i) => {
   const { lapor } = fStruktur;
   const utuh = periksaBentuk(o, String(i), lapor, {
     wajib: { id: teks, nama: teks, jabatan: teks, asalPPI: teks, tugas: daftarTeks },
-    opsional: { bidang: slugAda, foto: berkasPublik("boleh kosong"), tugasDraf: tandaBenar },
+    opsional: { bidang: slugAda, foto: berkasPublik("boleh kosong"), whatsapp: nomorWa, tugasDraf: tandaBenar },
   });
   if (utuh && o.jabatan !== "Direktur" && !o.bidang) {
     lapor(String(i), 'Kolom "bidang" belum ditulis. Hanya Direktur yang boleh tanpa bidang.');

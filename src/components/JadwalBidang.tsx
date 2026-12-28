@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { susunAcara, susunBulan } from "@/lib/kalender";
 import {
-  HARI_PENDEK, angkaHari, bulanDari, bulanPendek, geserBulan, namaBulan, tulisJadwal, tulisJam, tulisTanggal,
+  HARI_PENDEK, angkaHari, bulanDari, geserBulan, namaBulan, tulisJadwal, tulisJam, tulisTanggal,
 } from "@/lib/tanggal";
 import type { Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
 import { DetailProker } from "./DetailProker";
 import { JamSetempat } from "./JamSetempat";
+import { KotakTanggal } from "./KotakTanggal";
 import { LabelStatus } from "./LabelStatus";
 import { Muncul } from "./Muncul";
 import { TombolBulan } from "./TombolBulan";
@@ -25,24 +26,19 @@ export function JadwalBidang({ bidang, proker: dariServer, hariIni }: { bidang: 
   const urut = proker.filter((p) => !p.dariForm || p.status !== "selesai").toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
 
   return (
-    <Muncul className="panel flex flex-wrap items-start gap-10 bg-aksen-muda p-isi">
+    <Muncul className="panel flex flex-wrap items-start gap-10 p-[clamp(20px,3vw,44px)]">
       <section aria-labelledby="jadwal" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
         <h2 id="jadwal" className="mb-1 judul text-3xl leading-tight">
-          Jadwal Bidang
+          Jadwal bidang
         </h2>
         {urut.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setDibuka({ proker: p })}
-            className="flex w-full items-center gap-4 rounded-kartu border border-transparent bg-kertas p-3.5 text-left text-base leading-snug hover:border-aksen"
+            className="flex w-full items-center gap-4 rounded-kartu border border-garis-muda bg-kertas p-3.5 text-left text-base leading-snug hover:border-aksen"
           >
-            <span
-              className={`min-h-[58px] w-[60px] flex-none rounded-lg border-2 border-aksen py-2 text-center leading-[1.1] ${p.tanggalMulai ? "bg-aksen text-kertas" : "border-dashed bg-kertas text-aksen-tua"}`}
-            >
-              <span className="block judul text-2xl">{p.tanggalMulai ? angkaHari(p.tanggalMulai) : "–"}</span>
-              <span className="text-sm font-semibold">{p.tanggalMulai ? bulanPendek(p.tanggalMulai) : "Nanti"}</span>
-            </span>
+            <KotakTanggal tanggal={p.tanggalMulai} />
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-1.5">
               <span className="min-w-0 flex-[1_1_280px]">
                 <span className="block text-lg font-bold">{p.nama}</span>
@@ -55,7 +51,7 @@ export function JadwalBidang({ bidang, proker: dariServer, hariIni }: { bidang: 
                     </>
                   )}
                 </span>
-                {p.jam && p.tanggalMulai && <JamSetempat jam={p.jam} tanggal={p.tanggalMulai} className="font-semibold text-aksen-tua" />}
+                {p.jam && p.tanggalMulai && <JamSetempat jam={p.jam} tanggal={p.tanggalMulai} denganUtc={false} className="text-redup" />}
               </span>
               <LabelStatus status={p.status} />
             </span>
@@ -91,7 +87,7 @@ function KalenderMini({ proker, hariIni: dariServer, onBuka }: { proker: Proker[
   return (
     <section
       aria-label="Kalender mini"
-      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 overflow-hidden rounded-kartu bg-kertas p-[clamp(12px,1.5vw,18px)]"
+      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 overflow-hidden rounded-kartu border border-garis-muda bg-kertas p-[clamp(12px,1.5vw,18px)]"
     >
       <div className="flex items-center justify-between gap-2">
         <TombolBulan arah="kiri" onClick={() => geser(-1)} className="bg-aksen-muda text-aksen-tua" />
