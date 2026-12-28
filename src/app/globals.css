@@ -339,20 +339,18 @@
   }
 }
 
-/* Kartu yang miring mengikuti kursor, dengan `melayang-[angka]` untuk isi yang ikut terangkat dari mukanya.
-   Isinya harus anak langsung kartu itu, karena pembungkus tanpa efek 3D meratakannya. */
+/* Kartu yang miring mengikuti kursor. `melayang-[angka]` menggeser isi di mukanya, supaya terlihat lebih dekat.
+   Seluruh kartu digambar sebagai satu lapisan. Jangan memakai `preserve-3d` atau `translateZ` di dalamnya: di sebagian
+   kartu grafis isinya terpotong oleh latar kartunya sendiri, jadi kartunya terlihat terbelah dan putih. */
 @utility miring {
   @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
     transform: perspective(1100px) rotateY(calc(var(--mx) * var(--sudut, 5deg))) rotateX(calc(var(--my) * -1 * var(--sudut, 5deg)));
-    transform-style: preserve-3d;
   }
 }
 @utility melayang-* {
   @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
-    transition: transform 0.3s ease-out;
-    [data-arah]:hover & {
-      transform: translateZ(calc(--value(integer) * 1px));
-    }
+    translate: calc(var(--mx) * --value(integer) * 1px) calc(var(--my) * --value(integer) * 1px);
+    transition: translate 0.3s ease-out;
   }
 }
 

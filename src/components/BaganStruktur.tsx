@@ -28,7 +28,7 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
         data-arah
         className="miring pejal-hitam flex w-full max-w-[440px] items-center gap-5 self-center rounded-kartu bg-utama p-[18px] text-left leading-snug text-kertas [--sudut:4deg] [--tebal:7px] max-lg:mb-7"
       >
-        <span className="melayang-26 flex-none">
+        <span className="melayang-4 flex-none">
           <Foto orang={direktur} ukuran="h-[114px] w-[96px]" className="bg-perunggu" />
         </span>
         <span className="min-w-0">
@@ -61,7 +61,7 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
                 data-arah
                 className="miring pejal-aksen-tua mb-1.5 flex min-h-[124px] w-full items-center gap-4 rounded-kartu bg-aksen p-3.5 text-left text-base leading-snug text-kertas [--tebal:6px]"
               >
-                <span className="melayang-26 flex-none">
+                <span className="melayang-4 flex-none">
                   <Foto orang={kabid} ukuran="h-[92px] w-[78px]" className="bg-aksen-tua" />
                 </span>
                 <span className="min-w-0">
