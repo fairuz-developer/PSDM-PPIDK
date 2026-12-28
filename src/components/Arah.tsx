@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Mencatat letak kursor di dalam elemen ber-`data-arah` sebagai `--mx` dan `--my`, dari -1 sampai 1.
- * Kartu dan lambang di dalamnya memakai angka itu untuk miring; lihat bagian "Tiga dimensi" di globals.css.
+ * Kartu dan lambang di dalamnya memakai angka itu untuk mengikuti kursor; lihat bagian "Kesan tiga dimensi" di globals.css.
  * Tidak berjalan di layar sentuh dan saat pengunjung meminta gerak dikurangi.
  */
 export function Arah() {

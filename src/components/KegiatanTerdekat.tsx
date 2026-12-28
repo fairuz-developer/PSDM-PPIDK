@@ -55,7 +55,7 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
                 <button
                   type="button"
                   onClick={() => setDibuka(a)}
-                  className="miring pejal-garis flex w-full items-center gap-4 rounded-kartu bg-kertas p-4 text-left leading-snug text-tinta [--sudut:4deg] [--tebal:6px]"
+                  className="ikut-kursor pejal-garis flex w-full items-center gap-4 rounded-kartu bg-kertas p-4 text-left leading-snug text-tinta [--tebal:6px]"
                 >
                   <span className="melayang-4 flex-none">
                     <KotakTanggal tanggal={a.mulai} />

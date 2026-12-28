@@ -283,7 +283,11 @@
   }
 }
 
-/* Tiga dimensi. Cahayanya selalu datang dari atas: muka benda terang di tepi atasnya, dan sisi bawahnya terlihat.
+/* Kesan tiga dimensi, seluruhnya dari pergeseran dan bayangan datar. Jangan memakai `perspective`, `rotateX`, `rotateY`,
+   `translateZ`, atau `preserve-3d` di situs ini: di Safari, benda yang diputar 3D menembus latar di belakangnya,
+   jadi separuh kartunya hilang dan kartu di sampingnya ikut tertutup.
+
+   Cahayanya selalu datang dari atas: muka benda terang di tepi atasnya, dan sisi bawahnya terlihat.
 
    `pejal-[warna]` memberi benda ketebalan setinggi `--tebal` dengan warna sisi itu. Tombol dan tautan yang pejal
    terangkat saat disentuh kursor, dan turun setebal sisinya saat ditekan. */
@@ -293,8 +297,8 @@
   background-image: linear-gradient(transparent 35%, rgb(96 62 14 / 0.1));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 var(--tinggi) 0 var(--sisi),
-    0 calc(var(--tinggi) * 1.8) calc(var(--tinggi) * 2.6) rgb(40 26 8 / 0.24);
+    var(--serong, 0px) var(--tinggi) 0 var(--sisi),
+    calc(var(--serong, 0px) * 1.6) calc(var(--tinggi) * 1.8) calc(var(--tinggi) * 2.6) rgb(40 26 8 / 0.24);
   &[aria-pressed="true"] {
     --angkat: calc(1px - var(--tebal, 5px));
     translate: 0 calc(var(--tebal, 5px) - 1px);
@@ -329,22 +333,25 @@
     14px 14px 22px rgb(0 0 0 / 0.42);
 }
 
-/* Lambang dan ikon besar yang tebal. Di laptop miring mengikuti kursor, di HP berpaling sambil halaman digulir. */
+/* Lambang dan ikon besar yang tebal. Di laptop bergeser mengikuti kursor, di HP berayun sambil halaman digulir. */
 @utility lambang {
   filter: drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas))) drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas)))
     drop-shadow(0 1.5px 0 var(--sisi, var(--sisi-emas))) drop-shadow(0 12px 12px rgb(0 0 0 / 0.38));
   @media screen and (prefers-reduced-motion: no-preference) {
-    transform: perspective(900px) rotateY(calc(var(--mx) * 18deg)) rotateX(calc(var(--my) * -14deg));
+    transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 9px)) rotate(calc(var(--mx) * 5deg));
     transition: transform 0.5s ease-out;
   }
 }
 
-/* Kartu yang miring mengikuti kursor. `melayang-[angka]` menggeser isi di mukanya, supaya terlihat lebih dekat.
-   Seluruh kartu digambar sebagai satu lapisan. Jangan memakai `preserve-3d` atau `translateZ` di dalamnya: di sebagian
-   kartu grafis isinya terpotong oleh latar kartunya sendiri, jadi kartunya terlihat terbelah dan putih. */
-@utility miring {
+/* Kartu yang mengikuti kursor. Mukanya bergeser ke arah kursor dan sisinya terlihat di arah sebaliknya, seperti benda
+   tebal yang dilihat dari samping. `melayang-[angka]` menggeser isi di mukanya lebih jauh, supaya terlihat lebih dekat. */
+@utility ikut-kursor {
   @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
-    transform: perspective(1100px) rotateY(calc(var(--mx) * var(--sudut, 5deg))) rotateX(calc(var(--my) * -1 * var(--sudut, 5deg)));
+    --serong: calc(var(--mx) * -4px);
+    transform: translate(calc(var(--mx) * 5px), calc(var(--my) * 4px));
+    & * {
+      --serong: calc(var(--mx) * -1.5px);
+    }
   }
 }
 @utility melayang-* {
@@ -419,11 +426,11 @@
     }
   }
 
-  /* Di layar sentuh, lambang berpaling mengikuti guliran halaman. Browser yang belum bisa menampilkannya diam. */
+  /* Di layar sentuh, lambang berayun mengikuti guliran halaman. Browser yang belum bisa menampilkannya diam. */
   @supports (animation-timeline: view()) {
     @media (hover: none) {
       .lambang {
-        animation: berpaling linear both;
+        animation: berayun linear both;
         animation-timeline: view();
         animation-range: entry 99% exit 99%;
       }
@@ -488,11 +495,11 @@
     transform: translateY(26px);
   }
 }
-/* Seperti naik, tetapi sambil tegak dari posisi rebah. */
+/* Seperti naik, tetapi sambil membesar. */
 @keyframes bangkit {
   from {
     opacity: 0;
-    transform: perspective(1100px) translate3d(0, 44px, -90px) rotateX(-16deg);
+    transform: translateY(44px) scale(0.93);
   }
 }
 @keyframes turun {
@@ -563,13 +570,13 @@
     transform: rotate(90deg);
   }
 }
-/* Lambang berpaling ke arah sebaliknya. */
-@keyframes berpaling {
+/* Lambang berayun ke arah sebaliknya. */
+@keyframes berayun {
   from {
-    transform: perspective(700px) rotateY(24deg) rotateX(-6deg);
+    transform: translateY(-8px) rotate(8deg);
   }
   to {
-    transform: perspective(700px) rotateY(-24deg) rotateX(12deg);
+    transform: translateY(8px) rotate(-8deg);
   }
 }
 /* Blok gelap menyapu kata pertama judul dari kiri. */

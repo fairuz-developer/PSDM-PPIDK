@@ -83,7 +83,7 @@ export default async function Beranda() {
             const kabid = kepalaBidang(b.slug);
             return (
               <Muncul sebagai="li" key={b.slug} data-arah style={gayaBidang(b)} className="flex">
-                <article className="group miring pejal-garis relative flex w-full flex-col rounded-panel bg-panel transition-transform duration-300 ease-out [--tebal:8px]">
+                <article className="group ikut-kursor pejal-garis relative flex w-full flex-col rounded-panel bg-panel transition-[transform,box-shadow] duration-300 ease-out [--tebal:8px]">
                   <Medali ikon={b.ikon ?? "bintang"} />
                   <div className="flex flex-1 flex-col gap-2.5 px-6 pt-6 pb-6">
                     <h3 className="judul text-[25px] leading-[1.2] text-aksen-tua">

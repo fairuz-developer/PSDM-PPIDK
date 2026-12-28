@@ -206,7 +206,7 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
 - **Nama pendek bidang:** isi `namaPendek` di `content/bidang.json` kalau nama bidangnya panjang. Nama ini dipakai di tombol yang sempit.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
 
-Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Efek 3D ada di bagian "Tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu, `--sudut` mengatur seberapa miring kartu mengikuti kursor. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
+Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Kesan 3D ada di bagian "Kesan tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu. Jangan memakai `perspective`, `rotateX`, atau `rotateY`, karena di Safari kartunya terpotong. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
 
 ## Mengubah jenis acara dan bidang
 
