@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
+import type { BarisJadwal } from "@/lib/jadwal";
 import { susunAcara } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import { namaHari, tulisJam } from "@/lib/tanggal";
@@ -13,9 +14,9 @@ import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 
-/** Pita cokelat di Beranda berisi tiga kegiatan berikutnya. */
-export function KegiatanTerdekat({ proker: prokerServer, hariIni: dariServer }: { proker: Proker[]; hariIni: string }) {
-  const { proker } = useJadwal(prokerServer);
+/** Pita cokelat di Beranda dan Ruang Pengurus berisi tiga kegiatan berikutnya. */
+export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }: { proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string }) {
+  const { proker } = useJadwal(berkas, jadwal);
   const hariIni = useHariIni(dariServer);
   const [dibuka, setDibuka] = useState<Acara | null>(null);
   const terdekat = susunAcara(proker).filter((a) => a.mulai >= hariIni).slice(0, 3);

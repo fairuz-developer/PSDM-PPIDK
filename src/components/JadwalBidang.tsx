@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { BarisJadwal } from "@/lib/jadwal";
 import { susunAcara, susunBulan } from "@/lib/kalender";
 import {
   HARI_PENDEK, angkaHari, bulanDari, geserBulan, namaBulan, tulisJadwal, tulisJam, tulisTanggal,
@@ -19,10 +20,10 @@ import { TombolBulan } from "./TombolBulan";
 type Dibuka = { proker: Proker; tanggal?: string };
 
 /** Daftar proker dan jadwal satu bidang beserta kalender mininya. */
-export function JadwalBidang({ bidang, proker: dariServer, hariIni }: { bidang: string; proker: Proker[]; hariIni: string }) {
-  const proker = useJadwal(dariServer).proker.filter((p) => p.bidang.slug === bidang);
+export function JadwalBidang({ bidang, proker: berkas, jadwal, hariIni }: { bidang: string; proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string }) {
+  const proker = useJadwal(berkas, jadwal).proker.filter((p) => p.bidang.slug === bidang);
   const [dibuka, setDibuka] = useState<Dibuka | null>(null);
-  // Jadwal pengurus yang sudah lewat cukup dilihat di kalender, supaya daftar ini tidak memanjang.
+  // Jadwal tambahan yang sudah lewat cukup dilihat di kalender, supaya daftar ini tidak memanjang.
   const urut = proker.filter((p) => !p.dariForm || p.status !== "selesai").toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
 
   return (

@@ -118,7 +118,8 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
 
       <JadwalBidang
         bidang={b.slug}
-        proker={[...semuaProker, ...(await jadwalServer())].filter((p) => p.bidang.slug === b.slug)}
+        proker={semuaProker}
+        jadwal={await jadwalServer()}
         hariIni={hariIniKairo()}
       />
     </main>

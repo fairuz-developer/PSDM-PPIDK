@@ -2,17 +2,16 @@
 
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { panggil } from "./jadwal";
-import type { Jabatan, Proker } from "./tipe";
+import type { Peran } from "./tipe";
 
-/** Pengurus yang sedang masuk di browser ini. */
+/** Orang yang sedang masuk di browser ini. */
 export type Sesi = {
   token: string;
-  /** "direktur" atau `slug` bidangnya. */
+  peran: Peran;
+  /** "direktur", "bph", atau `slug` bidangnya. */
   asal: string;
-  /** Ketiganya kosong untuk Direktur. */
-  id?: string;
+  /** Hanya untuk BPH dan anggota. */
   nama?: string;
-  jabatan?: Jabatan;
 };
 
 const TEMPAT = "psdm-sesi";
@@ -57,13 +56,15 @@ export function useSesi(): Sesi | null {
   const teks = useSyncExternalStore(pantau, baca, () => null);
   const sesi = useMemo<Sesi | null>(() => {
     try {
-      return teks ? JSON.parse(teks) : null;
+      const isi = teks && JSON.parse(teks);
+      // Sesi dari cara masuk yang lama tidak punya peran.
+      return isi?.peran ? isi : null;
     } catch {
       return null;
     }
   }, [teks]);
 
-  // Sekali tiap halaman dimuat: ambil jabatan terbaru, dan keluar kalau akunnya sudah dihapus.
+  // Sekali tiap halaman dimuat: keluar kalau sesinya sudah habis atau kodenya sudah diganti.
   useEffect(() => {
     if (!sesi || dicek === sesi.token) return;
     const { token } = sesi;
@@ -77,9 +78,3 @@ export function useSesi(): Sesi | null {
 
   return sesi;
 }
-
-/** Aturan yang sama diperiksa lagi di database. Di sini hanya untuk menampilkan tombolnya. */
-export const bolehKelola = (sesi: Sesi, p: Proker) =>
-  !!p.dariForm &&
-  (sesi.asal === "direktur" ||
-    (sesi.asal === p.bidang.slug && (sesi.jabatan === "kepala" || sesi.jabatan === "sekretaris" || (!!sesi.id && p.pembuat === sesi.id))));

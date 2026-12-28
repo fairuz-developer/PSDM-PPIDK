@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { adalahDirektur } from "@/lib/asal";
+import { adalahBidang } from "@/lib/asal";
 import { sudahLewat, tautanGoogle } from "@/lib/simpan";
 import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo, tulisJadwal, tulisJamKairo, tulisTanggal } from "@/lib/tanggal";
@@ -58,7 +58,7 @@ export function DetailProker({
 
   const hariIni = hariIniKairo();
   const bisaDisimpan = p.tanggalMulai && !sudahLewat(p, hariIni);
-  const keBidang = tautanBidang && !adalahDirektur(p.bidang);
+  const keBidang = tautanBidang && adalahBidang(p.bidang);
   const dokumentasi = p.dokumentasi.find((d) => d.tanggal === tanggal) ?? p.dokumentasi[0];
 
   return (

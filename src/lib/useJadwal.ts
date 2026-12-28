@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ambilJadwal, jadiProker, type BarisJadwal } from "./jadwal";
+import { useEffect, useMemo, useState } from "react";
+import { ambilJadwal, gabungJadwal, type BarisJadwal } from "./jadwal";
 import type { Proker } from "./tipe";
 
-/** Proker dari server, dengan jadwal pengurus yang diperbarui begitu halaman terbuka. */
-export function useJadwal(dariServer: Proker[]) {
-  const [jadwal, setJadwal] = useState(() => dariServer.filter((p) => p.dariForm));
+/** Proker dari berkas yang digabung dengan jadwal dari kalender, dan diperbarui begitu halaman terbuka. */
+export function useJadwal(berkas: Proker[], dariServer: BarisJadwal[]) {
+  const [baris, setBaris] = useState(dariServer);
 
   useEffect(() => {
     let batal = false;
     // Kalau gagal, jadwal dari server tetap dipakai.
     ambilJadwal({ cache: "no-store" }).then(
-      (baris) => !batal && setJadwal(baris.map(jadiProker)),
+      (terbaru) => !batal && setBaris(terbaru),
       () => {},
     );
     return () => {
@@ -21,8 +21,8 @@ export function useJadwal(dariServer: Proker[]) {
   }, []);
 
   return {
-    proker: [...dariServer.filter((p) => !p.dariForm), ...jadwal],
-    taruh: (baris: BarisJadwal) => setJadwal((lama) => [...lama.filter((p) => p.id !== baris.id), jadiProker(baris)]),
-    buang: (id: string) => setJadwal((lama) => lama.filter((p) => p.id !== id)),
+    proker: useMemo(() => gabungJadwal(berkas, baris), [berkas, baris]),
+    taruh: (b: BarisJadwal) => setBaris((lama) => [...lama.filter((x) => x.id !== b.id), b]),
+    buang: (id: string) => setBaris((lama) => lama.filter((x) => x.id !== id)),
   };
 }

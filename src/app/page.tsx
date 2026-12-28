@@ -61,7 +61,7 @@ export default async function Beranda() {
         </Sudut>
       </section>
 
-      <KegiatanTerdekat proker={[...semuaProker, ...(await jadwalServer())]} hariIni={hariIniKairo()} />
+      <KegiatanTerdekat proker={semuaProker} jadwal={await jadwalServer()} hariIni={hariIniKairo()} />
 
       <section aria-labelledby="bidang" className="flex flex-col gap-7 px-pinggir pt-[clamp(36px,4.6vw,64px)] pb-[clamp(48px,6vw,80px)]">
         <Muncul className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

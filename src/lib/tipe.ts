@@ -17,6 +17,8 @@ export type Situs = {
   warnaLatar: string;
   /** Warna jadwal yang dibuat Direktur di kalender. */
   warnaDirektur: string;
+  /** Warna jadwal dari Badan Pengurus Harian. */
+  warnaBph: string;
   kontak: { email: string; instagram: string };
 };
 
@@ -44,7 +46,8 @@ export type Bidang = {
 
 export type JenisAcara = { id: string; nama: string };
 
-export type Jabatan = "kepala" | "sekretaris" | "anggota";
+/** Peran yang dipilih saat masuk. Daftarnya harus sama dengan yang diizinkan di supabase/migrations. */
+export type Peran = "direktur" | "bph" | "kepala" | "sekretaris" | "anggota";
 
 export type Sesi = { tanggal: string; judul?: string };
 
@@ -81,16 +84,14 @@ export type Pengurus = {
 
 /** Proker yang sudah digabung dengan data bidang dan nama penanggung jawabnya. */
 export type Proker = Omit<DataProker, "bidang" | "pic" | "jenis"> & {
-  /** Asal jadwalnya. Untuk jadwal dari Direktur, isinya "Direktur" dari lib/asal.ts. */
+  /** Asal jadwalnya. Untuk jadwal dari Direktur dan BPH, isinya dari lib/asal.ts. */
   bidang: Bidang;
   jenis?: JenisAcara;
   pic: { id: string; nama: string }[];
   /** Dokumentasi yang sudah ada, untuk tautan ke halaman Dokumentasi. */
   dokumentasi: { tanggal: string; jangkar: string }[];
-  /** Ditambahkan pengurus lewat kalender, bukan dari proker.json. */
+  /** Ditambahkan lewat kalender, bukan dari proker.json. */
   dariForm?: boolean;
-  /** `id` akun yang menambahkannya. Kosong untuk jadwal dari Direktur. */
-  pembuat?: string;
 };
 
 export type FotoKegiatan = { berkas: string; keterangan: string };

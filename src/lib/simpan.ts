@@ -1,4 +1,4 @@
-import { adalahDirektur } from "./asal";
+import { adalahBidang } from "./asal";
 import { ZONA, rentangJam, selisihHari, tambahHari } from "./tanggal";
 import type { Proker } from "./tipe";
 
@@ -17,7 +17,7 @@ const keterangan = (p: Proker) =>
   [
     p.deskripsi,
     p.contoh && "Tanggal ini masih contoh dan bisa berubah.",
-    `${adalahDirektur(p.bidang) ? "Direktur" : `Bidang ${p.bidang.nama}`}, Direktorat PSDM PPIDK Timtengka.`,
+    `${adalahBidang(p.bidang) ? `Bidang ${p.bidang.nama}` : p.bidang.nama}, Direktorat PSDM PPIDK Timtengka.`,
   ]
     .filter(Boolean)
     .join("\n\n");

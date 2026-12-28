@@ -1,28 +1,45 @@
 import dataBidang from "@content/bidang.json";
 import dataJenis from "@content/jenis-acara.json";
 import dataSitus from "@content/situs.json";
-import type { Bidang, Jabatan, JenisAcara } from "./tipe";
+import type { Bidang, JenisAcara, Peran } from "./tipe";
 
-const direktur: Bidang = { slug: "direktur", nama: "Direktur", warna: dataSitus.warnaDirektur, deskripsi: "", tupoksi: [] };
+const pusat = (slug: string, nama: string, warna: string, namaPendek?: string): Bidang => ({ slug, nama, namaPendek, warna, deskripsi: "", tupoksi: [] });
 
-/** Siapa saja yang membuat jadwal: Direktur, lalu setiap bidang. */
-export const semuaAsal: Bidang[] = [direktur, ...dataBidang];
+/** Asal jadwal: Direktur, Badan Pengurus Harian, lalu setiap bidang. */
+export const semuaAsal: Bidang[] = [
+  pusat("direktur", "Direktur", dataSitus.warnaDirektur),
+  pusat("bph", "Badan Pengurus Harian", dataSitus.warnaBph, "BPH"),
+  ...dataBidang,
+];
 
-export const cariAsal = (slug: string): Bidang =>
-  semuaAsal.find((a) => a.slug === slug) ?? { ...direktur, slug, nama: slug, warna: dataSitus.warnaUtama };
+export const cariAsal = (slug: string): Bidang => semuaAsal.find((a) => a.slug === slug) ?? pusat(slug, slug, dataSitus.warnaUtama);
 
-export const adalahDirektur = (asal: { slug: string }) => asal.slug === direktur.slug;
+/** Benar untuk tiga bidang, salah untuk Direktur dan BPH. */
+export const adalahBidang = (asal: { slug: string }) => dataBidang.some((b) => b.slug === asal.slug);
 
-/** Jabatan yang bisa dipilih saat mendaftar. Daftarnya harus sama dengan yang diizinkan di supabase/migrations. */
-export const semuaJabatan: { id: Jabatan; nama: string }[] = [
-  { id: "kepala", nama: "Kepala Bidang" },
-  { id: "sekretaris", nama: "Sekretaris Bidang" },
-  { id: "anggota", nama: "Anggota Bidang" },
+type IsiPeran = {
+  id: Peran;
+  nama: string;
+  /** Yang diminta saat masuk. Aturannya diperiksa lagi di database. */
+  bidang?: true;
+  isiNama?: true;
+  /** Nama kodenya. Kosong untuk anggota, yang masuk tanpa kode. */
+  kode?: string;
+};
+
+export const semuaPeran: IsiPeran[] = [
+  { id: "direktur", nama: "Direktur", kode: "Kode Direktur" },
+  { id: "bph", nama: "Badan Pengurus Harian", isiNama: true, kode: "Kode BPH" },
+  { id: "kepala", nama: "Kepala Bidang", bidang: true, kode: "Kode bidang" },
+  { id: "sekretaris", nama: "Sekretaris Bidang", bidang: true, kode: "Kode bidang" },
+  { id: "anggota", nama: "Anggota Bidang", bidang: true, isiNama: true },
 ];
 
 /** Misalnya "Sekretaris Bidang Kaderisasi", atau "Direktur". */
-export const tulisJabatan = ({ asal, jabatan }: { asal: string; jabatan?: Jabatan }) =>
-  [semuaJabatan.find((j) => j.id === jabatan)?.nama, cariAsal(asal).nama].filter(Boolean).join(" ");
+export function tulisPeran({ peran, asal }: { peran: Peran; asal: string }) {
+  const p = semuaPeran.find((x) => x.id === peran)!;
+  return p.bidang ? `${p.nama} ${cariAsal(asal).nama}` : p.nama;
+}
 
 export const semuaJenis: JenisAcara[] = dataJenis;
 

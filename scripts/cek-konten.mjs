@@ -189,7 +189,7 @@ if (fSitus) {
           salah(`warna ${x} terlalu dekat dengan warnaUtama, jadi tulisan sulit dibaca. Pilih warna yang lebih terang.`);
         }
       },
-      warnaSorotan: warna, warnaDirektur: warnaGelap,
+      warnaSorotan: warna, warnaDirektur: warnaGelap, warnaBph: warnaGelap,
       kontak: (x, salah) => {
         if (!objek(x)) return salah("harus diapit kurung kurawal { }.");
         periksaBentuk(x, "kontak", fSitus.lapor, { wajib: { email: teks, instagram: teks } });
@@ -215,7 +215,7 @@ bidang.forEach((b, i) =>
   periksaBentuk(b, String(i), fBidang.lapor, {
     wajib: {
       slug: (x, salah) => {
-        if (x === "direktur") return salah('"direktur" sudah dipakai untuk jadwal dari Direktur. Pilih slug lain.');
+        if (x === "direktur" || x === "bph") return salah(`"${x}" sudah dipakai untuk jadwal dari Direktur dan BPH. Pilih slug lain.`);
         kodeAlamat("event-komunitas")(x, salah);
       },
       nama: teks, warna: warnaGelap, deskripsi: teks, tupoksi: daftarTeks,

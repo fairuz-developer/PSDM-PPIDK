@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
+import { semuaAsal, semuaJenis, tulisPeran } from "@/lib/asal";
 import { susunAcara, susunBulan, type Batang } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
 import {
@@ -12,7 +12,7 @@ import type { BarisJadwal } from "@/lib/jadwal";
 import type { Acara, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
-import { aturSesi, bolehKelola, keluar, useSesi } from "@/lib/useSesi";
+import { aturSesi, keluar, useSesi } from "@/lib/useSesi";
 import { AksiJadwal } from "./AksiJadwal";
 import { DetailProker } from "./DetailProker";
 import { FormJadwal } from "./FormJadwal";
@@ -23,17 +23,18 @@ import { LabelStatus } from "./LabelStatus";
 import { MasukPengurus } from "./MasukPengurus";
 import { TombolBulan } from "./TombolBulan";
 
-export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker: Proker[]; hariIni: string }) {
-  const { proker, taruh, buang } = useJadwal(prokerServer);
+export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string }) {
+  const { proker, taruh, buang } = useJadwal(berkas, jadwal);
   const sesi = useSesi();
   const hariIni = useHariIni(dariServer);
   const [asal, setAsal] = useState<string | null>(null);
   const [jenis, setJenis] = useState("");
   const [tampilan, setTampilan] = useState<"bulan" | "daftar">("bulan");
   const [dibuka, setDibuka] = useState<Acara | null>(null);
-  // Jendela pengurus. Jendela masuk bisa muncul di atas formulir kalau sesinya habis saat menyimpan.
+  const [menyusul, setMenyusul] = useState<Proker | null>(null);
+  // Jendela masuk bisa muncul di atas formulir kalau sesinya habis saat menyimpan.
   const [formulir, setFormulir] = useState<{ lama?: Proker } | null>(null);
-  const [masuk, setMasuk] = useState<"tambah" | "ulang" | null>(null);
+  const [masuk, setMasuk] = useState<{ lanjut?: { lama?: Proker } } | null>(null);
   const [kabar, setKabar] = useState("");
   // Kalender dibuka di bulan kegiatan terdekat.
   const [bulan, setBulan] = useState(() =>
@@ -42,6 +43,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
   // Arah geser kotak bulan. Kosong sampai bulannya diganti.
   const [gerak, setGerak] = useState("");
 
+  const tanpaTanggal = proker.filter((p) => !p.tanggalMulai && (!asal || p.bidang.slug === asal) && (!jenis || p.jenis?.id === jenis));
   const jenisAda = semuaJenis.filter((j) => proker.some((p) => p.jenis?.id === j.id));
   const acara = susunAcara(proker.filter((p) => (!asal || p.bidang.slug === asal) && (!jenis || p.jenis?.id === jenis)));
   const bulanIni = acara.filter((a) => bulanDari(a.mulai) <= bulan && bulanDari(a.selesai) >= bulan);
@@ -55,14 +57,47 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
 
   const sesiHabis = () => {
     aturSesi(null);
-    setMasuk("ulang");
+    setMasuk({});
   };
+
+  /** Membuka formulir. Yang belum masuk memilih perannya dulu, lalu langsung ke formulirnya. */
+  function bukaFormulir(isi: { lama?: Proker }) {
+    setKabar("");
+    setDibuka(null);
+    setMenyusul(null);
+    if (sesi) setFormulir(isi);
+    else setMasuk({ lanjut: isi });
+  }
+
+  const kelola = (p: Proker) =>
+    sesi ? (
+      <AksiJadwal
+        proker={p}
+        sesi={sesi}
+        onUbah={() => bukaFormulir({ lama: p })}
+        onTerhapus={(baris) => {
+          if (baris) taruh(baris);
+          else buang(p.id);
+          setKabar(`“${p.nama}” sudah dihapus dari kalender.`);
+          setDibuka(null);
+          setMenyusul(null);
+        }}
+        onSesiHabis={sesiHabis}
+      />
+    ) : (
+      <div className="flex flex-wrap items-center gap-x-4 border-t border-garis pt-4">
+        <p className="text-base">Pengurus PSDM?</p>
+        <button type="button" onClick={() => bukaFormulir({ lama: p })} className={TAUTAN}>
+          Masuk untuk mengubah jadwal ini
+        </button>
+      </div>
+    );
 
   function tersimpan(baris: BarisJadwal) {
     taruh(baris);
     setFormulir(null);
     // Pastikan jadwalnya langsung terlihat.
-    pindahBulan(bulanDari(baris.tanggal_mulai));
+    pindahBulan(bulanDari(baris.tanggal_mulai!));
     if (asal !== baris.asal) setAsal(null);
     if (jenis !== baris.jenis) setJenis("");
     setKabar(`“${baris.nama}” sudah tersimpan dan tampil di kalender.`);
@@ -107,11 +142,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           </div>
           <button
             type="button"
-            onClick={() => {
-              setKabar("");
-              if (sesi) setFormulir({});
-              else setMasuk("tambah");
-            }}
+            onClick={() => bukaFormulir({})}
             className="flex min-h-[52px] items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas"
           >
             <Ikon nama="simpan" />
@@ -145,12 +176,12 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
       {sesi && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-tombol bg-lembut px-4 py-1.5">
           <p className="py-1.5 text-base">
-            Masuk sebagai <strong>{sesi.nama ?? tulisJabatan(sesi)}</strong>
-            {sesi.nama && `, ${tulisJabatan(sesi)}`}
+            Masuk sebagai <strong>{sesi.nama ?? tulisPeran(sesi)}</strong>
+            {sesi.nama && `, ${tulisPeran(sesi)}`}
           </p>
           <div className="flex gap-x-5">
             <Link href="/pengurus" className={`flex items-center ${TAUTAN}`}>
-              {sesi.nama ? "Akunku" : "Kelola pengurus"}
+              Perubahan terakhir
             </Link>
             <button
               type="button"
@@ -193,39 +224,49 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
         <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada jadwal{(asal || jenis) && " untuk pilihan ini"}.</p>
       )}
 
+      {!!tanpaTanggal.length && (
+        <section aria-labelledby="menyusul" className="flex flex-col gap-2.5 border-t border-garis-muda pt-5">
+          <h3 id="menyusul" className="judul text-[22px] leading-tight">
+            Belum ada tanggalnya
+          </h3>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-3">
+            {tanpaTanggal.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setMenyusul(p)}
+                style={gayaBidang(p.bidang)}
+                className="flex items-center gap-4 rounded-kartu border border-garis-muda bg-kertas p-3 text-left text-base leading-snug hover:border-aksen"
+              >
+                <KotakTanggal />
+                <span className="min-w-0">
+                  <span className="block text-[17px] font-bold">{p.nama}</span>
+                  <span className="block font-semibold text-aksen-tua">{p.bidang.namaPendek ?? p.bidang.nama}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <p className="text-base text-samar">
         {acara.some((a) => a.proker.contoh) && "Sebagian tanggal di sini masih contoh dan ditandai di detailnya. "}
-        Proker yang belum punya tanggal tidak tampil di kalender dan muncul sebagai “Jadwal menyusul” di halaman bidangnya.
-        {!sesi && " Tombol “Tambah jadwal” khusus pengurus PSDM yang sudah mendaftar."}
+        Semua pengurus PSDM boleh menambah dan mengubah jadwal. Setiap perubahan tercatat di{" "}
+        <Link href="/pengurus" className="font-semibold text-tinta underline underline-offset-4">
+          Ruang Pengurus
+        </Link>
+        .
       </p>
 
       {dibuka && (
         <DetailProker
           proker={dibuka.proker}
           tanggal={dibuka.mulai}
+          kelola={kelola(dibuka.proker)}
           onTutup={() => setDibuka(null)}
-          kelola={
-            sesi &&
-            bolehKelola(sesi, dibuka.proker) && (
-              <AksiJadwal
-                id={dibuka.proker.id}
-                sesi={sesi}
-                onUbah={() => {
-                  setKabar("");
-                  setFormulir({ lama: dibuka.proker });
-                  setDibuka(null);
-                }}
-                onTerhapus={() => {
-                  buang(dibuka.proker.id);
-                  setKabar(`“${dibuka.proker.nama}” sudah dihapus dari kalender.`);
-                  setDibuka(null);
-                }}
-                onSesiHabis={sesiHabis}
-              />
-            )
-          }
         />
       )}
+      {menyusul && <DetailProker proker={menyusul} kelola={kelola(menyusul)} onTutup={() => setMenyusul(null)} />}
       {formulir && (
         <FormJadwal
           sesi={sesi}
@@ -241,7 +282,7 @@ export function Kalender({ proker: prokerServer, hariIni: dariServer }: { proker
           onTutup={() => setMasuk(null)}
           onMasuk={() => {
             setMasuk(null);
-            if (masuk === "tambah") setFormulir({});
+            if (masuk.lanjut) setFormulir(masuk.lanjut);
           }}
         />
       )}

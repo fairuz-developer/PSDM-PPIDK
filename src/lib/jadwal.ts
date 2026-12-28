@@ -2,8 +2,8 @@ import { cariAsal, cariJenis } from "./asal";
 import { hariIniKairo } from "./tanggal";
 import type { Proker } from "./tipe";
 
-// Jadwal yang ditambahkan pengurus lewat kalender disimpan di Supabase. Skemanya di folder supabase/migrations.
-// Kunci di bawah memang boleh dilihat umum: ia hanya bisa membaca jadwal dan memanggil fungsi yang memeriksa kode pengurus.
+// Jadwal yang ditambahkan dan diubah lewat kalender disimpan di Supabase. Skemanya di folder supabase/migrations.
+// Kunci di bawah memang boleh dilihat umum: ia hanya bisa membaca jadwal dan memanggil fungsi yang memeriksa siapa yang masuk.
 const ALAMAT = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://jrunfszdexumwxfnthtr.supabase.co";
 const KUNCI = "sb_publishable_lxec_nxC__r_ZHB3TF0T0Q_WjB0VkWl";
 
@@ -11,21 +11,25 @@ export type BarisJadwal = {
   id: string;
   nama: string;
   asal: string;
-  jenis: string;
-  tanggal_mulai: string;
-  tanggal_selesai: string;
+  jenis: string | null;
+  tanggal_mulai: string | null;
+  tanggal_selesai: string | null;
+  /** Tanggal setiap pertemuan, untuk acara yang tidak berturut-turut. */
+  pertemuan: string[] | null;
   jam_mulai: string | null;
   jam_selesai: string | null;
   tempat: string | null;
   keterangan: string | null;
-  pembuat: string | null;
+  /** `id` di proker.json kalau baris ini menggantikan proker yang ditulis di sana. */
+  proker: string | null;
+  /** Hanya untuk baris yang punya `proker`: prokernya disembunyikan. */
+  dihapus: boolean;
 };
 
-const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,jam_mulai,jam_selesai,tempat,keterangan,pembuat";
+const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,pertemuan,jam_mulai,jam_selesai,tempat,keterangan,proker,dihapus";
 
-export async function ambilJadwal(opsi: RequestInit, id?: string): Promise<BarisJadwal[]> {
-  const cari = new URLSearchParams({ select: KOLOM, order: "tanggal_mulai,jam_mulai", ...(id && { id: `eq.${id}` }) });
-  const jawaban = await fetch(`${ALAMAT}/rest/v1/jadwal?${cari}`, {
+export async function ambilJadwal(opsi: RequestInit): Promise<BarisJadwal[]> {
+  const jawaban = await fetch(`${ALAMAT}/rest/v1/jadwal?${new URLSearchParams({ select: KOLOM, order: "tanggal_mulai,jam_mulai" })}`, {
     headers: { apikey: KUNCI },
     signal: AbortSignal.timeout(8000),
     ...opsi,
@@ -35,9 +39,9 @@ export async function ambilJadwal(opsi: RequestInit, id?: string): Promise<Baris
 }
 
 /** Jadwal untuk halaman yang dibuat server. Kalau Supabase tidak menjawab saat situs tayang, halaman lama tetap dipakai. */
-export async function jadwalServer(id?: string): Promise<Proker[]> {
+export async function jadwalServer(): Promise<BarisJadwal[]> {
   try {
-    return (await ambilJadwal({ next: { revalidate: 60 } }, id)).map(jadiProker);
+    return await ambilJadwal({ next: { revalidate: 60 } });
   } catch (galat) {
     if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") throw galat;
     console.warn("Jadwal dari Supabase dilewati:", galat);
@@ -45,24 +49,37 @@ export async function jadwalServer(id?: string): Promise<Proker[]> {
   }
 }
 
-export function jadiProker(b: BarisJadwal): Proker {
+/** Proker dari berkas, dengan perubahan dan jadwal tambahan dari kalender. */
+export function gabungJadwal(berkas: Proker[], baris: BarisJadwal[]): Proker[] {
+  const ubahan = new Map(baris.map((b) => [b.proker, b]));
+  return [
+    ...berkas.flatMap((p) => {
+      const b = ubahan.get(p.id);
+      return b ? (b.dihapus ? [] : [jadiProker(b, p)]) : [p];
+    }),
+    ...baris.filter((b) => !b.proker).map((b) => jadiProker(b)),
+  ];
+}
+
+function jadiProker(b: BarisJadwal, berkas?: Proker): Proker {
   const hariIni = hariIniKairo();
-  const jam = [b.jam_mulai, b.jam_selesai].flatMap((j) => (j ? [j.slice(0, 5)] : [])).join("-");
+  const mulai = b.tanggal_mulai!;
+  const selesai = b.tanggal_selesai!;
   return {
-    id: b.id,
+    id: berkas?.id ?? b.id,
     nama: b.nama,
     bidang: cariAsal(b.asal),
-    jenis: cariJenis(b.jenis),
+    jenis: cariJenis(b.jenis!),
     deskripsi: b.keterangan ?? "",
-    tanggalMulai: b.tanggal_mulai,
-    tanggalSelesai: b.tanggal_selesai,
-    jam: jam || undefined,
+    tanggalMulai: mulai,
+    tanggalSelesai: selesai,
+    sesi: b.pertemuan?.map((tanggal, i) => ({ tanggal, judul: berkas?.sesi?.[i]?.judul ?? `Pertemuan ${i + 1}` })),
+    jam: [b.jam_mulai, b.jam_selesai].flatMap((j) => (j ? [j.slice(0, 5)] : [])).join("-") || undefined,
     tempat: b.tempat ?? undefined,
-    status: b.tanggal_selesai < hariIni ? "selesai" : b.tanggal_mulai <= hariIni ? "berjalan" : "rencana",
-    pic: [],
-    dokumentasi: [],
-    dariForm: true,
-    pembuat: b.pembuat ?? undefined,
+    status: selesai < hariIni ? "selesai" : mulai <= hariIni ? "berjalan" : "rencana",
+    pic: berkas?.pic ?? [],
+    dokumentasi: berkas?.dokumentasi ?? [],
+    dariForm: !berkas,
   };
 }
 
@@ -70,21 +87,16 @@ export function jadiProker(b: BarisJadwal): Proker {
 const PESAN = {
   koneksi: "Tidak bisa terhubung. Cek internetmu, lalu coba lagi.",
   gangguan: "Penyimpanan jadwal sedang bermasalah. Coba lagi beberapa menit lagi.",
+  "pilihan-salah": "Pilihannya belum lengkap. Muat ulang halamannya, lalu coba lagi.",
   "kode-salah": "Kodenya tidak cocok. Cek lagi pilihan di atas dan kodenya.",
-  "akun-salah": "Bidang, nama, atau kodenya tidak cocok. Tulis nama persis seperti saat mendaftar.",
-  "kode-bidang-salah": "Kode bidangnya tidak cocok. Cek lagi bidang yang kamu pilih, atau minta kode terbaru ke Direktur.",
-  "kode-lemah": "Kode pribadinya belum cukup aman. Pakai minimal 8 karakter dengan huruf dan angka, tanpa namamu, dan jangan sama dengan kode bidang.",
-  "kode-kepala-lemah": "Kodenya belum bisa dipakai. Tulis 8 sampai 60 karakter dengan huruf, dan jangan sama dengan kode bidang.",
-  "nama-dipakai": "Nama itu dipakai akun lain di bidang ini. Hapus dulu akun yang satunya.",
-  "nama-ada": "Nama itu sudah terdaftar di bidang ini. Kalau itu kamu, pilih “Sudah terdaftar”.",
-  "kepala-ada": "Bidang ini sudah punya Kepala Bidang. Hubungi Direktur kalau orangnya berganti.",
-  "akun-tidak-lengkap": "Nama harus 3 sampai 80 huruf, dan jabatannya harus dipilih.",
-  "akun-tidak-ada": "Akun ini sudah dihapus. Muat ulang halamannya.",
-  "bidang-penuh": "Bidang ini sudah punya terlalu banyak akun. Minta Direktur menghapus yang tidak dipakai.",
-  "terlalu-sering": "Terlalu banyak percobaan. Coba lagi 15 menit lagi.",
+  "nama-salah": "Tulis namamu, 2 sampai 80 huruf.",
+  "kode-lemah": "Kodenya belum bisa dipakai. Tulis 3 sampai 60 karakter dengan huruf. Nomor saja tidak bisa.",
+  "kode-direktur-lemah": "Kode Direktur membuka semua kode lain. Tulis minimal 8 karakter dengan huruf dan angka.",
+  "kode-sama": "Kode Direktur harus berbeda dari kode lainnya.",
+  "terlalu-sering": "Terlalu banyak percobaan. Coba lagi nanti.",
   "sesi-habis": "Kamu perlu masuk lagi.",
-  "bukan-hak": "Kamu hanya bisa menambah jadwal untuk bidangmu sendiri.",
-  "tidak-ada": "Jadwal ini sudah dihapus, atau kamu tidak berhak mengelolanya.",
+  "tidak-ada": "Jadwal ini baru saja dihapus orang lain. Muat ulang halamannya.",
+  "sudah-sama": "Jadwalnya sudah sama seperti sebelum perubahan ini.",
   "isian-salah": "Ada isian yang tidak bisa disimpan. Cek lagi tanggal dan jamnya.",
   penuh: "Tempat penyimpanan jadwal sudah penuh. Hapus dulu jadwal yang lama.",
 };

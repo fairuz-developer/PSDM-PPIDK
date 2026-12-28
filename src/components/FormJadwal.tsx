@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { adalahDirektur, cariAsal, semuaAsal, semuaJenis, tulisJabatan } from "@/lib/asal";
+import { semuaAsal, semuaJenis, tulisPeran } from "@/lib/asal";
 import { panggil, tulisGalat, type BarisJadwal } from "@/lib/jadwal";
 import { tambahHari, tulisJamKairo } from "@/lib/tanggal";
 import type { Proker } from "@/lib/tipe";
@@ -10,7 +10,11 @@ import { Dialog } from "./Dialog";
 import { ISIAN, Kolom, PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA } from "./Formulir";
 import { JamSetempat } from "./JamSetempat";
 
-/** Formulir untuk menambah jadwal, atau mengubahnya kalau `lama` diisi. */
+const AWAL = "2026-01-01";
+const AKHIR = "2099-12-31";
+const TAUTAN = "min-h-11 self-start text-left text-base font-semibold underline underline-offset-4 hover:decoration-2";
+
+/** Formulir untuk menambah jadwal, atau mengubahnya kalau `lama` diisi. Semua yang masuk boleh memilih asal mana pun. */
 export function FormJadwal({
   sesi,
   lama,
@@ -27,7 +31,6 @@ export function FormJadwal({
   onSesiHabis: () => void;
   onTutup: () => void;
 }) {
-  const saya = sesi && cariAsal(sesi.asal);
   const [jamMulai, jamSelesai] = lama?.jam?.split("-") ?? [];
   const [isi, setIsi] = useState({
     nama: lama?.nama ?? "",
@@ -40,6 +43,8 @@ export function FormJadwal({
     tempat: lama?.tempat ?? "",
     keterangan: lama?.deskripsi ?? "",
   });
+  // Kosong kalau acaranya sekali atau berhari-hari berturut-turut.
+  const [pertemuan, setPertemuan] = useState<string[] | null>(lama?.sesi?.map((s) => s.tanggal) ?? null);
   const [galat, setGalat] = useState("");
   const [sibuk, setSibuk] = useState(false);
 
@@ -48,18 +53,20 @@ export function FormJadwal({
     onChange: (e: { target: { value: string } }) => setIsi({ ...isi, [nama]: e.target.value }),
     className: ISIAN,
   });
+  const tanggalPertama = pertemuan ? pertemuan.filter(Boolean).toSorted()[0] : isi.tanggal_mulai;
   const jam = isi.jam_mulai && [isi.jam_mulai, isi.jam_selesai].filter(Boolean).join("-");
 
   async function simpan(e: React.FormEvent) {
     e.preventDefault();
     if (sibuk) return;
     if (isi.jam_mulai && isi.jam_mulai === isi.jam_selesai) return setGalat("Jam mulai dan jam selesai tidak boleh sama.");
+    if (pertemuan && new Set(pertemuan).size < pertemuan.length) return setGalat("Ada dua pertemuan di tanggal yang sama.");
     setGalat("");
     setSibuk(true);
     const hasil = await panggil<{ jadwal: BarisJadwal }>("simpan_jadwal", {
       p_token: sesi?.token ?? "",
-      p_id: lama?.id ?? null,
-      p_isi: { ...isi, jam_mulai: isi.jam_mulai || null, jam_selesai: (isi.jam_mulai && isi.jam_selesai) || null },
+      ...(lama && (lama.dariForm ? { p_id: lama.id } : { p_proker: lama.id })),
+      p_isi: { ...isi, pertemuan, jam_mulai: isi.jam_mulai || null, jam_selesai: (isi.jam_mulai && isi.jam_selesai) || null },
     });
     setSibuk(false);
     if (!hasil.galat) return onTersimpan(hasil.jadwal);
@@ -69,7 +76,7 @@ export function FormJadwal({
 
   return (
     <Dialog
-      atas={sesi ? [sesi.nama, tulisJabatan(sesi)].filter(Boolean).join(", ") : "Khusus pengurus"}
+      atas={sesi ? [sesi.nama, tulisPeran(sesi)].filter(Boolean).join(", ") : "Kalender bersama"}
       judul={lama ? "Ubah jadwal" : "Tambah jadwal"}
       latar="bg-utama"
       tutupDiLuar={false}
@@ -82,13 +89,11 @@ export function FormJadwal({
         <div className="grid gap-5 sm:grid-cols-2">
           <Kolom nama="Dari">
             <select required {...kolom("asal")}>
-              {semuaAsal
-                .filter((a) => !saya || adalahDirektur(saya) || a.slug === saya.slug || a.slug === isi.asal)
-                .map((a) => (
-                  <option key={a.slug} value={a.slug}>
-                    {a.nama}
-                  </option>
-                ))}
+              {semuaAsal.map((a) => (
+                <option key={a.slug} value={a.slug}>
+                  {a.nama}
+                </option>
+              ))}
             </select>
           </Kolom>
           <Kolom nama="Jenis acara">
@@ -103,28 +108,41 @@ export function FormJadwal({
               ))}
             </select>
           </Kolom>
-          <Kolom nama="Tanggal mulai">
-            <input
-              type="date"
-              required
-              min="2026-01-01"
-              max="2099-12-31"
-              {...kolom("tanggal_mulai")}
-              onChange={({ target: { value: mulai } }) =>
-                // Tanggal selesai ikut bergeser selama acaranya sehari.
-                setIsi({ ...isi, tanggal_mulai: mulai, tanggal_selesai: isi.tanggal_selesai > mulai && isi.tanggal_selesai !== isi.tanggal_mulai ? isi.tanggal_selesai : mulai })
-              }
-            />
-          </Kolom>
-          <Kolom nama="Tanggal selesai">
-            <input
-              type="date"
-              required
-              min={isi.tanggal_mulai || undefined}
-              max={isi.tanggal_mulai ? tambahHari(isi.tanggal_mulai, 366) : undefined}
-              {...kolom("tanggal_selesai")}
-            />
-          </Kolom>
+        </div>
+        {pertemuan ? (
+          <Pertemuan tanggal={pertemuan} onUbah={setPertemuan} onSatukan={() => setPertemuan(null)} />
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Kolom nama="Tanggal mulai">
+                <input
+                  type="date"
+                  required
+                  min={AWAL}
+                  max={AKHIR}
+                  {...kolom("tanggal_mulai")}
+                  onChange={({ target: { value: mulai } }) =>
+                    // Tanggal selesai ikut bergeser selama acaranya sehari.
+                    setIsi({ ...isi, tanggal_mulai: mulai, tanggal_selesai: isi.tanggal_selesai > mulai && isi.tanggal_selesai !== isi.tanggal_mulai ? isi.tanggal_selesai : mulai })
+                  }
+                />
+              </Kolom>
+              <Kolom nama="Tanggal selesai">
+                <input
+                  type="date"
+                  required
+                  min={isi.tanggal_mulai || undefined}
+                  max={isi.tanggal_mulai ? tambahHari(isi.tanggal_mulai, 366) : undefined}
+                  {...kolom("tanggal_selesai")}
+                />
+              </Kolom>
+            </div>
+            <button type="button" onClick={() => setPertemuan([isi.tanggal_mulai, isi.tanggal_selesai === isi.tanggal_mulai ? "" : isi.tanggal_selesai])} className={TAUTAN}>
+              Acaranya beberapa pertemuan terpisah
+            </button>
+          </div>
+        )}
+        <div className="grid gap-5 sm:grid-cols-2">
           <Kolom nama="Jam mulai, waktu Kairo">
             <input type="time" required={!!isi.jam_selesai} {...kolom("jam_mulai")} />
           </Kolom>
@@ -133,10 +151,10 @@ export function FormJadwal({
           </Kolom>
         </div>
         <div className="-mt-2 text-base text-redup">
-          {jam && isi.tanggal_mulai ? (
+          {jam && tanggalPertama ? (
             <>
-              {tulisJamKairo(jam, isi.tanggal_mulai)}
-              <JamSetempat jam={jam} tanggal={isi.tanggal_mulai} className="font-semibold text-tinta" />
+              {tulisJamKairo(jam, tanggalPertama)}
+              <JamSetempat jam={jam} tanggal={tanggalPertama} className="font-semibold text-tinta" />
             </>
           ) : (
             "Jam boleh dikosongkan kalau acaranya seharian atau belum pasti."
@@ -159,5 +177,42 @@ export function FormJadwal({
         </div>
       </form>
     </Dialog>
+  );
+}
+
+function Pertemuan({ tanggal, onUbah, onSatukan }: { tanggal: string[]; onUbah: (baru: string[]) => void; onSatukan: () => void }) {
+  return (
+    <fieldset className="flex min-w-0 flex-col gap-3">
+      <legend className="mb-1.5 font-semibold">Tanggal pertemuan</legend>
+      {tanggal.map((t, i) => (
+        <div key={i} className="flex items-center gap-2.5">
+          <input
+            type="date"
+            required
+            min={AWAL}
+            max={AKHIR}
+            aria-label={`Pertemuan ${i + 1}`}
+            value={t}
+            onChange={(e) => onUbah(tanggal.with(i, e.target.value))}
+            className={ISIAN}
+          />
+          {tanggal.length > 2 && (
+            <button type="button" aria-label={`Hapus pertemuan ${i + 1}`} onClick={() => onUbah(tanggal.toSpliced(i, 1))} className={TOMBOL_BIASA}>
+              Hapus
+            </button>
+          )}
+        </div>
+      ))}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        {tanggal.length < 40 && (
+          <button type="button" onClick={() => onUbah([...tanggal, ""])} className={TOMBOL_BIASA}>
+            Tambah pertemuan
+          </button>
+        )}
+        <button type="button" onClick={onSatukan} className={TAUTAN}>
+          Pakai tanggal mulai dan selesai saja
+        </button>
+      </div>
+    </fieldset>
   );
 }

@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Kalender",
-  description: "Semua jadwal Direktur, Kaderisasi, Pengembangan Kompetensi dan Karir, serta Event dan Komunitas dalam satu kalender.",
+  description: "Semua jadwal Direktur, BPH, Kaderisasi, Pengembangan Kompetensi dan Karir, serta Event dan Komunitas dalam satu kalender.",
 };
 
 export default async function HalamanKalender() {
@@ -19,7 +19,7 @@ export default async function HalamanKalender() {
         Jam ditulis dalam waktu Kairo. Kalau kamu berada di zona waktu lain, jam di tempatmu ikut ditulis di agenda dan detail
         acara.
       </Panggung>
-      <Kalender proker={[...semuaProker, ...(await jadwalServer())]} hariIni={hariIniKairo()} />
+      <Kalender proker={semuaProker} jadwal={await jadwalServer()} hariIni={hariIniKairo()} />
     </main>
   );
 }
