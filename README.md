@@ -36,11 +36,13 @@ Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang be
 
 ## Menambah jadwal lewat website
 
-Pengurus perlu punya akun dulu. Mendaftarnya cukup sekali:
+Sekretaris dan anggota perlu punya akun dulu. Mendaftarnya cukup sekali:
 
 1. Minta **kode bidang** ke Direktur.
 2. Buka halaman **Ruang Pengurus** (`/pengurus`), lalu pilih **Daftar baru**.
 3. Isi bidang, jabatan, nama, dan kode bidang, lalu buat **kode pribadi**. Setelah itu kamu langsung masuk, dan browser itu mengingatmu selama 30 hari.
+
+**Kepala Bidang** tidak perlu mendaftar. Di **Masuk sebagai**, pilih "Kepala Bidang" dan nama bidangnya, lalu tulis kode dari Direktur.
 
 Untuk menambah jadwal, buka halaman **Kalender**, pilih **Tambah jadwal**, isi formulirnya, lalu simpan. Jadwalnya langsung tampil untuk semua orang. Untuk mengubah atau menghapus, buka jadwalnya di kalender, lalu pilih **Ubah** atau **Hapus**.
 
@@ -54,6 +56,7 @@ Untuk menambah jadwal, buka halaman **Kalender**, pilih **Tambah jadwal**, isi f
 
 Direktur masuk di **Ruang Pengurus** dengan kode Direktur. Di sana Direktur bisa:
 
+- **Menentukan kode setiap Kepala Bidang**, lalu mengirimnya lewat WhatsApp. Kodenya minimal 8 karakter dan ada hurufnya. Namanya diambil dari `struktur.json`. Kalau Kepala Bidang berganti, ubah dulu namanya di berkas itu, lalu buat kode baru.
 - **Membuat kode bidang** dan menyalin undangannya. Kode hanya tampil sekali. Kalau bocor, pilih **Ganti kode**: kode lama tidak bisa dipakai mendaftar lagi, dan akun yang sudah ada tetap jalan.
 - **Memeriksa akun yang terdaftar.** Siapa pun yang punya kode bidang bisa memilih jabatannya sendiri, dengan satu Kepala Bidang di tiap bidang. Kalau ada yang keliru, ubah jabatannya atau hapus akunnya. Jadwal yang pernah ia buat tetap ada.
 - **Mengganti kode pribadi** pengurus yang lupa. Kirim kode barunya ke orangnya.

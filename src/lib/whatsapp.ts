@@ -1,5 +1,8 @@
 import dataSitus from "@content/situs.json";
 
+/** Tautan yang membuka obrolan WhatsApp dengan pesan yang sudah terisi. */
+export const pesanWa = (nomor: string, pesan: string) => `https://wa.me/${nomor.replace(/\D/g, "")}?text=${encodeURIComponent(pesan)}`;
+
 /** Tautan yang membuka WhatsApp dengan pesan pembuka yang tinggal dilengkapi pengirimnya. */
 export function tautanWa(nomor: string, nama: string, bidang: string) {
   const pesan = [
@@ -9,5 +12,5 @@ export function tautanWa(nomor: string, nama: string, bidang: string) {
     "Asal PPI: ",
     "Pertanyaan: ",
   ].join("\n");
-  return `https://wa.me/${nomor.replace(/\D/g, "")}?text=${encodeURIComponent(pesan)}`;
+  return pesanWa(nomor, pesan);
 }

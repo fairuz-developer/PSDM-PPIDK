@@ -74,6 +74,8 @@ const PESAN = {
   "akun-salah": "Bidang, nama, atau kodenya tidak cocok. Tulis nama persis seperti saat mendaftar.",
   "kode-bidang-salah": "Kode bidangnya tidak cocok. Cek lagi bidang yang kamu pilih, atau minta kode terbaru ke Direktur.",
   "kode-lemah": "Kode pribadinya belum cukup aman. Pakai minimal 8 karakter dengan huruf dan angka, tanpa namamu, dan jangan sama dengan kode bidang.",
+  "kode-kepala-lemah": "Kodenya belum bisa dipakai. Tulis 8 sampai 60 karakter dengan huruf, dan jangan sama dengan kode bidang.",
+  "nama-dipakai": "Nama itu dipakai akun lain di bidang ini. Hapus dulu akun yang satunya.",
   "nama-ada": "Nama itu sudah terdaftar di bidang ini. Kalau itu kamu, pilih “Sudah terdaftar”.",
   "kepala-ada": "Bidang ini sudah punya Kepala Bidang. Hubungi Direktur kalau orangnya berganti.",
   "akun-tidak-lengkap": "Nama harus 3 sampai 80 huruf, dan jabatannya harus dipilih.",

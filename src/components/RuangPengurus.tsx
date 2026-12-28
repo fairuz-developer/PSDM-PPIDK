@@ -7,7 +7,7 @@ import { gayaBidang } from "@/lib/tampilan";
 import { keluar, useSesi, type Sesi } from "@/lib/useSesi";
 import { TOMBOL_BIASA, TOMBOL_UTAMA } from "./Formulir";
 import { Ikon } from "./Ikon";
-import { KelolaPengurus } from "./KelolaPengurus";
+import { KelolaPengurus, type Kepala } from "./KelolaPengurus";
 import { PintuPengurus } from "./PintuPengurus";
 
 const LANGKAH = [
@@ -29,7 +29,7 @@ function pantauTanda(berubah: () => void) {
 }
 
 /** Halaman Pengurus: formulir masuk dan daftar, atau akun yang sedang masuk. */
-export function RuangPengurus({ namaDirektur }: { namaDirektur: string }) {
+export function RuangPengurus({ namaDirektur, kepala }: { namaDirektur: string; kepala: Kepala[] }) {
   const sesi = useSesi();
   // Tautan undangan memakai /pengurus#daftar.
   const daftar = useSyncExternalStore(pantauTanda, () => location.hash === "#daftar", () => false);
@@ -38,7 +38,7 @@ export function RuangPengurus({ namaDirektur }: { namaDirektur: string }) {
     return (
       <>
         <Akun sesi={sesi} nama={sesi.nama ?? namaDirektur} />
-        {!sesi.nama && <KelolaPengurus sesi={sesi} />}
+        {!sesi.nama && <KelolaPengurus sesi={sesi} kepala={kepala} />}
       </>
     );
   }
@@ -62,6 +62,9 @@ export function RuangPengurus({ namaDirektur }: { namaDirektur: string }) {
               </li>
             ))}
           </ol>
+          <p className="text-pretty">
+            <strong>Kepala Bidang</strong> tidak perlu mendaftar. Pilih bidangmu di “Masuk sebagai”, lalu tulis kode dari Direktur.
+          </p>
         </section>
         <section aria-labelledby="hak" className="flex flex-col gap-3">
           <h2 id="hak" className="judul text-[27px] leading-tight">

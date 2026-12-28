@@ -6,6 +6,8 @@ import { panggil, tulisGalat } from "@/lib/jadwal";
 import { aturSesi, type Sesi } from "@/lib/useSesi";
 import { ISIAN, Kolom, KolomKode, PesanGalat, TOMBOL_UTAMA } from "./Formulir";
 
+const KEPALA = "kepala:";
+
 /** Formulir masuk dan daftar, dipakai di halaman Pengurus dan di jendela kalender. */
 export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; onMasuk?: () => void }) {
   const [baru, setBaru] = useState(daftar);
@@ -14,6 +16,8 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
   const [sibuk, setSibuk] = useState(false);
 
   const direktur = adalahDirektur({ slug: isi.asal });
+  // Kepala Bidang masuk tanpa menulis nama, karena tiap bidang hanya punya satu.
+  const kepala = !baru && isi.asal.startsWith(KEPALA);
   const kolom = (nama: keyof typeof isi) => ({
     value: isi[nama],
     onChange: (e: { target: { value: string } }) => setIsi({ ...isi, [nama]: e.target.value }),
@@ -21,7 +25,7 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
 
   function pilih(jadiBaru: boolean) {
     setBaru(jadiBaru);
-    setIsi({ ...isi, asal: jadiBaru && direktur ? "" : isi.asal, kode: "" });
+    setIsi({ ...isi, asal: jadiBaru && (direktur || kepala) ? "" : isi.asal, kode: "" });
     setGalat("");
   }
 
@@ -30,7 +34,7 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
     if (sibuk) return;
     setGalat("");
     setSibuk(true);
-    const akun = { p_asal: isi.asal, p_nama: isi.nama, p_kode: isi.kode };
+    const akun = { p_asal: isi.asal.replace(KEPALA, ""), p_nama: kepala ? null : isi.nama, p_kode: isi.kode };
     const hasil = await (baru
       ? panggil<Sesi>("daftar", { ...akun, p_jabatan: isi.jabatan, p_kode_bidang: isi.kodeBidang })
       : direktur
@@ -63,13 +67,30 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
             <option value="" disabled>
               Pilih dulu
             </option>
-            {semuaAsal
-              .filter((a) => !baru || !adalahDirektur(a))
-              .map((a) => (
+            {baru ? (
+              semuaAsal.filter((a) => !adalahDirektur(a)).map((a) => (
                 <option key={a.slug} value={a.slug}>
-                  {baru || adalahDirektur(a) ? a.nama : `Bidang ${a.nama}`}
+                  {a.nama}
                 </option>
-              ))}
+              ))
+            ) : (
+              <>
+                <optgroup label="Direktur dan Kepala Bidang">
+                  {semuaAsal.map((a) => (
+                    <option key={a.slug} value={adalahDirektur(a) ? a.slug : KEPALA + a.slug}>
+                      {adalahDirektur(a) ? a.nama : `Kepala Bidang ${a.nama}`}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Sekretaris dan Anggota">
+                  {semuaAsal.filter((a) => !adalahDirektur(a)).map((a) => (
+                    <option key={a.slug} value={a.slug}>
+                      Bidang {a.nama}
+                    </option>
+                  ))}
+                </optgroup>
+              </>
+            )}
           </select>
         </Kolom>
         {baru && (
@@ -86,7 +107,7 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
             </select>
           </Kolom>
         )}
-        {!direktur && (
+        {!direktur && !kepala && (
           <Kolom nama="Nama" bantuan={baru ? "Dipakai setiap kali masuk. Hanya Direktur yang bisa melihat daftarnya." : "Tulis persis seperti saat mendaftar."}>
             <input required minLength={3} maxLength={80} autoComplete="username" autoCapitalize="words" spellCheck={false} {...kolom("nama")} className={ISIAN} />
           </Kolom>
@@ -109,8 +130,8 @@ export function PintuPengurus({ daftar = false, onMasuk }: { daftar?: boolean; o
           />
         ) : (
           <KolomKode
-            nama={direktur ? "Kode Direktur" : "Kode pribadi"}
-            bantuan={direktur ? "Kalau lupa, buat kode baru lewat Supabase. Caranya ada di README." : "Kalau lupa, minta Direktur menggantinya."}
+            nama={direktur ? "Kode Direktur" : kepala ? "Kode Kepala Bidang" : "Kode pribadi"}
+            bantuan={direktur ? "Kalau lupa, buat kode baru lewat Supabase. Caranya ada di README." : kepala ? "Kode dari Direktur. Kalau lupa, minta kode baru." : "Kalau lupa, minta Direktur menggantinya."}
             autoComplete="current-password"
             {...kolom("kode")}
           />

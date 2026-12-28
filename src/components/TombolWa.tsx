@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { tautanWa } from "@/lib/whatsapp";
 import type { Bidang, Pengurus } from "@/lib/tipe";
 
@@ -5,15 +6,23 @@ import type { Bidang, Pengurus } from "@/lib/tipe";
 export function TombolWa({ orang, bidang, tulisan, className = "" }: { orang: Pengurus; bidang: Bidang; tulisan: string; className?: string }) {
   if (!orang.whatsapp) return null;
   return (
+    <TautanWa tujuan={tautanWa(orang.whatsapp, orang.nama, bidang.nama)} label={`${tulisan}: ${orang.nama}, lewat WhatsApp`} className={className}>
+      {tulisan}
+    </TautanWa>
+  );
+}
+
+export function TautanWa({ tujuan, label, className = "", children }: { tujuan: string; label?: string; className?: string; children: ReactNode }) {
+  return (
     <a
-      href={tautanWa(orang.whatsapp, orang.nama, bidang.nama)}
+      href={tujuan}
       target="_blank"
       rel="noopener"
-      aria-label={`${tulisan}: ${orang.nama}, lewat WhatsApp`}
+      aria-label={label}
       className={`flex min-h-12 items-center justify-center gap-2.5 pejal-chat-tua rounded-tombol bg-chat px-5 font-semibold text-kertas ${className}`}
     >
       <LogoWa />
-      {tulisan}
+      {children}
     </a>
   );
 }
