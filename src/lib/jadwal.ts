@@ -1,4 +1,5 @@
 import { cariAsal, cariJenis } from "./asal";
+import type { AnggotaPublik } from "./kerja";
 import { hariIniKairo } from "./tanggal";
 import type { Proker } from "./tipe";
 
@@ -38,16 +39,27 @@ export async function ambilJadwal(opsi: RequestInit): Promise<BarisJadwal[]> {
   return jawaban.json();
 }
 
-/** Jadwal untuk halaman yang dibuat server. Kalau Supabase tidak menjawab saat situs tayang, halaman lama tetap dipakai. */
-export async function jadwalServer(): Promise<BarisJadwal[]> {
+/** Untuk halaman yang dibuat server. Kalau Supabase tidak menjawab saat situs tayang, halaman lama tetap dipakai. */
+async function ambilServer<T>(janji: Promise<T[]>): Promise<T[]> {
   try {
-    return await ambilJadwal({ next: { revalidate: 60 } });
+    return await janji;
   } catch (galat) {
     if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") throw galat;
-    console.warn("Jadwal dari Supabase dilewati:", galat);
+    console.warn("Data dari Supabase dilewati:", galat);
     return [];
   }
 }
+
+export const jadwalServer = () => ambilServer(ambilJadwal({ next: { revalidate: 60 } }));
+
+/** Anggota yang dicentang untuk tampil umum di Ruang Pengurus. */
+export const anggotaServer = () =>
+  ambilServer<AnggotaPublik>(
+    fetch(`${ALAMAT}/rest/v1/rpc/anggota_publik`, { headers: { apikey: KUNCI }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 } }).then((jawaban) => {
+      if (!jawaban.ok) throw new Error(`Anggota tidak bisa diambil (${jawaban.status}).`);
+      return jawaban.json();
+    }),
+  );
 
 /** Proker dari berkas, dengan perubahan dan jadwal tambahan dari kalender. */
 export function gabungJadwal(berkas: Proker[], baris: BarisJadwal[]): Proker[] {
@@ -86,7 +98,7 @@ function jadiProker(b: BarisJadwal, berkas?: Proker): Proker {
 /** Pesan untuk setiap `galat` yang dikembalikan fungsi di database. */
 const PESAN = {
   koneksi: "Tidak bisa terhubung. Cek internetmu, lalu coba lagi.",
-  gangguan: "Penyimpanan jadwal sedang bermasalah. Coba lagi beberapa menit lagi.",
+  gangguan: "Penyimpanannya sedang bermasalah. Coba lagi beberapa menit lagi.",
   "pilihan-salah": "Pilihannya belum lengkap. Muat ulang halamannya, lalu coba lagi.",
   "kode-salah": "Kodenya tidak cocok. Cek lagi pilihan di atas dan kodenya.",
   "nama-salah": "Tulis namamu, 2 sampai 80 huruf.",
@@ -95,10 +107,15 @@ const PESAN = {
   "kode-sama": "Kode Direktur harus berbeda dari kode lainnya.",
   "terlalu-sering": "Terlalu banyak percobaan. Coba lagi nanti.",
   "sesi-habis": "Kamu perlu masuk lagi.",
-  "tidak-ada": "Jadwal ini baru saja dihapus orang lain. Muat ulang halamannya.",
+  "tidak-ada": "Ini tidak ada lagi, mungkin baru saja dihapus. Muat ulang halamannya.",
   "sudah-sama": "Jadwalnya sudah sama seperti sebelum perubahan ini.",
-  "isian-salah": "Ada isian yang tidak bisa disimpan. Cek lagi tanggal dan jamnya.",
-  penuh: "Tempat penyimpanan jadwal sudah penuh. Hapus dulu jadwal yang lama.",
+  "isian-salah": "Ada isian yang tidak bisa disimpan. Cek lagi tanggal, jam, dan tautannya.",
+  penuh: "Tempat penyimpanannya sudah penuh. Hapus dulu yang lama.",
+  "tidak-boleh": "Bagian ini tidak bisa diubah dengan jabatanmu.",
+  "perlu-catatan": "Tulis dulu apa yang perlu direvisi.",
+  terkunci: "Laporan ini sudah diajukan, jadi isinya tidak bisa diubah.",
+  "laporan-kosong": "Isi dulu kegiatan atau capaiannya, baru laporannya bisa diajukan.",
+  "tautan-salah": "Tautannya harus lengkap, diawali https://.",
 };
 
 export type Galat = keyof typeof PESAN;

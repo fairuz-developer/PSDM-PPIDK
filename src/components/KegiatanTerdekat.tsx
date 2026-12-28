@@ -5,11 +5,12 @@ import { useState, type CSSProperties } from "react";
 import type { BarisJadwal } from "@/lib/jadwal";
 import { susunAcara } from "@/lib/kalender";
 import { gayaBidang } from "@/lib/tampilan";
-import { namaHari, tulisJam } from "@/lib/tanggal";
+import { namaHari, tulisJam, tulisSisa } from "@/lib/tanggal";
 import type { Acara, Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
 import { DetailProker } from "./DetailProker";
+import { HitungMundur } from "./HitungMundur";
 import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
@@ -41,6 +42,7 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
             <Ikon nama="panah" className="transition-[translate] duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
+        <HitungMundur acara={terdekat} hariIni={hariIni} />
         {terdekat.length ? (
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
             {terdekat.map((a, i) => (
@@ -66,6 +68,10 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
                     </span>
                     {a.proker.jam && <JamSetempat jam={a.proker.jam} tanggal={a.mulai} denganUtc={false} className="text-base text-redup" />}
                     <span className="mt-1 block text-base font-semibold text-aksen-tua">{a.proker.bidang.namaPendek ?? a.proker.bidang.nama}</span>
+                    <span className="mt-2 inline-flex items-center gap-2 rounded-tombol bg-aksen-muda px-2.5 py-1 text-[15px] leading-none font-semibold text-aksen-tua">
+                      {a.mulai === hariIni && <span className="titik-hidup" aria-hidden="true" />}
+                      {tulisSisa(a.mulai, hariIni)}
+                    </span>
                   </span>
                 </button>
               </li>

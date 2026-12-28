@@ -7,6 +7,12 @@
   "periode": "2026/2027",
   "tagline": "Pusat pembentukan kader, pengembangan kompetensi, dan aktualisasi potensi mahasiswa.",
   "sambutan": "Selamat datang di website Direktorat Pengembangan Sumber Daya Manusia PPIDK TIMTENGKA 2026-2027.",
+  "jamNegara": [
+    { "negara": "Mesir", "zona": "Africa/Cairo", "siapa": "Direktur" },
+    { "negara": "Maroko", "zona": "Africa/Casablanca", "siapa": "Kepala Bidang Kaderisasi" },
+    { "negara": "Yaman", "zona": "Asia/Aden", "siapa": "Kepala Bidang Pengembangan Kompetensi dan Karir" },
+    { "negara": "Libya", "zona": "Africa/Tripoli", "siapa": "Kepala Bidang Event dan Komunitas" }
+  ],
   "logo": "/logo.png",
   "warnaUtama": "#382B1F",
   "warnaSorotan": "#B8935A",

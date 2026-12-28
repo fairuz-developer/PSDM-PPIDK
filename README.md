@@ -12,7 +12,9 @@ Jadwal harian ditambahkan langsung di halaman Kalender (lihat [Menambah jadwal l
 | `content/struktur.json` | Pengurus, foto, tugas, dan nomor WhatsApp kepala bidang |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
 | `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
-| `content/situs.json` | Nama, tagline, tulisan sambutan, logo, warna utama, dan kontak |
+| `content/situs.json` | Nama, tagline, tulisan sambutan, logo, warna utama, kontak, dan jam negara pengurus |
+
+Tugas, progres proker, laporan, data anggota, dan pengumuman tidak ditulis di berkas. Semuanya dikelola lewat [Ruang Pengurus](#ruang-pengurus).
 
 Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang belum diisi.
 
@@ -50,11 +52,11 @@ Tidak ada pendaftaran. Setelah masuk, browser itu mengingat orangnya selama 30 h
 
 Semua yang masuk boleh menambah, mengubah, dan menghapus jadwal mana pun, termasuk proker dari `proker.json`. Perubahannya langsung tampil untuk semua orang.
 
-Karena Anggota masuk tanpa kode, siapa pun yang membuka situs ini bisa ikut mengubah kalender. Sebagai pengaman, setiap perubahan dicatat selama 90 hari di **Ruang Pengurus** (`/pengurus`), lengkap dengan siapa yang mengubahnya. Pilih **Kembalikan** di sana kalau ada yang keliru.
+Karena Anggota masuk tanpa kode, siapa pun yang membuka situs ini bisa ikut mengubah kalender. Sebagai pengaman, setiap perubahan dicatat selama 90 hari di Ruang Pengurus, halaman **Kabar**, lengkap dengan siapa yang mengubahnya. Pilih **Kembalikan** di sana kalau ada yang keliru.
 
 ### Kode masuk
 
-Direktur melihat semua kode di **Ruang Pengurus**. Dari sana kodenya bisa dikirim lewat WhatsApp, disalin, atau diganti. Kalau kode diganti, yang masuk dengan kode lama langsung keluar.
+Direktur melihat semua kode di Ruang Pengurus, halaman **Kode masuk**. Dari sana kodenya bisa dikirim lewat WhatsApp, disalin, atau diganti. Kalau kode diganti, yang masuk dengan kode lama langsung keluar.
 
 Kode Direktur sendiri disimpan teracak, jadi tidak bisa ditampilkan, hanya bisa diganti. Jangan menulis kode apa pun di repo ini, karena repo ini terbuka untuk umum.
 
@@ -68,11 +70,34 @@ select rahasia.ganti_kode('direktur');
 
 Jadwal, kode, dan catatan perubahan disimpan di Supabase, bukan di repo ini. Skema dan aturan aksesnya ada di `supabase/migrations`.
 
+## Ruang Pengurus
+
+Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Yang terlihat mengikuti jabatan:
+
+| Halaman | Direktur | Kepala dan Sekretaris Bidang | Anggota Bidang | BPH |
+|---|---|---|---|---|
+| **Dashboard** | Semua bidang | Bidangnya | Bidangnya | Semua bidang |
+| **Kabar** | Mengumumkan ke semua atau satu bidang | Mengumumkan ke bidangnya | Membaca | Membaca |
+| **Tugas** | Memberi tugas dan menyetujui | Membagi tugas ke anggota dan menyetujui | Mengirim progres tugas anggota | Melihat |
+| **Proker** | Mengubah semua | Mengubah milik bidangnya | Melihat, tanpa kendala | Melihat |
+| **Laporan** | Memeriksa dan menyetujui | Menulis dan mengajukan | Tidak ada | Melihat yang disetujui |
+| **Anggota** | Semua bidang | Bidangnya | Tidak ada | Tidak ada |
+| **Kode masuk** | Ada | Tidak ada | Tidak ada | Tidak ada |
+
+Alur tugas: Belum dimulai, Sedang dikerjakan, Menunggu persetujuan, lalu Revisi atau Selesai. Hanya pemberi tugas yang bisa menetapkan Revisi dan Selesai.
+
+- **Siapa pun bisa masuk sebagai Anggota**, karena Anggota tidak memakai kode. Jangan menulis hal rahasia di tugas anggota, progres proker, atau pengumuman. Kontak anggota, laporan, dan kendala proker tidak dikirim ke Anggota.
+- **Anggota yang didaftarkan** baru tampil di halaman Struktur dan halaman bidang kalau "Tampilkan nama" dicentang. Yang tampil hanya nama, jabatan, asal PPI, dan foto. Minta izin orangnya dulu.
+- **Nama saat masuk** sebaiknya sama dengan nama di Database anggota, supaya tugasnya dikenali.
+- **Proker** dari `proker.json` otomatis ada di halaman Proker. Progres, target, realisasi, dan kendalanya diisi di sana.
+- **Lampiran** berupa tautan, misalnya berkas di Google Drive.
+- **Laporan** bisa diunduh sebagai PDF.
+
 ## Menambah proker
 
 Pakai cara ini untuk program kerja yang punya penanggung jawab atau dokumentasi.
 
-Kalau sebuah proker pernah diubah lewat kalender, nama, bidang, jenis, tanggal, jam, tempat, dan deskripsinya mengikuti kalender, bukan berkas ini. Ubah lagi lewat kalender, atau kembalikan perubahannya di Ruang Pengurus.
+Kalau sebuah proker pernah diubah lewat kalender, nama, bidang, jenis, tanggal, jam, tempat, dan deskripsinya mengikuti kalender, bukan berkas ini. Ubah lagi lewat kalender, atau kembalikan perubahannya di Ruang Pengurus, halaman Kabar.
 
 Buka `content/proker.json`, salin satu proker dari `{` sampai `}`, tempel di bawahnya, lalu ubah isinya. Beri koma di antara dua proker.
 
@@ -143,6 +168,8 @@ Halaman ini dan repo ini bisa dibuka siapa saja. Minta izin peserta sebelum mema
 
 ## Menambah pengurus dan tugasnya
 
+Anggota paling mudah didaftarkan lewat Ruang Pengurus, halaman **Anggota**. Cara di bawah ini untuk Direktur, Kepala Bidang, dan pengurus yang ditulis di berkas.
+
 Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau salin satu blok pengurus.
 
 ```json
@@ -174,6 +201,7 @@ Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau sa
   - `warnaLatar`: warna pasir di belakang halaman.
 - **Warna jadwal Direktur dan BPH:** ubah `warnaDirektur` dan `warnaBph` di `content/situs.json`.
 - **Tulisan berjalan di Beranda:** ubah `sambutan` di `content/situs.json`.
+- **Jam negara di Beranda:** ubah `jamNegara` di `content/situs.json`. `zona` ditulis seperti `Africa/Cairo`.
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Nama pendek bidang:** isi `namaPendek` di `content/bidang.json` kalau nama bidangnya panjang. Nama ini dipakai di tombol yang sempit.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
@@ -183,7 +211,7 @@ Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya
 ## Mengubah jenis acara dan bidang
 
 - **Jenis acara:** ubah atau tambah baris di `content/jenis-acara.json`. `nama` boleh diganti kapan saja. `id` yang sudah dipakai jangan diganti, karena jadwal yang tersimpan memakainya.
-- **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya di Ruang Pengurus. `slug` bidang yang sudah punya jadwal jangan diganti.
+- **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya di Ruang Pengurus, halaman Kode masuk. `slug` bidang yang sudah punya jadwal jangan diganti.
 
 ## Memeriksa isi
 

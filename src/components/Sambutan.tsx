@@ -29,7 +29,7 @@ export function Sambutan({ teks }: { teks: string }) {
       <button
         type="button"
         onClick={() => setJeda(!jeda)}
-        aria-label={jeda ? "Jalankan tulisan sambutan" : "Hentikan tulisan sambutan"}
+        aria-label={jeda ? "Jalankan gerakan" : "Hentikan gerakan"}
         className="grid min-h-12 w-12 flex-none place-items-center self-stretch bg-utama text-kertas -outline-offset-4 hover:bg-utama-tua focus-visible:outline-kertas motion-reduce:hidden"
       >
         <Ikon nama={jeda ? "putar" : "jeda"} tebal={2.2} />

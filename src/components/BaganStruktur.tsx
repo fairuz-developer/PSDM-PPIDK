@@ -1,16 +1,19 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import type { AnggotaPublik } from "@/lib/kerja";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
 import { tulisJadwal } from "@/lib/tanggal";
 import type { Bidang, Pengurus, Proker } from "@/lib/tipe";
 import { AnggotaMenyusul } from "./AnggotaMenyusul";
 import { Dialog } from "./Dialog";
 import { Foto } from "./Foto";
+import { FotoPublik } from "./FotoData";
 import { LabelStatus } from "./LabelStatus";
 import { TombolWa } from "./TombolWa";
 
-type Kolom = { bidang: Bidang; kabid: Pengurus; anggota: Pengurus[] };
+/** `anggota` ditulis di struktur.json, `publik` didaftarkan lewat Ruang Pengurus. */
+type Kolom = { bidang: Bidang; kabid: Pengurus; anggota: Pengurus[]; publik: AnggotaPublik[] };
 type Dibuka = { orang: Pengurus; bidang?: Bidang };
 
 export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus; kolom: Kolom[]; proker: Proker[] }) {
@@ -44,7 +47,7 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
         style={{ "--kolom": n } as CSSProperties}
         className="grid grid-cols-[repeat(auto-fit,minmax(min(310px,100%),1fr))] gap-x-7 lg:grid-cols-[repeat(var(--kolom),minmax(0,1fr))]"
       >
-        {kolom.map(({ bidang, kabid, anggota }, i) => (
+        {kolom.map(({ bidang, kabid, anggota, publik }, i) => (
           <section key={bidang.slug} aria-label={bidang.nama} style={gayaBidang(bidang)} className="flex flex-col">
             <div aria-hidden="true" className="gerak-[tarik-turun] hidden h-7 w-[3px] origin-top self-center bg-aksen [--lama:0.4s] [--tunda:560ms] lg:block" />
             <div
@@ -83,7 +86,16 @@ export function BaganStruktur({ direktur, kolom, proker }: { direktur: Pengurus;
                   </span>
                 </button>
               ))}
-              <AnggotaMenyusul jumlah={anggota.filter((o) => belumDiisi(o.nama)).length} />
+              {publik.map((o) => (
+                <div key={o.id} className="flex w-full items-center gap-3.5 rounded-kartu border-[1.5px] border-aksen bg-kertas px-3.5 py-2.5 text-base leading-snug">
+                  <FotoPublik id={o.id} versi={o.foto} nama={o.nama} ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
+                  <span className="min-w-0">
+                    <span className="block font-bold break-words">{o.nama}</span>
+                    <span className="block break-words text-redup">{[o.jabatan, o.asal_ppi].filter(Boolean).join(", ")}</span>
+                  </span>
+                </div>
+              ))}
+              <AnggotaMenyusul jumlah={anggota.filter((o) => belumDiisi(o.nama)).length - publik.length} />
             </div>
           </section>
         ))}

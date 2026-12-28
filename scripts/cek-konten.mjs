@@ -151,6 +151,14 @@ function cekKembar(daftar, kunci, lapor) {
   return sudah;
 }
 
+const zonaWaktu = (x, salah) => {
+  try {
+    new Intl.DateTimeFormat("id", { timeZone: x });
+  } catch {
+    salah(`zona waktu "${x}" tidak dikenal. Contoh yang benar: "Africa/Cairo".`);
+  }
+};
+
 const fSitus = muat("situs.json");
 const fTentang = muat("tentang.json");
 const fBidang = muat("bidang.json");
@@ -182,6 +190,13 @@ if (fSitus) {
         if (Array.isArray(x) && adaTeks(d.nama) && x.join(" ") !== d.nama) {
           salah(`kalau barisnya digabung harus sama dengan kolom "nama": "${d.nama}".`);
         }
+      },
+      jamNegara: (x, salah) => {
+        if (!Array.isArray(x)) return salah("harus berupa daftar [ ].");
+        x.forEach((d, i) => {
+          if (!objek(d)) return salah(`isi nomor ${i + 1} harus diapit kurung kurawal { }.`);
+          periksaBentuk(d, `jamNegara.${i}`, fSitus.lapor, { wajib: { negara: teks, siapa: teks, zona: zonaWaktu } });
+        });
       },
       logo: berkasPublik(), warnaUtama: warnaGelap,
       warnaLatar: (x, salah, d) => {

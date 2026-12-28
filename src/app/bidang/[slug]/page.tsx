@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AnggotaMenyusul } from "@/components/AnggotaMenyusul";
 import { Foto } from "@/components/Foto";
+import { FotoPublik } from "@/components/FotoData";
 import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
 import { Sudut } from "@/components/Sudut";
 import { TombolWa } from "@/components/TombolWa";
 import { anggotaBidang, cariBidang, kepalaBidang, semuaBidang, semuaProker } from "@/lib/konten";
-import { jadwalServer } from "@/lib/jadwal";
+import { anggotaServer, jadwalServer } from "@/lib/jadwal";
+import type { AnggotaPublik } from "@/lib/kerja";
 import { belumDiisi, gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
 import type { Pengurus } from "@/lib/tipe";
@@ -29,6 +31,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
   if (!b) notFound();
   const kabid = kepalaBidang(b.slug);
   const anggota = anggotaBidang(b.slug);
+  const [jadwal, publik] = await Promise.all([jadwalServer(), anggotaServer()]);
 
   return (
     <main style={gayaBidang(b)} className="flex flex-col gap-6 pb-10">
@@ -112,14 +115,14 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
               </div>
             )}
           </div>
-          <DaftarAnggota anggota={anggota} />
+          <DaftarAnggota anggota={anggota} publik={publik.filter((a) => a.bidang === b.slug)} />
         </section>
       </div>
 
       <JadwalBidang
         bidang={b.slug}
         proker={semuaProker}
-        jadwal={await jadwalServer()}
+        jadwal={jadwal}
         hariIni={hariIniKairo()}
       />
     </main>
@@ -127,18 +130,27 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
 }
 
 /** Anggota yang sudah ada namanya, lalu satu baris untuk yang belum. */
-function DaftarAnggota({ anggota }: { anggota: Pengurus[] }) {
+function DaftarAnggota({ anggota, publik }: { anggota: Pengurus[]; publik: AnggotaPublik[] }) {
   const ada = anggota.filter((o) => !belumDiisi(o.nama));
-  const kosong = anggota.length - ada.length;
+  const kosong = anggota.length - ada.length - publik.length;
   return (
     <>
-      {ada.length > 0 && (
+      {ada.length + publik.length > 0 && (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-3">
           {ada.map((o) => (
             <li key={o.id} className="rounded-tombol border border-garis bg-kertas p-3.5 text-base">
               <p className="font-semibold">{o.nama}</p>
               {o.jabatan !== "Anggota" && <p className="text-samar">{o.jabatan}</p>}
               <p className="text-samar">{o.asalPPI}</p>
+            </li>
+          ))}
+          {publik.map((o) => (
+            <li key={o.id} className="flex items-center gap-3 rounded-tombol border border-garis bg-kertas p-3.5 text-base leading-snug">
+              <FotoPublik id={o.id} versi={o.foto} nama={o.nama} ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
+              <span className="min-w-0 break-words">
+                <span className="block font-semibold">{o.nama}</span>
+                <span className="block text-samar">{[o.jabatan !== "Anggota" && o.jabatan, o.asal_ppi].filter(Boolean).join(", ")}</span>
+              </span>
             </li>
           ))}
         </ul>

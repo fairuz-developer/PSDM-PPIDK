@@ -11,6 +11,8 @@ export type Situs = {
   tagline: string;
   /** Tulisan berjalan di Beranda. */
   sambutan: string;
+  /** Jam yang tampil di Beranda. `zona` memakai nama IANA, misalnya "Africa/Cairo". */
+  jamNegara: { negara: string; zona: string; siapa: string }[];
   logo: string;
   warnaUtama: string;
   warnaSorotan: string;

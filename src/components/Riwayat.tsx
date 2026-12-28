@@ -95,7 +95,7 @@ export function Riwayat({ sesi }: { sesi: Sesi }) {
     <section aria-labelledby="riwayat" className="flex min-w-0 flex-[999_1_520px] flex-col gap-4">
       <div className="flex flex-col gap-2">
         <h2 id="riwayat" className="judul text-[clamp(26px,3vw,34px)] leading-tight">
-          Perubahan terakhir
+          Perubahan kalender
         </h2>
         <p className="max-w-[60ch] text-pretty">Kalender bisa diubah siapa pun yang masuk. Kalau ada yang keliru, kembalikan dari sini.</p>
       </div>

@@ -10,7 +10,7 @@ export function TautanPengurus() {
   return (
     <Link href="/pengurus" className="gerak-[naik] flex min-h-11 items-center gap-2.5 font-semibold underline underline-offset-4 hover:decoration-2 [--tunda:380ms]">
       <Ikon nama="orang" />
-      {sesi ? "Buka akun pengurusmu" : "Masuk sebagai pengurus"}
+      {sesi ? "Buka Ruang Pengurus" : "Masuk sebagai pengurus"}
     </Link>
   );
 }

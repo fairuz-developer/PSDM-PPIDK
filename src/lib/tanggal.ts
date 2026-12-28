@@ -80,7 +80,7 @@ export function hariIniKairo() {
 /** "UTC+2" atau "UTC+3", karena Mesir memakai waktu musim panas kira-kira akhir April sampai akhir Oktober. */
 export const selisihKairo = (tanggal: string) => selisihUtc(new Date(`${tanggal}T12:00:00Z`), ZONA);
 
-function selisihUtc(saat: Date, zona: string) {
+export function selisihUtc(saat: Date, zona: string) {
   const bagian = new Intl.DateTimeFormat("en", { timeZone: zona, timeZoneName: "shortOffset" }).formatToParts(saat);
   return bagian.find((b) => b.type === "timeZoneName")!.value.replace(/^GMT(\+0)?$/, "UTC").replace("GMT", "UTC");
 }
@@ -89,7 +89,7 @@ function selisihUtc(saat: Date, zona: string) {
 export const tulisJamKairo = (jam: string, tanggal: string) => `${tulisJam(jam)} Kairo (${selisihKairo(tanggal)})`;
 
 /** Tanggal dan jam di suatu zona waktu: { tanggal: "2027-01-16", jam: "19:00" }. */
-function jamDi(saat: Date, zona: string) {
+export function jamDi(saat: Date, zona: string) {
   const [tanggal, jam] = new Intl.DateTimeFormat("sv-SE", {
     timeZone: zona, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
   }).format(saat).split(" ");
@@ -122,4 +122,20 @@ export function tulisJamSetempat(jam: string, tanggal: string, zona: string, den
   if (`${awal.tanggal} ${awal.jam}` === `${tanggal} ${jam.slice(0, 5)}`) return null;
   const hari = awal.tanggal === tanggal ? "" : `${namaHari(awal.tanggal)}, `;
   return `${hari}${tulisJam(selesai ? `${awal.jam}-${jamDi(selesai, zona).jam}` : awal.jam)} di tempatmu${denganUtc ? ` (${selisihUtc(mulai, zona)})` : ""}`;
+}
+
+/** "Hari ini", "Besok", "4 hari lagi", atau "Lewat 2 hari". */
+export function tulisSisa(tanggal: string, hariIni: string) {
+  const sisa = selisihHari(hariIni, tanggal);
+  if (sisa < 0) return `Lewat ${-sisa} hari`;
+  return sisa === 0 ? "Hari ini" : sisa === 1 ? "Besok" : `${sisa} hari lagi`;
+}
+
+/** Rupa langit pada jam itu, dan sudah sejauh mana matahari (06.00 sampai 18.00) atau bulan menyeberanginya, dari 0 sampai 1. */
+export function langit(jam: string) {
+  const [j, m] = jam.split(":").map(Number);
+  const t = j + m / 60;
+  const bulan = t < 6 || t >= 18;
+  const rupa = bulan ? "malam" : t < 9 ? "fajar" : t < 15 ? "siang" : "senja";
+  return { rupa, bulan, jalan: bulan ? ((t + 6) % 24) / 12 : (t - 6) / 12 } as const;
 }

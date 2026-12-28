@@ -18,6 +18,13 @@
   --color-chat-tua: #094e37;
 }
 
+/* Angka yang berhitung naik. Lihat src/components/kerja/Bagian.tsx. */
+@property --angka {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* Batas blok gelap di judul. Didaftarkan sebagai ukuran supaya bisa bergerak halus. */
 @property --potong {
   syntax: "<percentage>";
@@ -170,6 +177,59 @@
     & > span {
       background: none;
       color: CanvasText;
+    }
+  }
+}
+
+/* Angka dari `--angka`. Saat nilainya berganti, angkanya berhitung sampai nilai yang baru. */
+@utility hitung {
+  font-variant-numeric: tabular-nums;
+  transition: --angka 0.8s var(--halus);
+  @starting-style {
+    --angka: 0 !important;
+  }
+  &::after {
+    counter-reset: hitung var(--angka);
+    content: counter(hitung);
+  }
+}
+
+/* Titik yang berdenyut di samping sesuatu yang sedang berlangsung. */
+@utility titik-hidup {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: denyut 2.4s ease-out infinite;
+    }
+  }
+}
+
+/* Serbuk emas yang naik di Beranda, dan bintang di jam negara. Tombol jeda di Sambutan.tsx menghentikan keduanya. */
+@utility debu {
+  opacity: 0;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: naik-perlahan var(--lama) linear var(--tunda) infinite;
+    [data-jeda] ~ * & {
+      animation-play-state: paused;
+    }
+  }
+}
+@utility kerlip {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: kerlip 4s ease-in-out var(--tunda) infinite alternate;
+    [data-jeda] ~ * & {
+      animation-play-state: paused;
     }
   }
 }
@@ -387,6 +447,33 @@
   }
 }
 
+@keyframes naik-perlahan {
+  12% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+    transform: translate(26px, -460px);
+  }
+}
+@keyframes kerlip {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes denyut {
+  from {
+    opacity: 0.7;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
 @keyframes pudar {
   from {
     opacity: 0;

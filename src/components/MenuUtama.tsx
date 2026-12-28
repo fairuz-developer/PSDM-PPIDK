@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useKabar } from "@/lib/useKabar";
 import { useSesi } from "@/lib/useSesi";
 import { Ikon } from "./Ikon";
 
@@ -10,7 +11,9 @@ import { Ikon } from "./Ikon";
 export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan: string }[] }) {
   const alamat = usePathname();
   const sesi = useSesi();
+  const { baru } = useKabar();
   const [buka, setBuka] = useState(false);
+  const diRuang = alamat.startsWith("/pengurus");
   const wadah = useRef<HTMLElement>(null);
   const tombol = useRef<HTMLButtonElement>(null);
 
@@ -70,11 +73,17 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
           <Link
             href="/pengurus"
             onClick={() => setBuka(false)}
-            aria-current={alamat === "/pengurus" ? "page" : undefined}
-            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] min-[1080px]:border-[1.5px] min-[1080px]:border-emas ${alamat === "/pengurus" ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+            aria-current={diRuang ? (alamat === "/pengurus" ? "page" : "true") : undefined}
+            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] min-[1080px]:border-[1.5px] min-[1080px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
           >
             <Ikon nama="orang" />
-            {sesi ? "Akun" : "Masuk"}
+            {sesi ? "Dashboard" : "Masuk"}
+            {baru > 0 && !diRuang && (
+              <span className="gerak-[timbul] min-w-6 rounded-full bg-[#A81E22] px-1.5 text-center text-sm leading-6 font-bold text-kertas [--lama:0.4s]">
+                {baru > 50 ? "50+" : baru}
+                <span className="sr-only"> kabar baru</span>
+              </span>
+            )}
           </Link>
         </li>
       </ul>

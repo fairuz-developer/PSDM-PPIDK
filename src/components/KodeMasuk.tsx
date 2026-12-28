@@ -4,12 +4,13 @@ import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { cariAsal, semuaAsal } from "@/lib/asal";
 import { panggil, tulisGalat, type Galat } from "@/lib/jadwal";
 import { gayaBidang } from "@/lib/tampilan";
+import type { Kepala } from "@/lib/useLatar";
 import { aturSesi, type Sesi } from "@/lib/useSesi";
 import { pesanWa } from "@/lib/whatsapp";
 import { ISIAN, PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA, TombolSalin } from "./Formulir";
 import { TautanWa } from "./TombolWa";
 
-export type Kepala = { asal: string; bidang: string; nama: string; whatsapp?: string };
+
 
 /** Khusus Direktur: melihat, mengirim, dan mengganti kode masuk. */
 export function KodeMasuk({ sesi, kepala }: { sesi: Sesi; kepala: Kepala[] }) {
@@ -44,9 +45,9 @@ export function KodeMasuk({ sesi, kepala }: { sesi: Sesi; kepala: Kepala[] }) {
     <section aria-labelledby="kode-masuk" className="gerak-[naik] panel flex flex-col gap-6 p-[clamp(18px,3vw,44px)] [--tunda:120ms]">
       <div className="flex flex-col gap-2">
         <h2 id="kode-masuk" className="judul text-[clamp(26px,3vw,34px)] leading-tight">
-          Kode masuk
+          Kode setiap jabatan
         </h2>
-        <p className="max-w-[60ch] text-pretty">Hanya kamu yang bisa melihat bagian ini. Anggota Bidang tidak ada di daftar karena masuk tanpa kode.</p>
+        <p className="max-w-[60ch] text-pretty">Kirim kodenya hanya ke yang bersangkutan. Anggota Bidang tidak ada di daftar karena masuk tanpa kode.</p>
       </div>
       <PesanGalat>{galat}</PesanGalat>
       {kode ? (
@@ -181,6 +182,6 @@ function pesanKode(asal: string, kode: string, kepala?: Kepala) {
     asal === "bph" ? "2. Pilih “Badan Pengurus Harian”, lalu tulis nama Kakak" : `2. Pilih “Kepala Bidang”, lalu “${cariAsal(asal).nama}”`,
     `3. Tulis kode: ${kode}`,
     "",
-    asal === "bph" ? "Di sana Kakak bisa melihat dan mengubah kalender PSDM." : "Sekretaris Bidang memakai kode yang sama dan memilih “Sekretaris Bidang”. Anggota masuk tanpa kode.",
+    asal === "bph" ? "Di sana Kakak bisa memantau tugas, proker, dan laporan ketiga bidang, dan mengubah kalender PSDM." : "Sekretaris Bidang memakai kode yang sama dan memilih “Sekretaris Bidang”. Anggota masuk tanpa kode.",
   ].join("\n");
 }

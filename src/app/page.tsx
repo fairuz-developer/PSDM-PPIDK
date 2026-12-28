@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Debu } from "@/components/Debu";
 import { Ikon } from "@/components/Ikon";
+import { JamNegara } from "@/components/JamNegara";
 import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Medali } from "@/components/Medali";
 import { Muncul } from "@/components/Muncul";
@@ -25,6 +27,7 @@ export default async function Beranda() {
     <main>
       <Sambutan teks={situs.sambutan} />
       <section id="isi" data-arah className="potong relative bg-linear-to-b from-latar to-latar/30">
+        <Debu />
         <div className="relative z-[1] flex flex-col items-start gap-6 px-pinggir pt-10 pb-10 md:min-h-[540px] md:max-w-[60%] md:justify-center md:py-16 md:pr-0">
           <JudulBlok baris={situs.judulBeranda} className="text-[clamp(33px,4.7vw,66px)] leading-[1.1]" />
           <p className="gerak-[naik] max-w-[27em] text-[19px] leading-relaxed font-medium text-pretty [--tunda:200ms]">{situs.tagline}</p>
@@ -107,6 +110,16 @@ export default async function Beranda() {
             );
           })}
         </ul>
+      </section>
+
+      <section aria-labelledby="jam" className="flex flex-col gap-6 px-pinggir pb-[clamp(48px,6vw,80px)]">
+        <Muncul>
+          <h2 id="jam" className="judul text-[clamp(28px,3vw,38px)] leading-tight">
+            Jam di negara pengurus
+          </h2>
+          <p className="mt-1.5 text-redup">Berguna sebelum mengirim pesan atau mengatur rapat.</p>
+        </Muncul>
+        <JamNegara tempat={situs.jamNegara} />
       </section>
     </main>
   );

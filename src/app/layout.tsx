@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
 import { Arah } from "@/components/Arah";
 import { Kaki } from "@/components/Kaki";
+import { KabarMuncul } from "@/components/kerja/KabarMuncul";
 import { Kepala } from "@/components/Kepala";
 import { situs } from "@/lib/konten";
 import "./globals.css";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Kaki />
         </div>
+        <KabarMuncul />
         <Arah />
       </body>
     </html>
