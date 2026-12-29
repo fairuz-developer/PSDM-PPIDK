@@ -43,7 +43,7 @@ export function HitungMundur({ acara, hariIni }: { acara: Acara[]; hariIni: stri
             const nilai = Math.floor((i ? sisa % SATUAN[i - 1][1] : sisa) / detik);
             return (
               <span key={nama} className="flex min-w-[3.25rem] flex-col sm:min-w-[58px] items-center rounded-tombol border border-emas/40 bg-perunggu px-2 py-1.5">
-                <span className="judul text-xl sm:text-[1.625rem] leading-none tabular-nums">{sekarang ? String(nilai).padStart(2, "0") : "--"}</span>
+                <span key={nilai} className="detak judul text-xl sm:text-[1.625rem] leading-none tabular-nums">{sekarang ? String(nilai).padStart(2, "0") : "--"}</span>
                 <span className="mt-1 text-sm leading-none">{nama}</span>
               </span>
             );

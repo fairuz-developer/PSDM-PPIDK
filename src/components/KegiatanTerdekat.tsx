@@ -16,7 +16,7 @@ import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 
 /** Pita cokelat di Beranda dan Ruang Pengurus berisi tiga kegiatan berikutnya. */
-export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }: { proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string }) {
+export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer, className = "py-6 sm:py-[clamp(2rem,4.2vw,3.5rem)]" }: { proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string; className?: string }) {
   const { proker } = useJadwal(berkas, jadwal);
   const hariIni = useHariIni(dariServer);
   const [dibuka, setDibuka] = useState<Acara | null>(null);
@@ -24,7 +24,7 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
   const adaContoh = terdekat.some((a) => a.proker.contoh);
 
   return (
-    <section aria-labelledby="terdekat" className="di-gelap relative bg-utama py-6 sm:py-[clamp(2rem,4.2vw,3.5rem)] text-kertas">
+    <section aria-labelledby="terdekat" className={`di-gelap relative bg-utama text-kertas ${className}`}>
       <div className="logam absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
       <div className="flex flex-col gap-4 px-pinggir sm:gap-6">
         <div className="flex items-center justify-between gap-x-4 gap-y-4 sm:flex-wrap sm:gap-x-8">
@@ -46,7 +46,7 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
         </div>
         <HitungMundur acara={terdekat} hariIni={hariIni} />
         {terdekat.length ? (
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-2.5 sm:gap-4">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] sm:max-lg:grid-cols-2 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2 gap-2.5 sm:gap-4">
             {terdekat.map((a, i) => (
               <li
                 key={a.kunci}
@@ -57,7 +57,7 @@ export function KegiatanTerdekat({ proker: berkas, jadwal, hariIni: dariServer }
                 <button
                   type="button"
                   onClick={() => setDibuka(a)}
-                  className="ikut-kursor pejal-garis flex w-full items-center gap-3 rounded-kartu bg-kertas p-2.5 pr-3 text-left sm:gap-4 sm:p-4 leading-snug text-tinta [--tebal:6px]"
+                  className="ikut-kursor pejal-garis flex w-full items-center gap-3 rounded-kartu bg-kertas p-2.5 pr-3 text-left sm:items-start sm:gap-4 sm:p-4 leading-snug text-tinta [--tebal:6px]"
                 >
                   <span className="melayang-4 flex-none">
                     <KotakTanggal tanggal={a.mulai} />

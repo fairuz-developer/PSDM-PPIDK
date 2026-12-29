@@ -15,6 +15,7 @@ import { useSesi } from "@/lib/useSesi";
 import { DetailProker } from "./DetailProker";
 import { TOMBOL_BIASA } from "./Formulir";
 import { Ikon } from "./Ikon";
+import { Kosong } from "./Kosong";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 import { LabelStatus } from "./LabelStatus";
@@ -70,7 +71,7 @@ export function JadwalBidang({ bidang, proker: berkas, jadwal, hariIni }: { bida
             </span>
           </button>
         ))}
-        {!urut.length && <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada jadwal di bidang ini.</p>}
+        {!urut.length && <Kosong ikon="kalender">Belum ada jadwal di bidang ini.</Kosong>}
         <p className="mt-1 text-base text-redup">{catatan(proker)}Jam mengikuti waktu Kairo.</p>
       </section>
       <KalenderMini proker={proker} hariIni={hariIni} onBuka={setDibuka} />

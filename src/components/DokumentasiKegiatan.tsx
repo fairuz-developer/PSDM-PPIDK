@@ -11,6 +11,7 @@ import type { FotoKegiatan, Peran } from "@/lib/tipe";
 import { useSesi } from "@/lib/useSesi";
 import { FormDokumentasi } from "./FormDokumentasi";
 import { TOMBOL_BIASA, TOMBOL_UTAMA } from "./Formulir";
+import { Girih } from "./Girih";
 import { GaleriFoto } from "./GaleriFoto";
 import { Ikon } from "./Ikon";
 import { Isian } from "./Isian";
@@ -71,31 +72,35 @@ export function DokumentasiKegiatan({ unggahan: awal, berkas, hariIni }: { ungga
   const ada = [asal(null), ...semuaAsal.filter(adalahBidang)].filter((b) => semua.some((d) => asal(d.bidang).slug === b.slug));
   const tampil = semua.filter((d) => !saring || asal(d.bidang).slug === saring);
 
+  const unggah = boleh && (
+    <button type="button" onClick={() => (sesi ? setForm({}) : setMasuk(true))} className={`${TOMBOL_UTAMA} max-sm:w-full`}>
+      <Ikon nama="unggah" />
+      Unggah dokumentasi
+    </button>
+  );
+
   return (
     <>
-      <div className="gerak-[naik] panel flex flex-wrap items-center justify-between gap-x-6 gap-y-4 p-[clamp(0.875rem,2.2vw,1.75rem)] [--tunda:260ms]">
-        <div role="group" aria-label="Saring menurut bidang" className="flex min-w-0 flex-[1_1_340px] flex-wrap gap-2 empty:hidden">
-          {ada.length > 1 &&
-            [{ slug: "", nama: "Semua", warna: "var(--utama)" }, ...ada].map((b) => (
-              <button
-                key={b.slug}
-                type="button"
-                aria-pressed={saring === b.slug}
-                onClick={() => setSaring(b.slug)}
-                style={gayaBidang(b)}
-                className="flex min-h-11 items-center gap-2 rounded-tombol border border-putus bg-kertas px-3.5 text-left text-base leading-tight font-semibold hover:bg-lembut aria-pressed:border-aksen aria-pressed:bg-aksen aria-pressed:text-kertas"
-              >
-                {b.nama}
-              </button>
-            ))}
+      {semua.length > 0 && (
+        <div className="gerak-[naik] panel flex flex-wrap items-center justify-between gap-x-6 gap-y-4 p-[clamp(0.875rem,2.2vw,1.75rem)] [--tunda:260ms]">
+          <div role="group" aria-label="Saring menurut bidang" className="flex min-w-0 flex-[1_1_340px] flex-wrap gap-2 empty:hidden">
+            {ada.length > 1 &&
+              [{ slug: "", nama: "Semua", warna: "var(--utama)" }, ...ada].map((b) => (
+                <button
+                  key={b.slug}
+                  type="button"
+                  aria-pressed={saring === b.slug}
+                  onClick={() => setSaring(b.slug)}
+                  style={gayaBidang(b)}
+                  className="flex min-h-11 items-center gap-2 rounded-tombol border border-putus bg-kertas px-3.5 text-left text-base leading-tight font-semibold hover:bg-lembut aria-pressed:border-aksen aria-pressed:bg-aksen aria-pressed:text-kertas"
+                >
+                  {b.nama}
+                </button>
+              ))}
+          </div>
+          {unggah}
         </div>
-        {boleh && (
-          <button type="button" onClick={() => (sesi ? setForm({}) : setMasuk(true))} className={`${TOMBOL_UTAMA} max-sm:w-full`}>
-            <Ikon nama="unggah" />
-            Unggah dokumentasi
-          </button>
-        )}
-      </div>
+      )}
 
       {tampil.slice(0, banyak).map((d) => {
         const b = asal(d.bidang);
@@ -175,9 +180,13 @@ export function DokumentasiKegiatan({ unggahan: awal, berkas, hariIni }: { ungga
       )}
       {!semua.length && (
         <div className="gerak-[naik] panel flex flex-col items-center gap-3 p-[clamp(1.75rem,5vw,4rem)] text-center [--tunda:340ms]">
-          <Ikon nama="kamera" ukuran={54} tebal={1.4} className="text-emas" />
+          <span className="relative mb-1 grid size-36 place-items-center">
+            <Girih className="absolute! inset-0 text-sisi-emas opacity-60" />
+            <Ikon nama="kamera" ukuran={46} tebal={1.5} gambar className="rounded-full bg-panel p-1.5 box-content text-utama" />
+          </span>
           <p className="judul text-2xl">Belum ada dokumentasi</p>
-          <p className="max-w-[34em] text-pretty text-redup">Unggah foto kegiatan bidangmu, lalu semua orang bisa melihatnya di sini.</p>
+          <p className="max-w-[34em] text-balance text-redup">Unggah foto kegiatan bidangmu, lalu semua orang bisa melihatnya di sini.</p>
+          {unggah && <div className="mt-2 max-sm:w-full">{unggah}</div>}
         </div>
       )}
 

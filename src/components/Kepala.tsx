@@ -9,13 +9,13 @@ export function Kepala() {
   return (
     <header className="di-gelap relative z-10 bg-utama text-kertas">
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 110 76" className="absolute top-0 right-0 h-full stroke-emas max-[1439px]:hidden">
+        <svg viewBox="0 0 110 76" className="absolute top-0 right-0 h-full stroke-emas max-[1679px]:hidden">
           <path d="M34 78L112 0V78Z" className="fill-utama-tua" strokeWidth="1.5" />
           <path d="M34 78L112 0V26L60 78Z" className="fill-perunggu" strokeWidth="1.5" />
         </svg>
       </div>
       <div className="gerak-[tarik] logam absolute inset-x-0 bottom-0 h-[3px] origin-left [--lama:1.4s]" aria-hidden="true" />
-      <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[4.75rem] md:gap-x-6 min-[1440px]:pr-[max(8.5rem,var(--spacing-pinggir))]">
+      <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[4.75rem] md:gap-x-6">
         <Link href="/" className="flex min-w-0 items-center gap-3 self-start md:min-h-[4.5625rem] md:gap-4">
           <span className="gerak-[jatuh] grid h-[3.75rem] w-[3.5rem] sm:h-[4.375rem] sm:w-[4rem] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[7rem] md:w-[6rem] md:border-b-[7px]">
             <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[2.75rem] object-contain sm:size-[3.25rem] md:size-[5rem]" />

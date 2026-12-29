@@ -17,6 +17,7 @@ import { AksiJadwal } from "./AksiJadwal";
 import { DetailProker } from "./DetailProker";
 import { FormJadwal } from "./FormJadwal";
 import { Ikon } from "./Ikon";
+import { Kosong } from "./Kosong";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 import { LabelStatus } from "./LabelStatus";
@@ -221,7 +222,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
           ))}
         </div>
       ) : (
-        <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada jadwal{(asal || jenis) && " untuk pilihan ini"}.</p>
+        <Kosong ikon="kalender">Belum ada jadwal{(asal || jenis) && " untuk pilihan ini"}.</Kosong>
       )}
 
       {!!tanpaTanggal.length && (

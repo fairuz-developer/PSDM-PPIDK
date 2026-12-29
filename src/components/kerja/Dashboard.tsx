@@ -20,6 +20,7 @@ import { useAmbil } from "@/lib/useKerja";
 import { useKabar } from "@/lib/useKabar";
 import { useLatar } from "@/lib/useLatar";
 import { pesanWa } from "@/lib/whatsapp";
+import { Ikon } from "../Ikon";
 import { TautanWa } from "../TombolWa";
 import { Angka, Bagian, Batang, Kosong, Label, Lalu, Memuat, TAUTAN } from "./Bagian";
 import { DaftarKabar } from "./DaftarKabar";
@@ -95,10 +96,10 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
         {data ? (
           <>
             <ul className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
-              <Kotak nama="Anggota aktif" nilai={Object.values(data.anggota).reduce((n, x) => n + x, 0)} ket="Direktur, Kepala Bidang, Sekretaris, dan anggota" href="/struktur" />
-              <Kotak nama="Tugas sedang dikerjakan" nilai={jumlah((t) => t.status === "dikerjakan" || t.status === "revisi")} ket="Termasuk yang direvisi" href="/pengurus/tugas" />
-              <Kotak nama="Tugas belum selesai" nilai={jumlah((t) => t.status !== "selesai")} ket={telat ? `${telat} lewat tenggat` : "Tidak ada yang lewat tenggat"} bahaya={telat > 0} href="/pengurus/tugas" />
-              <Kotak nama="Proker selesai" nilai={pantauan.filter((p) => p.status === "selesai").length} ket={`dari ${pantauan.length} proker`} href="/pengurus/proker" />
+              <Kotak ikon="orang" nama="Anggota aktif" nilai={Object.values(data.anggota).reduce((n, x) => n + x, 0)} ket="Direktur, Kepala Bidang, Sekretaris, dan anggota" href="/struktur" />
+              <Kotak ikon="tugas" nama="Tugas sedang dikerjakan" nilai={jumlah((t) => t.status === "dikerjakan" || t.status === "revisi")} ket="Termasuk yang direvisi" href="/pengurus/tugas" />
+              <Kotak ikon="papan" nama="Tugas belum selesai" nilai={jumlah((t) => t.status !== "selesai")} ket={telat ? `${telat} lewat tenggat` : "Tidak ada yang lewat tenggat"} bahaya={telat > 0} href="/pengurus/tugas" />
+              <Kotak ikon="panji" nama="Proker selesai" nilai={pantauan.filter((p) => p.status === "selesai").length} ket={`dari ${pantauan.length} proker`} href="/pengurus/proker" />
             </ul>
             <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3">
               {bidang.map((b) => (
@@ -123,7 +124,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
             }
           >
             {!data && <Memuat galat={galat} onCoba={muat} />}
-            {data?.berjalan.length === 0 && <Kosong>Belum ada tugas yang berjalan.</Kosong>}
+            {data?.berjalan.length === 0 && <Kosong ikon="tugas">Belum ada tugas yang berjalan.</Kosong>}
             <ul className="flex flex-col gap-3">
               {data?.berjalan.map((t) => (
                 <KartuTugas key={t.id} t={t} hariIni={hariIni} proker={proker} href={`/pengurus/tugas?buka=${t.id}`} />
@@ -140,7 +141,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
               }
             >
               {!data && <Memuat galat={galat} onCoba={muat} />}
-              {data?.laporan.length === 0 && <Kosong>Belum ada laporan.</Kosong>}
+              {data?.laporan.length === 0 && <Kosong ikon="laporan">Belum ada laporan.</Kosong>}
               <ul className="flex flex-col gap-3">
                 {data?.laporan.map((l) => (
                   <li key={l.id} style={gayaBidang(semuaAsal.find((b) => b.slug === l.bidang)!)}>
@@ -169,7 +170,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
             }
           >
             {!kabar && <Memuat />}
-            {kabar?.kabar.length === 0 && <Kosong>Belum ada kabar.</Kosong>}
+            {kabar?.kabar.length === 0 && <Kosong ikon="lonceng">Belum ada kabar.</Kosong>}
             {kabar && <DaftarKabar kabar={kabar.kabar.slice(0, 6)} sesi={sesi} />}
           </Bagian>
           <Bagian judul="Hubungi Kepala Bidang">
@@ -197,10 +198,15 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
   );
 }
 
-function Kotak({ nama, nilai, ket, bahaya = false, href }: { nama: string; nilai: number; ket: string; bahaya?: boolean; href?: string }) {
+function Kotak({ ikon, nama, nilai, ket, bahaya = false, href }: { ikon: string; nama: string; nilai: number; ket: string; bahaya?: boolean; href?: string }) {
   const isi = (
     <>
-      <span className="font-semibold">{nama}</span>
+      <span className="flex items-start justify-between gap-3">
+        <span className="font-semibold">{nama}</span>
+        <span className="-mb-6 grid size-11 flex-none place-items-center rounded-tombol bg-utama text-emas-muda max-sm:hidden">
+          <Ikon nama={ikon} ukuran={24} />
+        </span>
+      </span>
       <span className="judul text-[1.75rem] sm:text-[clamp(2.25rem,3.4vw,2.75rem)] leading-none">
         <Angka nilai={nilai} />
       </span>

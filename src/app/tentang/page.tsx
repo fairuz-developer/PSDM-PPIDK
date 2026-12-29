@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DaftarIsian, Isian } from "@/components/Isian";
+import { Girih } from "@/components/Girih";
+import { Ikon } from "@/components/Ikon";
+import { Isian } from "@/components/Isian";
 import { Medali } from "@/components/Medali";
 import { Muncul } from "@/components/Muncul";
 import { Panggung } from "@/components/Panggung";
@@ -17,7 +19,7 @@ export const revalidate = 3600;
 export default async function HalamanTentang() {
   const { bidang } = await strukturServer();
   return (
-    <main className="flex flex-col gap-6 pb-10">
+    <main style={gayaBidang({ warna: "var(--sorotan)" })} className="flex flex-col gap-6 pb-10">
       <Panggung judul="Tentang kami" ikon="orang">
         {tentang.pengantar}
       </Panggung>
@@ -40,6 +42,7 @@ export default async function HalamanTentang() {
                   href={`/bidang/${b.slug}`}
                   className="group flex w-full flex-col gap-1 rounded-kartu bg-aksen-muda px-5 pt-4 pb-5 hover:-translate-y-1"
                 >
+                  <Ikon nama={b.ikon ?? "bintang"} ukuran={34} tebal={1.6} gambar className="mb-2 text-aksen-tua" />
                   <span className="judul text-[1.3125rem] leading-snug text-aksen-tua group-hover:underline group-hover:underline-offset-4">
                     Bidang {b.nama}
                   </span>
@@ -63,30 +66,31 @@ export default async function HalamanTentang() {
             ))}
           </div>
         </section>
-        <section aria-labelledby="visi" className="flex flex-wrap gap-x-14 gap-y-4 border-t border-garis pt-9">
-          <h2 id="visi" className="judul flex-[1_1_260px] text-4xl leading-tight">
+      </Muncul>
+
+      <Muncul sebagai="section" aria-labelledby="visi" className="di-gelap panel relative overflow-hidden border-emas bg-utama p-[clamp(1.5rem,4.4vw,4rem)] text-kertas [--sisi:var(--sisi-emas)]">
+        <Girih className="absolute! top-1/2 -right-32 size-[27rem] -translate-y-1/2 text-emas opacity-30 sm:-right-20 sm:size-[34rem]" />
+        <div className="relative max-w-[56rem]">
+          <h2 id="visi" className="judul text-4xl leading-tight text-emas-muda">
             Visi
           </h2>
-          <div className="flex-[2_1_520px]">
-            <Isian teks={tentang.visi} className="text-[1.3125rem] leading-relaxed font-semibold text-pretty italic" />
-          </div>
-        </section>
-        <section aria-labelledby="misi" className="flex flex-wrap gap-x-14 gap-y-4 border-t border-garis pt-9">
-          <h2 id="misi" className="judul flex-[1_1_260px] text-4xl leading-tight">
-            Misi
-          </h2>
-          <div className="flex-[2_1_520px]">
-            <DaftarIsian
-              isi={tentang.misi}
-              render={(m) => (
-                <li key={m} className="mb-3 pl-2 text-pretty marker:font-bold last:mb-0">
-                  {m}
-                </li>
-              )}
-            />
-          </div>
-        </section>
+          <Isian teks={tentang.visi} className="mt-4 text-[clamp(1.25rem,2.2vw,1.8125rem)] leading-[1.5] font-semibold text-pretty" />
+        </div>
       </Muncul>
+
+      <section aria-labelledby="misi" className="panel flex flex-col gap-6 p-[clamp(1.25rem,3vw,2.75rem)]">
+        <h2 id="misi" className="judul text-4xl leading-tight">
+          Misi
+        </h2>
+        <ol className="grid gap-x-14 sm:grid-cols-2">
+          {tentang.misi.map((m, i) => (
+            <Muncul sebagai="li" key={m} className="flex items-start gap-5 border-t border-garis py-5 sm:gap-6 sm:py-6">
+              <span className="judul w-8 flex-none text-[2.5rem] leading-none text-aksen-tua">{i + 1}</span>
+              <Isian teks={m} className="min-w-0 flex-1 text-pretty" />
+            </Muncul>
+          ))}
+        </ol>
+      </section>
 
       <Muncul sebagai="section" aria-labelledby="unggulan" className="di-gelap panel flex flex-col gap-6 border-emas bg-utama p-[clamp(1rem,3vw,2.75rem)] [--sisi:var(--sisi-emas)]">
         <h2 id="unggulan" className="judul text-4xl leading-tight text-kertas max-sm:px-2 max-sm:pt-2">

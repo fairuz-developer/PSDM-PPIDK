@@ -230,11 +230,12 @@ Cara di bawah ini untuk tugas dan nomor WhatsApp, atau untuk pengurus yang ditul
 - **Warna jadwal Direktur dan BPH:** ubah `warnaDirektur` dan `warnaBph` di `content/situs.json`.
 - **Tulisan berjalan di Beranda:** ubah `sambutan` di `content/situs.json`.
 - **Jam negara di Beranda:** ubah `jamNegara` di `content/situs.json`. `zona` ditulis seperti `Africa/Cairo`.
+- **Panel angka di Beranda** (pengurus, asal PPI, bidang, proker) menghitung sendiri dari data struktur dan proker, jadi tidak perlu diisi.
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Nama pendek bidang:** isi `namaPendek` di `content/bidang.json` kalau nama bidangnya panjang. Nama ini dipakai di tombol yang sempit.
 - **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
 
-Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Kesan 3D ada di bagian "Kesan tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu. Jangan memakai `perspective`, `rotateX`, atau `rotateY`, karena di Safari kartunya terpotong. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
+Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Kesan 3D ada di bagian "Kesan tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu. Jangan memakai `perspective`, `rotateX`, atau `rotateY`, karena di Safari kartunya terpotong. Hiasan bintang emas di pojok halaman ada di `src/components/Girih.tsx`, dan pergantian halaman yang halus ada di `src/app/template.tsx`. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
 
 ## Mengubah jenis acara dan bidang
 

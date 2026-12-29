@@ -6,7 +6,7 @@ import { Ikon } from "./Ikon";
  */
 export function Medali({ ikon }: { ikon: string }) {
   return (
-    <div className="pointer-events-none relative grid place-items-center max-sm:w-[4.75rem] max-sm:flex-none max-sm:rounded-l-[inherit] sm:h-[10.75rem] sm:rounded-t-[inherit] bg-linear-to-br from-aksen to-aksen-tua">
+    <div className="kilau pointer-events-none grid place-items-center max-sm:w-[4.75rem] max-sm:flex-none max-sm:rounded-l-[inherit] sm:h-[10.75rem] sm:rounded-t-[inherit] bg-linear-to-br from-aksen to-aksen-tua">
       <svg aria-hidden="true" viewBox="-200 -86 400 172" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full rounded-t-[inherit] fill-none max-sm:hidden stroke-kertas">
         <path d="M0 -122L122 0L0 122L-122 0ZM0 -176L176 0L0 176L-176 0ZM0 -230L230 0L0 230L-230 0Z" strokeOpacity=".16" strokeWidth="1.5" />
       </svg>

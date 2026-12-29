@@ -8,7 +8,7 @@ import { useHariIni } from "@/lib/useHariIni";
 import { useSegar } from "@/lib/useSegar";
 import { ISIAN, TOMBOL_UTAMA } from "./Formulir";
 import { Ikon } from "./Ikon";
-import { Kosong } from "./KegiatanUmum";
+import { Kosong } from "./Kosong";
 
 const JENIS = MODUL.peluang.isian.find((i) => i.kolom === "kategori")!.pilihan!;
 

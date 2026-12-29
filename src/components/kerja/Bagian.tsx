@@ -28,9 +28,7 @@ export function Bagian({ judul, ket, aksi, className = "", children }: { judul: 
   );
 }
 
-export const Kosong = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-col items-start gap-2 rounded-kartu border border-dashed border-putus px-5 py-5 text-pretty text-redup">{children}</div>
-);
+export { Kosong } from "../Kosong";
 
 /** Selama data belum datang: pesan galat, atau kotak kosong yang berdenyut. */
 export function Memuat({ galat, onCoba }: { galat?: string; onCoba?: () => void }) {

@@ -11,6 +11,7 @@ import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
 import { useKabar } from "@/lib/useKabar";
 import { IsiLatar, type Kepala } from "@/lib/useLatar";
+import { usePenanda } from "@/lib/usePenanda";
 import { useSesi, type Sesi } from "@/lib/useSesi";
 import { Ikon } from "../Ikon";
 import { PintuPengurus } from "../PintuPengurus";
@@ -94,6 +95,7 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
   const alamat = usePathname();
   const { baru } = useKabar();
   const aktif = useRef<HTMLAnchorElement>(null);
+  const penanda = usePenanda(alamat);
   // Halaman Administrator sedikit, jadi semuanya langsung ada di baris menu.
   const boleh = SEMUA_MENU.filter((m) => bolehMenu(sesi, m));
   const tampil = boleh.filter((m) => m.utama || sesi.peran === "admin");
@@ -119,8 +121,9 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
                 ref={ini ? aktif : undefined}
                 href={m.href}
                 aria-current={ini ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-base font-semibold -outline-offset-2 ${ini ? "bg-utama text-kertas focus-visible:outline-emas!" : "hover:bg-garis-muda"}`}
+                className={`relative isolate flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-base font-semibold -outline-offset-2 ${ini ? "text-kertas focus-visible:outline-emas!" : "hover:bg-garis-muda"}`}
               >
+                {ini && <span ref={penanda} aria-hidden="true" className="absolute inset-0 -z-1 origin-left rounded-[inherit] bg-utama" />}
                 <Ikon nama={m.ikon} />
                 {m.pendek ?? m.nama}
                 {m.ikon === "lonceng" && baru > 0 && (

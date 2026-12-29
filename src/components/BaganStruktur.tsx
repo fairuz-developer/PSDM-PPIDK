@@ -93,7 +93,7 @@ export function BaganStruktur({ berkas, semuaBidang, publik: awal, proker }: { b
 
       <div
         style={{ "--kolom": n } as CSSProperties}
-        className="grid grid-cols-[repeat(auto-fit,minmax(min(310px,100%),1fr))] gap-x-7 lg:grid-cols-[repeat(var(--kolom),minmax(0,1fr))]"
+        className="grid grid-cols-[repeat(auto-fit,minmax(min(310px,100%),1fr))] gap-x-7 lg:items-start lg:grid-cols-[repeat(var(--kolom),minmax(0,1fr))]"
       >
         {kolom.map(({ bidang, kabid, anggota }, i) => (
           <section key={bidang.slug} aria-label={bidang.nama} style={gayaBidang(bidang)} className="flex flex-col">

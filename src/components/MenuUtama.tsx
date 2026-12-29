@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { usePenanda } from "@/lib/usePenanda";
 import { useKabar } from "@/lib/useKabar";
 import { useSesi } from "@/lib/useSesi";
 import { Ikon } from "./Ikon";
@@ -14,6 +15,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
   const { baru } = useKabar();
   const [buka, setBuka] = useState(false);
   const diRuang = alamat.startsWith("/pengurus");
+  const penanda = usePenanda(alamat);
   const wadah = useRef<HTMLElement>(null);
   const tombol = useRef<HTMLButtonElement>(null);
 
@@ -62,8 +64,10 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
                 href={m.href}
                 onClick={() => setBuka(false)}
                 aria-current={aktif ? (alamat === m.href ? "page" : "true") : undefined}
-                className={`flex min-h-11 items-center rounded-tombol px-[clamp(0.5rem,0.95vw,1.125rem)] text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+                className={`relative isolate flex min-h-11 items-center rounded-tombol px-[clamp(0.5rem,0.95vw,1.125rem)] text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] ${aktif ? "text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
               >
+                {/* Selalu ada, karena halaman 404 dicetak lebih dulu tanpa tahu alamat yang dibuka. */}
+                <span ref={aktif ? penanda : undefined} aria-hidden="true" className={`absolute inset-0 -z-1 origin-left rounded-[inherit] bg-lembut ${aktif ? "" : "hidden"}`} />
                 {m.nama}
               </Link>
             </li>
@@ -74,8 +78,9 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
             href="/pengurus"
             onClick={() => setBuka(false)}
             aria-current={diRuang ? (alamat === "/pengurus" ? "page" : "true") : undefined}
-            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] min-[1240px]:border-[1.5px] min-[1240px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+            className={`relative isolate flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] min-[1240px]:border-[1.5px] min-[1240px]:border-emas ${diRuang ? "text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
           >
+            <span ref={diRuang ? penanda : undefined} aria-hidden="true" className={`absolute inset-0 -z-1 origin-left rounded-[inherit] bg-lembut ${diRuang ? "" : "hidden"}`} />
             <Ikon nama="orang" />
             {sesi ? "Dashboard" : "Masuk"}
             {baru > 0 && !diRuang && (

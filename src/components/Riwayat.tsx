@@ -8,6 +8,7 @@ import { tulisAntara } from "@/lib/tanggal";
 import type { Peran } from "@/lib/tipe";
 import { aturSesi, type Sesi } from "@/lib/useSesi";
 import { PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA } from "./Formulir";
+import { Kosong } from "./Kosong";
 
 type Catatan = {
   id: number;
@@ -104,7 +105,7 @@ export function Riwayat({ sesi }: { sesi: Sesi }) {
       </p>
       <PesanGalat>{galat}</PesanGalat>
       {!catatan && !galat && <p className="text-redup">Memuat perubahan</p>}
-      {catatan?.length === 0 && <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">Belum ada perubahan di kalender.</p>}
+      {catatan?.length === 0 && <Kosong ikon="kalender">Belum ada perubahan di kalender.</Kosong>}
       <ol className="flex flex-col gap-3">
         {catatan?.slice(0, semua ? undefined : SEMULA).map((c) => {
           const jadwal = (c.sesudah ?? c.sebelum)!;

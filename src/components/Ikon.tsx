@@ -43,11 +43,14 @@ export function Ikon({
   ukuran = 20,
   tebal = 1.8,
   className = "",
+  gambar = false,
 }: {
   nama: string;
   ukuran?: number;
   tebal?: number;
   className?: string;
+  /** Garisnya tergambar sendiri saat pertama tampil. */
+  gambar?: boolean;
 }) {
   return (
     <svg
@@ -62,7 +65,7 @@ export function Ikon({
       aria-hidden="true"
       className={`flex-none ${className}`}
     >
-      <path d={GAMBAR[nama as NamaIkon] ?? GAMBAR.bintang} />
+      <path d={GAMBAR[nama as NamaIkon] ?? GAMBAR.bintang} pathLength={gambar ? 1 : undefined} className={gambar ? "gambar [--lama:1.6s] [--tunda:500ms]" : undefined} />
     </svg>
   );
 }

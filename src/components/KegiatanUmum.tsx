@@ -11,6 +11,7 @@ import { ISIAN, Kolom, PesanGalat, Pilihan, TOMBOL_BIASA, TOMBOL_UTAMA } from ".
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 import { Berhasil, Jebakan } from "./Umum";
+import { Kosong } from "./Kosong";
 
 const waktu = (k: KegiatanPublik) =>
   [k.tanggal ? tulisAntara(k.tanggal, k.selesai ?? k.tanggal) : "Tanggalnya menyusul", k.jam && `${tulisJam(k.jam_selesai ? `${k.jam}-${k.jam_selesai}` : k.jam)} waktu Kairo`].filter(Boolean).join(", ");
@@ -175,5 +176,3 @@ export function useKiriman() {
   }
   return { sibuk, galat, terkirim, kirim, ulang: () => setTerkirim(false) };
 }
-
-export const Kosong = ({ children }: { children: React.ReactNode }) => <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">{children}</p>;

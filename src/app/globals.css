@@ -240,6 +240,77 @@
   }
 }
 
+/* Garis yang tergambar sendiri. Pasang di <path pathLength={1}>. */
+@utility gambar {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: gambar var(--lama) var(--halus) var(--tunda) backwards;
+  }
+}
+@keyframes gambar {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Putaran hiasan di Girih.tsx. `--arah` -1 membaliknya. Yang terus berputar berhenti bersama tombol jeda di Sambutan.tsx. */
+@utility putar-sebentar {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: putar-hiasan 4.5s var(--halus) backwards;
+  }
+}
+@utility putar-terus {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: putar-hiasan 150s linear infinite;
+    [data-jeda] ~ * & {
+      animation-play-state: paused;
+    }
+  }
+}
+@keyframes putar-hiasan {
+  from {
+    transform: rotate(calc(var(--arah, 1) * -90deg));
+  }
+}
+
+/* Cahaya yang menyapu sekali saat kursor menyentuh tombol gelap atau kepala kartu. */
+@utility kilau {
+  position: relative;
+  overflow: hidden;
+  @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 38%, rgb(255 236 190 / 0.22) 50%, transparent 62%);
+      translate: -105% 0;
+      pointer-events: none;
+    }
+    &:hover::before,
+    :is(.group:hover) &::before {
+      translate: 105% 0;
+      transition: translate 0.9s var(--halus);
+    }
+  }
+}
+
+/* Angka hitung mundur yang baru berganti. */
+@utility detak {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: detak 0.35s var(--halus);
+  }
+}
+@keyframes detak {
+  from {
+    opacity: 0.2;
+    transform: translateY(-35%);
+  }
+}
+
 /* Deretan tombol yang di HP cukup satu baris dan digeser ke samping sampai tepi panel. */
 @utility geser-samping {
   @media (width < 40rem) {
@@ -273,8 +344,9 @@
   background: var(--color-panel);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 6px 0 var(--sisi, var(--color-garis)),
-    0 20px 34px rgb(56 38 14 / 0.14);
+    0 4px 0 var(--sisi, var(--color-garis)),
+    0 2px 6px rgb(56 38 14 / 0.05),
+    0 24px 44px -12px rgb(56 38 14 / 0.2);
 }
 
 /* Bilah cokelat bergaris emas di tepi bawah, seperti kaki halaman booklet. */
@@ -300,11 +372,11 @@
 @utility pejal-* {
   --sisi: --value(--color-*);
   --tinggi: calc(var(--tebal, 5px) + var(--angkat, 0px));
-  background-image: linear-gradient(transparent 35%, rgb(96 62 14 / 0.1));
+  background-image: linear-gradient(rgb(255 255 255 / 0.05), transparent 45%, rgb(96 62 14 / 0.05));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     var(--serong, 0px) var(--tinggi) 0 var(--sisi),
-    calc(var(--serong, 0px) * 1.6) calc(var(--tinggi) * 1.8) calc(var(--tinggi) * 2.6) rgb(40 26 8 / 0.24);
+    calc(var(--serong, 0px) * 1.6) calc(var(--tinggi) * 2) calc(var(--tinggi) * 3.4) rgb(40 26 8 / 0.17);
   &[aria-pressed="true"] {
     --angkat: calc(1px - var(--tebal, 5px));
     translate: 0 calc(var(--tebal, 5px) - 1px);
@@ -407,6 +479,28 @@
     button:not(:disabled):active {
       scale: 0.98;
     }
+  }
+}
+
+/* Perpindahan antarhalaman; lihat src/app/template.tsx. Halaman tetap bisa disentuh selama bergerak. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.halaman) {
+  animation: hilang 0.14s ease-in both;
+}
+::view-transition-new(.halaman) {
+  animation: pudar 0.3s ease-out 0.08s both;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

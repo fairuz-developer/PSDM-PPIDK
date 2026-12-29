@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AnggotaMenyusul } from "@/components/AnggotaMenyusul";
+import { Girih } from "@/components/Girih";
 import { FotoOrang } from "@/components/FotoData";
 import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
@@ -36,15 +37,17 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
         <Sudut
           id="bidang"
           isi="var(--aksen)"
-          className="absolute inset-y-0 right-0 w-[40%] [--dalam:64px] [--ujung:50%] max-md:hidden"
+          className="absolute inset-y-0 right-0 w-[40%] [--dalam:64px] [--girih:32rem] [--pusat:calc(clamp(120px,48%,330px)+66px)] [--ujung:50%] max-md:hidden"
         >
           <Ikon
             nama={b.ikon ?? "bintang"}
             ukuran={132}
             tebal={1.2}
+            gambar
             className="lambang absolute top-1/2 left-[clamp(120px,48%,330px)] -translate-y-1/2 text-kertas [--sisi:color-mix(in_srgb,var(--aksen)_45%,black)]"
           />
         </Sudut>
+        <Girih className="absolute! right-0 bottom-0 size-72 translate-x-1/3 translate-y-1/4 text-emas opacity-25 md:hidden" />
         <div className="relative flex flex-col gap-[1.125rem] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[4.5rem] md:pb-16">
           <nav aria-label="Pilih bidang" className="mb-3 flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3">
             {semuaBidang.map((x) => (

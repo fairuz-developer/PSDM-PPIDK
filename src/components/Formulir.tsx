@@ -4,7 +4,7 @@ import { gayaBidang } from "@/lib/tampilan";
 // Bentuk isian dan tombol yang dipakai bersama oleh jendela pengurus.
 export const ISIAN = "min-h-12 w-full min-w-0 rounded-tombol border border-putus bg-white px-3.5 py-2 text-[1.0625rem]";
 export const TOMBOL_UTAMA =
-  "flex min-h-12 items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 font-semibold text-kertas disabled:opacity-70";
+  "flex min-h-12 items-center justify-center gap-2.5 kilau pejal-hitam rounded-tombol bg-utama px-5 font-semibold text-kertas disabled:opacity-70";
 export const TOMBOL_BIASA =
   "flex min-h-12 items-center justify-center gap-2.5 pejal-garis rounded-tombol bg-kertas px-4 font-semibold";
 

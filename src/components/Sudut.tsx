@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Girih } from "./Girih";
 
 const JAUH = 1800;
 const KETUPAT = `${JAUH},${-JAUH} 0,0 ${JAUH},${JAUH}`;
@@ -8,18 +9,21 @@ const SISI = (tebal: number) => `${JAUH},${-JAUH} 0,0 0,${tebal} ${JAUH},${JAUH 
 /**
  * Ketupat bergaris emas seperti di sampul booklet. Ujungnya menempel di tepi kiri wadah, lalu melebar
  * ke kanan sampai terpotong tepi bagian halamannya. Atur lewat `className`: `--ujung` tinggi ujungnya,
- * `--dalam` jarak ketupat dalam dari ketupat luar.
+ * `--dalam` jarak ketupat dalam dari ketupat luar, `--pusat` titik tengah hiasan bintangnya dari kiri, dan `--girih` lebarnya.
  */
 export function Sudut({
   id,
   isi = "var(--color-perunggu)",
   className,
+  terus,
   children,
 }: {
   id: string;
   /** Warna ketupat dalam. */
   isi?: string;
   className: string;
+  /** Hiasannya terus berputar; lihat Girih.tsx. */
+  terus?: boolean;
   children?: ReactNode;
 }) {
   const emas = `url(#${id}-emas)`;
@@ -55,6 +59,10 @@ export function Sudut({
         <polygon points={KETUPAT} fill={`url(#${id}-redup)`} />
         <polyline points={KETUPAT} fill="none" stroke={emas} strokeWidth="3" />
       </Lapis>
+      {/* Hiasannya dipotong mengikuti ketupat dalam, seperti ukiran di permukaannya. */}
+      <div className="gerak-[pudar] lapis-10 absolute inset-0 [--lama:1.2s] [--tunda:500ms] [clip-path:polygon(var(--dalam)_var(--ujung),calc(var(--dalam)+1800px)_calc(var(--ujung)-1800px),calc(var(--dalam)+1800px)_calc(var(--ujung)+1800px))]">
+        <Girih terus={terus} className="absolute top-(--ujung) left-(--pusat) size-(--girih) -translate-1/2 text-emas-muda opacity-35" />
+      </div>
       {children && <div className="gerak-[timbul] lapis-20 absolute inset-0 [--tunda:420ms]">{children}</div>}
     </div>
   );
