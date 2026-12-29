@@ -60,6 +60,9 @@ export type BarisPantauan = {
   diubah: string;
 };
 
+/** Siapa yang terakhir menambah, mengubah, menghapus, atau mengembalikan sebuah proker. */
+export type Jejak = { aksi: "tambah" | "ubah" | "hapus" | "kembalikan"; peran: Peran; asal: string; nama: string | null; pada: string };
+
 export type StatusLaporan = "draf" | "diajukan" | "revisi" | "disetujui";
 export type JenisLaporan = "mingguan" | "bulanan" | "proker" | "evaluasi";
 
@@ -109,7 +112,7 @@ export type RiwayatJabatan = { id: number; anggota: string | null; bidang: strin
 export type RiwayatAnggota = { id: number; jenis: "kegiatan" | "pencapaian" | "keanggotaan"; tanggal: string; isi: string };
 
 /** Anggota yang boleh tampil di halaman Struktur. `foto` berisi versinya, supaya foto baru langsung terlihat. */
-export type AnggotaPublik = Pick<Anggota, "id" | "nama" | "bidang" | "jabatan" | "asal_ppi"> & { foto: number | null };
+export type AnggotaPublik = Pick<Anggota, "id" | "nama" | "bidang" | "jabatan" | "asal_ppi" | "whatsapp"> & { foto: number | null; kunci: string | null };
 
 export type Pengumuman = { id: string; judul: string; isi: string; bidang: string | null; penting: boolean; sampai: string | null; penulis: string; dibuat: string };
 
@@ -119,7 +122,7 @@ export type BarisKabar = {
   peran: Peran;
   asal: string;
   nama: string | null;
-  bagian: "tugas" | "proker" | "laporan" | "anggota" | "pengumuman" | "jadwal" | NamaModul;
+  bagian: "tugas" | "proker" | "laporan" | "anggota" | "pengumuman" | "jadwal" | "struktur" | "dokumentasi" | NamaModul;
   aksi: string;
   bidang: string | null;
   rujukan: string | null;
@@ -174,9 +177,13 @@ export const pilihan = <T extends string>(daftar: Record<T, string>) => (Object.
 export const pengelola = (sesi: Sesi, bidang: string | null) =>
   sesi.peran === "direktur" || ((sesi.peran === "kepala" || sesi.peran === "sekretaris") && sesi.asal === bidang);
 export const aturTugas = (sesi: Sesi, t: Pick<Tugas, "untuk" | "bidang">) => sesi.peran === "direktur" || (t.untuk === "anggota" && pengelola(sesi, t.bidang));
+/** Direktur, atau siapa pun di bidang itu. Dipakai untuk proker dan dokumentasi, yang boleh diubah anggota juga. */
+export const sebidang = (sesi: Sesi, bidang: string | null) => pengelola(sesi, bidang) || (sesi.peran === "anggota" && sesi.asal === bidang);
 export const lihatSemua = (sesi: Sesi) => sesi.peran === "direktur" || sesi.peran === "bph";
 
 export const tulisSiapa = (s: { peran: Peran; asal: string; nama?: string | null }) => s.nama ?? tulisPeran(s);
+/** Misalnya "Aslam (Anggota Bidang Event dan Komunitas)". */
+export const tulisPelaku = (s: { peran: Peran; asal: string; nama?: string | null }) => (s.nama ? `${s.nama} (${tulisPeran(s)})` : tulisPeran(s));
 export const penerima = (t: Pick<Tugas, "untuk" | "bidang" | "penanggung">) =>
   t.untuk === "kepala" ? `Kepala Bidang ${cariAsal(t.bidang).nama}` : (t.penanggung ?? "Siapa saja di bidang ini");
 
@@ -199,6 +206,13 @@ const KERJA: Record<string, string> = {
   "proker tambah": "menambah proker",
   "proker ubah": "memperbarui proker",
   "proker hapus": "menghapus proker",
+  "proker kembalikan": "mengembalikan proker",
+  "struktur tambah": "menambah anggota",
+  "struktur ubah": "mengubah data",
+  "struktur kembalikan": "mengembalikan data",
+  "dokumentasi tambah": "mengunggah dokumentasi",
+  "dokumentasi ubah": "mengubah dokumentasi",
+  "dokumentasi hapus": "menghapus dokumentasi",
   "laporan diajukan": "mengajukan laporan",
   "laporan revisi": "meminta revisi laporan",
   "laporan disetujui": "menyetujui laporan",
@@ -234,42 +248,42 @@ const KERJA_TAMBAH: Partial<Record<NamaModul, string>> = {
 /** Halaman tempat sebuah kabar bisa dibuka. */
 export function tautanKabar(k: Pick<BarisKabar, "bagian" | "rujukan">) {
   if (k.bagian === "jadwal") return "/kalender";
+  if (k.bagian === "struktur" || k.bagian === "dokumentasi") return `/${k.bagian}`;
   const m = cariModul(k.bagian);
   if (m) return `${alamatModul(m.id)}${k.rujukan ? `?buka=${k.rujukan}` : ""}`;
   if (k.bagian === "pengumuman") return "/pengurus/kabar";
   return `/pengurus/${k.bagian}${k.rujukan ? `?buka=${k.rujukan}` : ""}`;
 }
 
-export type ProkerPantau = Omit<BarisPantauan, "diubah"> & { diubah?: string; pic: string };
+export type ProkerPantau = Omit<BarisPantauan, "diubah"> & {
+  pic: string;
+  /** Prokernya di kalender, untuk nama, tanggal, dan keterangannya. */
+  asli: Proker;
+};
 
 /** Semua proker dari berkas dan kalender, digabung dengan pantauan yang tersimpan. */
 export function gabungPantauan(proker: Proker[], baris: BarisPantauan[]): ProkerPantau[] {
   const tersimpan = new Map(baris.map((b) => [b.proker, b]));
-  return [
-    ...proker
-      .filter((p) => !p.dariForm)
-      .map((p): ProkerPantau => {
-        const b = tersimpan.get(p.id);
-        const pic = p.pic.map((o) => o.nama).join(", ");
-        // Jadwalnya selalu dari kalender, supaya tidak ada dua tanggal yang berbeda.
-        const jadwal = { mulai: p.tanggalMulai ?? null, selesai: p.tanggalSelesai ?? p.tanggalMulai ?? null };
-        if (b) return { ...b, nama: p.nama, ...jadwal, pic: b.penanggung ?? pic };
-        return {
-          proker: p.id,
-          baru: false,
-          nama: p.nama,
-          bidang: p.bidang.slug,
-          penanggung: null,
-          target: null,
-          realisasi: null,
-          persen: p.status === "selesai" ? 100 : 0,
-          status: p.status,
-          ...jadwal,
-          pic,
-        };
-      }),
-    ...baris.filter((b) => b.baru).map((b) => ({ ...b, pic: b.penanggung ?? "" })),
-  ];
+  return proker
+    .filter((p) => !p.dariForm)
+    .map((p) => {
+      const b = tersimpan.get(p.id);
+      // Nama, bidang, dan tanggalnya selalu dari kalender, supaya tidak ada dua isi yang berbeda.
+      const dariKalender = { nama: p.nama, bidang: p.bidang.slug, mulai: p.tanggalMulai ?? null, selesai: p.tanggalSelesai ?? p.tanggalMulai ?? null, asli: p };
+      const pic = p.pic.map((o) => o.nama).join(", ");
+      if (b) return { ...b, ...dariKalender, pic: b.penanggung ?? pic };
+      return {
+        proker: p.id,
+        baru: false,
+        penanggung: null,
+        target: null,
+        realisasi: null,
+        persen: p.status === "selesai" ? 100 : 0,
+        status: p.status,
+        ...dariKalender,
+        pic,
+      };
+    });
 }
 
 /** Rata-rata progres. Proker yang dibatalkan tidak dihitung. */

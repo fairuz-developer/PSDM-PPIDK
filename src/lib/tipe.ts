@@ -84,6 +84,16 @@ export type Pengurus = {
   tugasDraf?: boolean;
 };
 
+/** Pengurus yang datanya sudah digabung dengan yang diisi di website. */
+export type Orang = Pengurus & {
+  /** Kodenya di database. Kosong kalau hanya ada di struktur.json. */
+  data?: string;
+  /** Berganti setiap fotonya diperbarui. Kosong kalau belum ada foto. */
+  versi?: number | null;
+};
+
+export type Struktur = { direktur: Orang; bidang: { bidang: Bidang; kabid: Orang; anggota: Orang[] }[] };
+
 /** Proker yang sudah digabung dengan data bidang dan nama penanggung jawabnya. */
 export type Proker = Omit<DataProker, "bidang" | "pic" | "jenis"> & {
   /** Asal jadwalnya. Untuk jadwal dari Direktur dan BPH, isinya dari lib/asal.ts. */

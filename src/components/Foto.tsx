@@ -16,7 +16,7 @@ export function Foto({ orang, ukuran, className, kecil = false }: { orang: Pengu
               <circle cx="46" cy="24" r="17" fill="currentColor" />
               <path d="M10 84C10 34 82 34 82 84Z" fill="currentColor" />
             </svg>
-            <span className="absolute bottom-1 text-sm leading-tight font-bold">Foto</span>
+            <span className="absolute bottom-1 text-sm leading-tight font-bold max-sm:hidden">Foto</span>
           </>
         )}
       </span>

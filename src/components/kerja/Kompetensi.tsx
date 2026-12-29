@@ -85,7 +85,7 @@ export function HalamanKompetensi() {
                 {!!o.keahlian?.length && (
                   <ul aria-label="Keahlian" className="flex flex-wrap gap-1.5">
                     {o.keahlian.map((k) => (
-                      <li key={k} className="rounded-tombol bg-aksen-muda px-2.5 py-1 text-[15px] font-semibold break-words text-aksen-tua">
+                      <li key={k} className="rounded-tombol bg-aksen-muda px-2.5 py-1 text-[0.9375rem] font-semibold break-words text-aksen-tua">
                         {k}
                       </li>
                     ))}

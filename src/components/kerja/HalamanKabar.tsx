@@ -92,7 +92,7 @@ export function HalamanKabar() {
           </button>
         )}
       </Bagian>
-      <div className="gerak-[naik] panel p-[clamp(16px,2.6vw,36px)]">
+      <div className="gerak-[naik] panel p-[clamp(1rem,2.6vw,2.25rem)]">
         <Riwayat sesi={sesi} />
       </div>
       {form && <FormPengumuman sesi={sesi} lama={form.lama} onTutup={() => setForm(null)} />}

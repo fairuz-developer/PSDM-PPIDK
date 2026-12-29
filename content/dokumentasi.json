@@ -1,12 +1,1 @@
-[
-  {
-    "proker": "rapat-perdana",
-    "ringkasan": "[Ringkasan kegiatan: tujuan, jalannya acara, dan hasilnya]",
-    "foto": [
-      { "berkas": "", "keterangan": "[Foto kegiatan 1]" },
-      { "berkas": "", "keterangan": "[Foto kegiatan 2]" },
-      { "berkas": "", "keterangan": "[Foto kegiatan 3]" }
-    ],
-    "materi": [{ "nama": "Materi kegiatan", "tautan": "[Tautan materi]" }]
-  }
-]
+[]

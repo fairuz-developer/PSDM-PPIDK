@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ambilJadwal, gabungJadwal, type BarisJadwal } from "./jadwal";
 import type { Proker } from "./tipe";
 
-/** Proker dari berkas yang digabung dengan jadwal dari kalender, dan diperbarui begitu halaman terbuka. */
-export function useJadwal(berkas: Proker[], dariServer: BarisJadwal[]) {
+/** Proker dari berkas yang digabung dengan jadwal dari kalender. Diambil lagi begitu halaman terbuka dan setiap `penanda` berganti. */
+export function useJadwal(berkas: Proker[], dariServer: BarisJadwal[], penanda?: string) {
   const [baris, setBaris] = useState(dariServer);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function useJadwal(berkas: Proker[], dariServer: BarisJadwal[]) {
     return () => {
       batal = true;
     };
-  }, []);
+  }, [penanda]);
 
   return {
     proker: useMemo(() => gabungJadwal(berkas, baris), [berkas, baris]),

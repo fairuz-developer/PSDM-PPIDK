@@ -44,7 +44,7 @@ export function Lampiran({ ke }: { ke: Tempat }) {
 
   return (
     <section className="flex flex-col gap-2.5">
-      <h3 className="text-[19px] font-bold">Berkas</h3>
+      <h3 className="text-[1.1875rem] font-bold">Berkas</h3>
       <ul className="flex flex-col gap-2 empty:hidden">
         {data.berkas.map((b) => (
           <li key={b.id} className="flex flex-wrap items-center gap-2 rounded-tombol border border-garis bg-lembut pl-3.5">
@@ -81,7 +81,7 @@ export function Lampiran({ ke }: { ke: Tempat }) {
             <input type="file" multiple accept={JENIS_BERKAS} disabled={maju !== null} onChange={pilih} className="absolute inset-0 size-full cursor-pointer opacity-0" />
             {maju === null ? "Lampirkan berkas" : `Mengirim, ${maju}%`}
           </label>
-          <span className="text-[15px] leading-snug text-redup">PDF, Word, Excel, PowerPoint, atau gambar, paling besar 4 MB. Untuk yang lebih besar, tulis tautannya saja.</span>
+          <span className="text-[0.9375rem] leading-snug text-redup">PDF, Word, Excel, PowerPoint, atau gambar, paling besar 10 MB. Untuk yang lebih besar, tulis tautannya saja.</span>
         </div>
       )}
       <PesanGalat>{galat}</PesanGalat>

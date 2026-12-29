@@ -8,13 +8,13 @@ Jadwal harian ditambahkan langsung di halaman Kalender (lihat [Menambah jadwal l
 |---|---|
 | `content/proker.json` | Proker dan jadwalnya. Kalender dibuat otomatis dari sini. |
 | `content/jenis-acara.json` | Pilihan jenis acara, misalnya Rapat atau Seremoni |
-| `content/dokumentasi.json` | Ringkasan, foto, dan materi dari proker yang sudah berjalan |
-| `content/struktur.json` | Pengurus, foto, tugas, dan nomor WhatsApp kepala bidang |
+| `content/dokumentasi.json` | Dokumentasi yang ditulis lewat berkas. Biasanya cukup diunggah lewat website. |
+| `content/struktur.json` | Direktur dan Kepala Bidang beserta tugas dan nomor WhatsApp. Nama, foto, dan asal PPI diubah lewat website. |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
 | `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
 | `content/situs.json` | Nama, tagline, tulisan sambutan, logo, warna utama, kontak, dan jam negara pengurus |
 
-Tugas, progres proker, laporan, data anggota, dan pengumuman tidak ditulis di berkas. Semuanya dikelola lewat [Ruang Pengurus](#ruang-pengurus).
+Tugas, proker baru, dokumentasi, laporan, data anggota, dan pengumuman tidak ditulis di berkas. Semuanya dikelola lewat [Ruang Pengurus](#ruang-pengurus).
 
 Tulisan di dalam kurung siku, misalnya `[Nama anggota 1]`, adalah tempat yang belum diisi.
 
@@ -72,13 +72,15 @@ Jadwal, kode, dan catatan perubahan disimpan di Supabase, bukan di repo ini. Ske
 
 ## Ruang Pengurus
 
-Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Semua halaman ada di **Semua menu**, dan yang terlihat mengikuti jabatan:
+Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Tutorial bergerak untuk setiap fitur ada di halaman **Cara pakai** (`/panduan`). Semua halaman ada di **Semua menu**, dan yang terlihat mengikuti jabatan:
 
 | Halaman | Direktur | Kepala dan Sekretaris Bidang | Anggota Bidang | BPH |
 |---|---|---|---|---|
 | **Dashboard, Kabar** | Semua bidang | Bidangnya | Bidangnya | Semua bidang |
 | **Tugas** | Memberi tugas dan menyetujui | Membagi tugas dan menyetujui | Mengirim progres | Melihat |
-| **Proker** | Mengubah semua | Mengubah milik bidangnya | Melihat, tanpa kendala | Melihat |
+| **Proker** | Menambah, mengubah, menghapus semua | Milik bidangnya | Milik bidangnya, tanpa kendala | Melihat |
+| **Struktur** | Mengubah semua | Mengubah bidangnya, menambah dan menghapus anggota | Mengubah nama, foto, dan asal PPI di bidangnya | Melihat |
+| **Dokumentasi** | Mengunggah untuk semua | Mengunggah untuk bidangnya | Mengunggah untuk bidangnya | Melihat |
 | **Laporan** | Memeriksa dan menyetujui | Menulis dan mengajukan | Tidak ada | Melihat yang disetujui |
 | **Instruksi** | Memberi | Menerima dan melaporkan | Tidak ada | Melihat |
 | **Persetujuan** | Menyetujui, minta revisi, menolak | Mengajukan | Tidak ada | Melihat yang disetujui |
@@ -97,11 +99,11 @@ Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Sem
 Alur tugas: Belum dimulai, Sedang dikerjakan, Menunggu persetujuan, lalu Revisi atau Selesai. Hanya pemberi tugas yang bisa menetapkan Revisi dan Selesai.
 
 - **Siapa pun bisa masuk sebagai Anggota**, karena Anggota tidak memakai kode. Jangan menulis hal rahasia di tugas anggota, progres proker, atau pengumuman. Kontak anggota, laporan, dan kendala proker tidak dikirim ke Anggota.
-- **Anggota yang didaftarkan** baru tampil di halaman Struktur dan halaman bidang kalau "Tampilkan nama" dicentang. Yang tampil hanya nama, jabatan, asal PPI, dan foto. Minta izin orangnya dulu.
+- **Struktur** diubah langsung di halaman Struktur, lewat **Ubah** atau **Tambah anggota**. Yang tampil hanya nama, jabatan, asal PPI, dan foto. Setiap perubahan dicatat di halaman Kabar dan bisa dikembalikan. Orang yang didaftarkan lewat Database anggota baru tampil kalau "Tampilkan nama" dicentang.
 - **Nama saat masuk** sebaiknya sama dengan nama di Database anggota, supaya tugasnya dikenali.
-- **Proker** dari `proker.json` otomatis ada di halaman Proker. Progres, target, realisasi, dan kendalanya diisi di sana.
+- **Proker** dari `proker.json` otomatis ada di halaman Proker. Di sana proker bisa ditambah, diubah, dan dihapus, dan setiap proker mencatat siapa yang mengubah atau menghapusnya. Yang dihapus bisa dikembalikan dari bagian bawah halaman itu.
 - **Yang dibagikan ke anggota** (lewat centang di formulir) harus dianggap terbuka untuk umum.
-- **Lampiran** bisa berupa tautan atau berkas. Batasnya 4 MB per berkas dan 200 MB untuk semuanya. Berkas yang lebih besar simpan di Google Drive, lalu tempel tautannya.
+- **Lampiran** bisa berupa tautan atau berkas. Batasnya 10 MB per berkas dan 200 MB untuk semuanya. Berkas yang lebih besar simpan di Google Drive, lalu tempel tautannya. Di **Arsip dokumen**, tombol **Unggah berkas** mengisi judul dan jenisnya dari nama berkas.
 - **Laporan, notulensi, dan sertifikat** bisa diunduh sebagai PDF.
 - **Isian setiap modul** diatur di `src/lib/modul.ts`, dan hak aksesnya di tabel `rahasia.jenis` di database.
 
@@ -165,7 +167,9 @@ Tombol "Simpan ke kalendermu" muncul sendiri di setiap proker yang bertanggal da
 
 ## Menambah dokumentasi
 
-Setelah proker selesai, ubah `status`-nya menjadi `selesai` di `proker.json`, lalu tambahkan satu blok di `content/dokumentasi.json`:
+Buka halaman **Dokumentasi**, lalu pilih **Unggah dokumentasi**. Pilih fotonya, tulis nama kegiatannya, lalu **Unggah**. Bidangnya mengikuti yang masuk, dan fotonya dikecilkan sendiri.
+
+Cara lewat berkas masih bisa dipakai, misalnya untuk menyertakan materi. Setelah proker selesai, ubah `status`-nya menjadi `selesai` di `proker.json`, lalu tambahkan satu blok di `content/dokumentasi.json`:
 
 ```json
 {
@@ -191,9 +195,9 @@ Halaman ini dan repo ini bisa dibuka siapa saja. Minta izin peserta sebelum mema
 
 ## Menambah pengurus dan tugasnya
 
-Anggota paling mudah didaftarkan lewat Ruang Pengurus, halaman **Anggota**. Cara di bawah ini untuk Direktur, Kepala Bidang, dan pengurus yang ditulis di berkas.
+Nama, foto, dan asal PPI diubah lewat website, di halaman **Struktur**. Yang diisi di sana dipakai lebih dulu daripada berkas ini.
 
-Buka `content/struktur.json`, lalu ganti salah satu `[Nama anggota ...]` atau salin satu blok pengurus.
+Cara di bawah ini untuk tugas dan nomor WhatsApp, atau untuk pengurus yang ditulis di berkas. Buka `content/struktur.json`, lalu ubah atau salin satu blok pengurus.
 
 ```json
 {
@@ -235,6 +239,14 @@ Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya
 
 - **Jenis acara:** ubah atau tambah baris di `content/jenis-acara.json`. `nama` boleh diganti kapan saja. `id` yang sudah dipakai jangan diganti, karena jadwal yang tersimpan memakainya.
 - **Bidang baru:** setelah ditambahkan di `content/bidang.json`, buatkan kodenya di Ruang Pengurus, halaman Kode masuk. `slug` bidang yang sudah punya jadwal jangan diganti.
+
+## Aplikasi Android
+
+Halaman **Unduh aplikasi** (`/unduh`) menyediakan `public/psdm-timtengka.apk`. Aplikasinya membuka website ini, jadi tidak perlu dibuat ulang saat isi website berubah. Buat ulang hanya kalau nama, ikon, atau alamat websitenya diganti.
+
+Kodenya ada di `aplikasi-android`, dan perintah pembuatnya di `aplikasi-android/bangun.sh`. Aplikasi baru harus ditandatangani dengan kunci yang sama supaya bisa menimpa yang lama. Simpan kuncinya di tempat aman, dan jangan pernah menaruhnya di repo ini.
+
+Mulai 2027, Google mewajibkan pembuat aplikasi di luar Play Store mendaftar. Ada akun gratis tanpa KTP untuk paling banyak 50 perangkat di [Android Developer Console](https://developer.android.com/developer-verification/guides/faq). HP yang menolak APK tetap bisa memasang website ini lewat menu Chrome, **Tambahkan ke layar utama**.
 
 ## Memeriksa isi
 

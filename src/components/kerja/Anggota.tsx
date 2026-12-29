@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { adalahBidang, cariAsal, semuaAsal } from "@/lib/asal";
-import { kecilkanFoto } from "@/lib/foto";
 import {
   cocok,
   pengelola,
@@ -24,6 +23,7 @@ import { pesanWa } from "@/lib/whatsapp";
 import { Dialog } from "../Dialog";
 import { ISIAN, Kolom, PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA } from "../Formulir";
 import { FotoData } from "../FotoData";
+import { PilihFoto } from "../PilihFoto";
 import { Panggung } from "../Panggung";
 import { TautanWa } from "../TombolWa";
 import { Bagian, Cari, Kosong, Label, Memuat, Saring, TombolHapus } from "./Bagian";
@@ -118,7 +118,7 @@ function DetailAnggota({ id, onUbah, onSelesai, onTutup }: { id: string; onUbah:
   return (
     <Dialog atas={cariAsal(a.bidang).nama} judul={a.nama} bawah={a.jabatan} gaya={gayaBidang(warnaBidang(a.bidang))} lebar="max-w-[640px]" onTutup={onTutup}>
       <div className="flex flex-wrap items-start gap-5">
-        <FotoData isi={a.foto} nama={a.nama} ukuran="h-[132px] w-[110px] text-2xl" className="bg-aksen-muda text-aksen-tua" />
+        <FotoData isi={a.foto} nama={a.nama} ukuran="h-[8.25rem] w-[6.875rem] text-2xl" className="bg-aksen-muda text-aksen-tua" />
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             <Label nada={a.status === "aktif" ? "kuat" : "biasa"}>{STATUS_ANGGOTA[a.status]}</Label>
@@ -143,7 +143,7 @@ function DetailAnggota({ id, onUbah, onSelesai, onTutup }: { id: string; onUbah:
         ]}
       />
       <section className="flex flex-col gap-2">
-        <h3 className="text-[19px] font-bold">
+        <h3 className="text-[1.1875rem] font-bold">
           Tugas: {aktif.length} aktif, {data.tugas.length - aktif.length} selesai
         </h3>
         <ul className="flex flex-col gap-1.5 text-base">
@@ -156,7 +156,7 @@ function DetailAnggota({ id, onUbah, onSelesai, onTutup }: { id: string; onUbah:
         </ul>
       </section>
       <section className="flex flex-col gap-3">
-        <h3 className="text-[19px] font-bold">Kegiatan dan pencapaian</h3>
+        <h3 className="text-[1.1875rem] font-bold">Kegiatan dan pencapaian</h3>
         <ul className="flex flex-col gap-2 text-base">
           {data.riwayat.map((r) => (
             <li key={r.id} className="flex items-center justify-between gap-3 rounded-tombol bg-lembut py-1.5 pr-1.5 pl-3.5">
@@ -213,7 +213,7 @@ function DetailAnggota({ id, onUbah, onSelesai, onTutup }: { id: string; onUbah:
       </section>
       {data.jabatan.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h3 className="text-[19px] font-bold">Riwayat jabatan</h3>
+          <h3 className="text-[1.1875rem] font-bold">Riwayat jabatan</h3>
           <DaftarJabatan jabatan={data.jabatan} />
         </section>
       )}
@@ -252,7 +252,7 @@ function FormAnggota({ lama, onSelesai, onTutup }: { lama?: Anggota; onSelesai: 
     bergabung: lama?.bergabung ?? "",
     status: lama?.status ?? ("aktif" as StatusAnggota),
     catatan: lama?.catatan ?? "",
-    tampil: lama?.tampil ?? false,
+    tampil: lama?.tampil ?? true,
   });
   // undefined: fotonya tidak diubah.
   const [foto, setFoto] = useState<string | null | undefined>(undefined);
@@ -264,16 +264,6 @@ function FormAnggota({ lama, onSelesai, onTutup }: { lama?: Anggota; onSelesai: 
     className: ISIAN,
   });
   const gambar = foto === undefined ? lama?.foto : foto;
-
-  async function pilihFoto(berkas?: File) {
-    if (!berkas) return;
-    setGalat("");
-    try {
-      setFoto(await kecilkanFoto(berkas));
-    } catch {
-      setGalat("Fotonya tidak bisa dibuka. Coba berkas JPG atau PNG.");
-    }
-  }
 
   async function simpan(e: React.FormEvent) {
     e.preventDefault();
@@ -299,7 +289,7 @@ function FormAnggota({ lama, onSelesai, onTutup }: { lama?: Anggota; onSelesai: 
                 <option value="" disabled>
                   Pilih bidang
                 </option>
-                {semuaAsal.filter(adalahBidang).map((b) => (
+                {semuaAsal.filter((b) => adalahBidang(b) || b.slug === lama?.bidang).map((b) => (
                   <option key={b.slug} value={b.slug}>
                     {b.nama}
                   </option>
@@ -338,25 +328,7 @@ function FormAnggota({ lama, onSelesai, onTutup }: { lama?: Anggota; onSelesai: 
         <Kolom nama="Keahlian dan kompetensi" bantuan="Pisahkan dengan koma, misalnya desain grafis, menulis, bahasa Arab.">
           <input maxLength={800} {...teks("keahlian")} />
         </Kolom>
-        <div className="flex flex-wrap items-center gap-4">
-          <FotoData isi={gambar} nama={isi.nama || "?"} ukuran="h-[108px] w-[90px] text-xl" className="bg-aksen-muda text-aksen-tua" />
-          <div className="flex flex-[1_1_220px] flex-col items-start gap-2">
-            <label className="flex w-full flex-col gap-1.5">
-              <span className="font-semibold">Foto profil</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => pilihFoto(e.target.files?.[0])}
-                className="w-full min-w-0 text-base file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-tombol file:border file:border-putus file:bg-kertas file:px-4 file:font-semibold"
-              />
-            </label>
-            {gambar && (
-              <button type="button" onClick={() => setFoto(null)} className="min-h-11 font-semibold underline underline-offset-4">
-                Hapus foto
-              </button>
-            )}
-          </div>
-        </div>
+        <PilihFoto isi={gambar} nama={isi.nama} onPilih={setFoto} onGalat={setGalat} />
         <Kolom nama="Catatan" bantuan="Hanya terlihat oleh Direktur, Kepala, dan Sekretaris Bidang.">
           <textarea rows={2} maxLength={1000} {...teks("catatan")} />
         </Kolom>
@@ -364,7 +336,7 @@ function FormAnggota({ lama, onSelesai, onTutup }: { lama?: Anggota; onSelesai: 
           <Centang nyala={isi.tampil} onUbah={(tampil) => ubah({ tampil })}>
             Tampilkan nama, jabatan, asal PPI, dan fotonya di halaman Struktur
           </Centang>
-          <p className="pb-1 text-base text-redup">Halaman itu terbuka untuk umum, jadi centang hanya kalau orangnya setuju.</p>
+          <p className="pb-1 text-base text-redup">Halaman itu terbuka untuk umum. Hapus centangnya kalau orangnya tidak setuju.</p>
         </div>
         <PesanGalat>{galat}</PesanGalat>
         <div className="flex flex-wrap gap-2.5">

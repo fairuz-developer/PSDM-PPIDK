@@ -52,7 +52,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
       </button>
       <ul
         id="daftar-menu"
-        className={`${buka ? "gerak-[naik] [--lama:0.35s]" : "max-[1240px]:hidden"} flex gap-0.5 max-[1240px]:absolute max-[1240px]:top-[calc(100%+8px)] max-[1240px]:right-0 max-[1240px]:w-[240px] max-[1240px]:flex-col max-[1240px]:rounded-kartu max-[1240px]:border max-[1240px]:border-emas max-[1240px]:bg-utama max-[1240px]:p-2 max-[1240px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
+        className={`${buka ? "gerak-[naik] [--lama:0.35s]" : "max-[1240px]:hidden"} flex gap-0.5 max-[1240px]:absolute max-[1240px]:top-[calc(100%+8px)] max-[1240px]:right-0 max-[1240px]:w-[15rem] max-[1240px]:flex-col max-[1240px]:rounded-kartu max-[1240px]:border max-[1240px]:border-emas max-[1240px]:bg-utama max-[1240px]:p-2 max-[1240px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
       >
         {menu.map((m) => {
           const aktif = m.awalan === "/" ? alamat === "/" : alamat.startsWith(m.awalan);
@@ -62,7 +62,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
                 href={m.href}
                 onClick={() => setBuka(false)}
                 aria-current={aktif ? (alamat === m.href ? "page" : "true") : undefined}
-                className={`flex min-h-11 items-center rounded-tombol px-[clamp(8px,0.95vw,18px)] text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[17px] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+                className={`flex min-h-11 items-center rounded-tombol px-[clamp(0.5rem,0.95vw,1.125rem)] text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
               >
                 {m.nama}
               </Link>
@@ -74,7 +74,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
             href="/pengurus"
             onClick={() => setBuka(false)}
             aria-current={diRuang ? (alamat === "/pengurus" ? "page" : "true") : undefined}
-            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[17px] min-[1240px]:border-[1.5px] min-[1240px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] min-[1240px]:border-[1.5px] min-[1240px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
           >
             <Ikon nama="orang" />
             {sesi ? "Dashboard" : "Masuk"}

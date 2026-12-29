@@ -1,4 +1,5 @@
 import type { jsPDF } from "jspdf";
+import { simpanBerkas } from "./berkas";
 import { JENIS_LAPORAN, namaBidang, STATUS_LAPORAN, tulisPeriode, type Laporan } from "./kerja";
 import type { Sertifikat } from "./modul";
 import { tulisAntara, tulisTanggal } from "./tanggal";
@@ -114,7 +115,7 @@ export async function unduhDokumen(d: Dokumen, kop: Kop) {
     gambar(pdf, d.bidang, TEPI, TINGGI - 11, { ukuran: 9, warna: REDUP }, ISI / 2);
     pdf.setFont("helvetica", "normal").setFontSize(9).setTextColor(REDUP).text(`Halaman ${i} dari ${halaman}`, LEBAR - TEPI, TINGGI - 11, { align: "right" });
   }
-  pdf.save(namaBerkas(d.judul, "dokumen"));
+  await simpanBerkas(pdf.output("blob"), namaBerkas(d.judul, "dokumen"));
 }
 
 const namaBerkas = (judul: string, cadangan: string) => `${judul.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || cadangan}.pdf`;
@@ -165,7 +166,7 @@ export async function unduhSertifikat(daftar: Sertifikat[], kop: Kop & { sorotan
     tengah(jabatan, 181.5, { ukuran: 10, warna: REDUP }, 130);
     tengah(`Nomor ${s.kode}. Keasliannya bisa dicek di ${situs}/sertifikat`, 192, { ukuran: 9, warna: REDUP }, 150);
   });
-  pdf.save(namaBerkas(daftar.length === 1 ? `Sertifikat ${daftar[0].nama}` : `Sertifikat ${daftar[0].kegiatan}`, "sertifikat"));
+  await simpanBerkas(pdf.output("blob"), namaBerkas(daftar.length === 1 ? `Sertifikat ${daftar[0].nama}` : `Sertifikat ${daftar[0].kegiatan}`, "sertifikat"));
 }
 
 /** Lebar teks dalam milimeter, dengan huruf yang nanti dipakai menggambarnya. */

@@ -89,7 +89,7 @@ export function HalamanKinerja() {
                 <li key={b.slug} style={gayaBidang(b)} className="flex flex-col gap-3 rounded-kartu border border-garis border-t-[6px] border-t-aksen bg-kertas p-4">
                   <h3 className="text-lg leading-snug font-bold text-aksen-tua">{b.nama}</h3>
                   <p className="flex items-baseline gap-2.5">
-                    <strong className="judul text-[40px] leading-none">
+                    <strong className="judul text-[2.5rem] leading-none">
                       <Angka nilai={selesai} />
                     </strong>
                     tugas selesai
@@ -125,7 +125,7 @@ export function HalamanKinerja() {
                   {bulan.map((x) => {
                     const n = nilai(b.slug, apa, x);
                     return (
-                      <li key={x} title={`${namaBulan(x)}: ${n === null ? "belum ada data" : tulis(n, apa)}`} className="group flex flex-col items-center text-[15px] leading-tight">
+                      <li key={x} title={`${namaBulan(x)}: ${n === null ? "belum ada data" : tulis(n, apa)}`} className="group flex flex-col items-center text-[0.9375rem] leading-tight">
                         <span className="flex h-36 w-full flex-col items-center justify-end border-b border-putus">
                           <strong aria-hidden="true" className={n ? "" : "text-redup"}>
                             {tulis(n, apa)}

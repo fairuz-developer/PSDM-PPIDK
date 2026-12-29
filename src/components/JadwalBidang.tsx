@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { BarisJadwal } from "@/lib/jadwal";
+import { sebidang } from "@/lib/kerja";
 import { susunAcara, susunBulan } from "@/lib/kalender";
 import {
   HARI_PENDEK, angkaHari, bulanDari, geserBulan, namaBulan, tulisJadwal, tulisJam, tulisTanggal,
@@ -10,7 +11,10 @@ import {
 import type { Proker } from "@/lib/tipe";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
+import { useSesi } from "@/lib/useSesi";
 import { DetailProker } from "./DetailProker";
+import { TOMBOL_BIASA } from "./Formulir";
+import { Ikon } from "./Ikon";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
 import { LabelStatus } from "./LabelStatus";
@@ -23,15 +27,23 @@ type Dibuka = { proker: Proker; tanggal?: string };
 export function JadwalBidang({ bidang, proker: berkas, jadwal, hariIni }: { bidang: string; proker: Proker[]; jadwal: BarisJadwal[]; hariIni: string }) {
   const proker = useJadwal(berkas, jadwal).proker.filter((p) => p.bidang.slug === bidang);
   const [dibuka, setDibuka] = useState<Dibuka | null>(null);
+  const sesi = useSesi();
+  const bolehUbah = sesi && sebidang(sesi, bidang);
   // Jadwal tambahan yang sudah lewat cukup dilihat di kalender, supaya daftar ini tidak memanjang.
   const urut = proker.filter((p) => !p.dariForm || p.status !== "selesai").toSorted((a, b) => (a.tanggalMulai ?? "9").localeCompare(b.tanggalMulai ?? "9"));
 
   return (
-    <Muncul className="panel flex flex-wrap items-start gap-10 p-[clamp(20px,3vw,44px)]">
+    <Muncul className="panel flex flex-wrap items-start gap-10 p-[clamp(1.25rem,3vw,2.75rem)]">
       <section aria-labelledby="jadwal" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
         <h2 id="jadwal" className="mb-1 judul text-3xl leading-tight">
           Jadwal bidang
         </h2>
+        {bolehUbah && (
+          <Link href="/pengurus/proker" className={`${TOMBOL_BIASA} mb-1 self-start [--tebal:4px]`}>
+            <Ikon nama="pensil" />
+            Tambah atau ubah proker
+          </Link>
+        )}
         {urut.map((p) => (
           <button
             key={p.id}
@@ -62,7 +74,21 @@ export function JadwalBidang({ bidang, proker: berkas, jadwal, hariIni }: { bida
         <p className="mt-1 text-base text-redup">{catatan(proker)}Jam mengikuti waktu Kairo.</p>
       </section>
       <KalenderMini proker={proker} hariIni={hariIni} onBuka={setDibuka} />
-      {dibuka && <DetailProker {...dibuka} tautanBidang={false} onTutup={() => setDibuka(null)} />}
+      {dibuka && (
+        <DetailProker
+          {...dibuka}
+          tautanBidang={false}
+          kelola={
+            bolehUbah && (
+              <Link href={dibuka.proker.dariForm ? "/kalender" : `/pengurus/proker?buka=${dibuka.proker.id}`} className={`${TOMBOL_BIASA} self-start`}>
+                <Ikon nama="pensil" />
+                {dibuka.proker.dariForm ? "Ubah di kalender" : "Ubah atau hapus proker ini"}
+              </Link>
+            )
+          }
+          onTutup={() => setDibuka(null)}
+        />
+      )}
     </Muncul>
   );
 }
@@ -88,11 +114,11 @@ function KalenderMini({ proker, hariIni: dariServer, onBuka }: { proker: Proker[
   return (
     <section
       aria-label="Kalender mini"
-      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 overflow-hidden rounded-kartu border border-garis-muda bg-kertas p-[clamp(12px,1.5vw,18px)]"
+      className="flex max-w-[420px] min-w-0 flex-[1_1_320px] flex-col gap-2.5 overflow-hidden rounded-kartu border border-garis-muda bg-kertas p-[clamp(0.75rem,1.5vw,1.125rem)]"
     >
       <div className="flex items-center justify-between gap-2">
         <TombolBulan arah="kiri" onClick={() => geser(-1)} className="bg-aksen-muda text-aksen-tua" />
-        <h2 aria-live="polite" className="judul text-[19px]">
+        <h2 aria-live="polite" className="judul text-[1.1875rem]">
           {namaBulan(bulan)}
         </h2>
         <TombolBulan arah="kanan" onClick={() => geser(1)} className="bg-aksen-muda text-aksen-tua" />
@@ -132,7 +158,7 @@ function KalenderMini({ proker, hariIni: dariServer, onBuka }: { proker: Proker[
           }),
         )}
       </div>
-      <p className="text-[15px] text-samar">
+      <p className="text-[0.9375rem] text-samar">
         Pilih tanggal berwarna untuk melihat detailnya.{" "}
         <Link href="/kalender" className="font-semibold text-tinta underline underline-offset-4">
           Buka kalender lengkap

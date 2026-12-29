@@ -34,12 +34,12 @@ export function Panggung({ judul, ikon, ringkas = false, children }: { judul: st
           className="lambang absolute top-1/2 left-[clamp(130px,52%,280px)] -translate-y-1/2 text-emas-muda"
         />
       </Sudut>
-      <div className={`relative flex flex-col px-pinggir md:max-w-[66%] md:pr-0 ${ringkas ? "gap-3 pt-7 pb-9 md:pt-11 md:pb-12" : "gap-5 pt-9 pb-11 md:pt-[84px] md:pb-16"}`}>
+      <div className={`relative flex flex-col px-pinggir md:max-w-[66%] md:pr-0 ${ringkas ? "gap-2 pt-5 pb-8 sm:gap-3 sm:pt-7 sm:pb-9 md:pt-11 md:pb-12" : "gap-3 pt-6 pb-9 sm:gap-5 sm:pt-9 sm:pb-11 md:pt-[5.25rem] md:pb-16"}`}>
         <JudulBlok
           baris={typeof judul === "string" ? [judul] : judul}
-          className={ringkas ? "text-[clamp(28px,3.4vw,44px)] leading-[1.14] break-words" : "text-[clamp(38px,4.8vw,62px)] leading-[1.04]"}
+          className={ringkas ? "max-sm:text-[1.625rem] sm:text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.14] break-words" : "max-sm:text-[1.875rem] sm:text-[clamp(2.375rem,4.8vw,3.875rem)] leading-[1.04]"}
         />
-        <div className={`gerak-[naik] max-w-[40em] [--tunda:200ms] font-medium text-pretty ${ringkas ? "text-[17px]" : "text-lg"}`}>{children}</div>
+        <div className={`gerak-[naik] max-w-[40em] [--tunda:200ms] font-medium text-pretty ${ringkas ? "max-sm:text-base sm:text-[1.0625rem]" : "text-base sm:text-lg"}`}>{children}</div>
       </div>
     </section>
   );

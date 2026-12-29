@@ -47,7 +47,7 @@ export function PutusanRapat({ d, orang, catatan, urus, onSelesai }: { d: Data; 
 
   return (
     <section className="flex flex-col gap-2.5">
-      <h3 className="text-[19px] font-bold">Keputusan dan tindak lanjut</h3>
+      <h3 className="text-[1.1875rem] font-bold">Keputusan dan tindak lanjut</h3>
       <ol className="flex flex-col gap-2">
         {putusan.map((p, n) => (
           <li key={n} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-tombol border border-garis bg-lembut px-3.5 py-2.5 text-base leading-snug">

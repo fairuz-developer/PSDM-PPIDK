@@ -23,7 +23,7 @@ export function KegiatanUmum({ awal }: { awal: KegiatanPublik[] }) {
 
   return (
     <>
-      <section aria-labelledby="dibuka" className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(20px,3vw,44px)]">
+      <section aria-labelledby="dibuka" className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(1.25rem,3vw,2.75rem)]">
         <h2 id="dibuka" className="judul text-3xl leading-tight">
           Pendaftaran dibuka
         </h2>
@@ -36,7 +36,7 @@ export function KegiatanUmum({ awal }: { awal: KegiatanPublik[] }) {
                 <div className="flex items-start gap-4">
                   {k.tanggal && <KotakTanggal tanggal={k.tanggal} />}
                   <div className="min-w-0 flex-1 text-base leading-snug">
-                    <h3 className="judul text-[22px] leading-tight break-words">{k.judul}</h3>
+                    <h3 className="judul text-[1.375rem] leading-tight break-words">{k.judul}</h3>
                     <p className="mt-1 font-semibold text-aksen-tua">{k.bidang ? `Bidang ${asal.nama}` : "Direktorat PSDM"}</p>
                     <p>{waktu(k)}</p>
                     {k.jam && k.tanggal && <JamSetempat jam={k.jam} tanggal={k.tanggal} denganUtc={false} className="text-redup" />}
@@ -59,7 +59,7 @@ export function KegiatanUmum({ awal }: { awal: KegiatanPublik[] }) {
       </section>
 
       {survei.length > 0 && (
-        <section aria-labelledby="survei" className="panel flex flex-col gap-5 p-[clamp(20px,3vw,44px)]">
+        <section aria-labelledby="survei" className="panel flex flex-col gap-5 p-[clamp(1.25rem,3vw,2.75rem)]">
           <div>
             <h2 id="survei" className="judul text-3xl leading-tight">
               Survei kepuasan

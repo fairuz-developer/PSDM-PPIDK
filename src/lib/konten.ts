@@ -5,6 +5,8 @@ import dataSitus from "@content/situs.json";
 import dataStruktur from "@content/struktur.json";
 import dataTentang from "@content/tentang.json";
 import { cariJenis } from "./asal";
+import { anggotaServer } from "./jadwal";
+import { susunStruktur } from "./struktur";
 import type { Bidang, DataDokumentasi, DataProker, Pengurus, Proker, Situs, Tentang } from "./tipe";
 
 // Bentuk isinya sudah diperiksa scripts/cek-konten.mjs sebelum situs dijalankan atau di-build.
@@ -34,8 +36,12 @@ export const semuaDokumentasi = dokumentasi
   .map((d) => ({ ...d, proker: semuaProker.find((p) => p.id === d.proker)! }))
   .toSorted((a, b) => b.tanggal.localeCompare(a.tanggal));
 
-export const direktur = semuaPengurus.find((o) => o.jabatan === "Direktur")!;
-export const kepalaBidang = (slug: string) =>
-  semuaPengurus.find((o) => o.bidang === slug && o.jabatan === "Kepala Bidang")!;
-export const anggotaBidang = (slug: string) =>
-  semuaPengurus.filter((o) => o.bidang === slug && o.jabatan !== "Kepala Bidang" && o.jabatan !== "Direktur");
+/** Pengurus dari struktur.json, dengan nama, foto, dan asal PPI terbaru yang diisi di website. */
+export const strukturServer = async () => susunStruktur(semuaPengurus, semuaBidang, await anggotaServer());
+
+/** Proker dari berkas, dengan nama penanggung jawab yang terbaru. */
+export async function prokerServer() {
+  const { direktur, bidang } = await strukturServer();
+  const nama = new Map([direktur, ...bidang.flatMap((b) => [b.kabid, ...b.anggota])].map((o) => [o.id, o.nama]));
+  return semuaProker.map((p) => ({ ...p, pic: p.pic.map((o) => ({ ...o, nama: nama.get(o.id) ?? o.nama })) }));
+}

@@ -286,7 +286,7 @@ function DetailTugas({
 
       {anak.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h3 className="text-[19px] font-bold">
+          <h3 className="text-[1.1875rem] font-bold">
             Dibagi menjadi {anak.length} tugas, {anak.filter((a) => a.status === "selesai").length} selesai
           </h3>
           <ul className="flex flex-col gap-2">

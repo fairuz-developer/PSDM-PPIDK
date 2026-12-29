@@ -1,8 +1,8 @@
 import { panggil, type Galat } from "./jadwal";
 
 // Lampiran dikirim sepotong demi sepotong. Batasnya diperiksa lagi di database.
-const POTONG = 180_000;
-const MAKS = 4 * 1024 * 1024;
+const POTONG = 360_000;
+const MAKS = 10 * 1024 * 1024;
 export const JENIS_BERKAS = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp";
 const LAMA = 60_000;
 
@@ -41,10 +41,19 @@ export async function unduhBerkas(token: string, b: Berkas): Promise<Galat | und
     potongan.push(Uint8Array.from(atob(hasil.isi), (h) => h.charCodeAt(0)));
     if (!hasil.lanjut) break;
   }
-  simpanBerkas(new Blob(potongan, { type: "application/octet-stream" }), b.nama);
+  await simpanBerkas(new Blob(potongan, { type: "application/octet-stream" }), b.nama);
 }
 
-export function simpanBerkas(isi: Blob, nama: string) {
+/** Ada kalau websitenya dibuka dari aplikasi Android, yang tidak mengenal unduhan dari dalam halaman. */
+type Aplikasi = { mulai: () => void; tambah: (base64: string) => void; selesai: (nama: string, jenis: string) => void };
+
+export async function simpanBerkas(isi: Blob, nama: string) {
+  const aplikasi = (window as { PsdmAplikasi?: Aplikasi }).PsdmAplikasi;
+  if (aplikasi) {
+    aplikasi.mulai();
+    for (let i = 0; i < isi.size; i += POTONG) aplikasi.tambah(await jadiBase64(isi.slice(i, i + POTONG)));
+    return aplikasi.selesai(nama, isi.type);
+  }
   const alamat = URL.createObjectURL(isi);
   const a = document.createElement("a");
   a.href = alamat;

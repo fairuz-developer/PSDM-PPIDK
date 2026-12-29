@@ -65,11 +65,11 @@ export function DetailProker({
     <Dialog atas={p.bidang.nama} judul={p.nama} gaya={gayaBidang(p.bidang)} onTutup={onTutup}>
       <div className="flex flex-wrap gap-2">
         {p.jenis && (
-          <span className="rounded-tombol bg-aksen-muda px-3 py-0.5 text-[15px] font-semibold text-aksen-tua">{p.jenis.nama}</span>
+          <span className="rounded-tombol bg-aksen-muda px-3 py-0.5 text-[0.9375rem] font-semibold text-aksen-tua">{p.jenis.nama}</span>
         )}
         <LabelStatus status={p.status} />
         {p.contoh && (
-          <span className="rounded-tombol border border-dashed border-putus px-3 py-0.5 text-[15px] font-semibold text-redup">
+          <span className="rounded-tombol border border-dashed border-putus px-3 py-0.5 text-[0.9375rem] font-semibold text-redup">
             {p.contoh === "proker" ? "Contoh proker" : "Tanggal contoh"}
           </span>
         )}

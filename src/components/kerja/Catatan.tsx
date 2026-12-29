@@ -17,7 +17,7 @@ function tulis(c: CatatanKerja, modul?: Modul) {
 export function Catatan({ judul, catatan, modul }: { judul: string; catatan: CatatanKerja[]; modul?: Modul }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-[19px] font-bold">{judul}</h3>
+      <h3 className="text-[1.1875rem] font-bold">{judul}</h3>
       {!catatan.length && <p className="text-redup">Belum ada catatan.</p>}
       <ol className="flex flex-col gap-3 border-l-2 border-garis pl-4">
         {catatan.map((c) => (

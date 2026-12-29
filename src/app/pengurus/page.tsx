@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Dashboard } from "@/components/kerja/Dashboard";
 import { jadwalServer } from "@/lib/jadwal";
-import { semuaProker } from "@/lib/konten";
+import { prokerServer } from "@/lib/konten";
 import { hariIniKairo } from "@/lib/tanggal";
 
 export const metadata: Metadata = {
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default async function HalamanPengurus() {
-  return <Dashboard agenda={<KegiatanTerdekat proker={semuaProker} jadwal={await jadwalServer()} hariIni={hariIniKairo()} />} />;
+  return <Dashboard agenda={<KegiatanTerdekat proker={await prokerServer()} jadwal={await jadwalServer()} hariIni={hariIniKairo()} />} />;
 }

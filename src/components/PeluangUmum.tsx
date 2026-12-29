@@ -20,7 +20,7 @@ export function PeluangUmum({ awal, hariIni: dariServer }: { awal: PeluangPublik
   const tampil = semua.filter((p) => (!jenis || p.kategori === jenis) && [p.judul, p.penyelenggara, p.lokasi, p.uraian].join(" ").toLowerCase().includes(cari.trim().toLowerCase()));
 
   return (
-    <section aria-label="Daftar peluang" className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(20px,3vw,44px)]">
+    <section aria-label="Daftar peluang" className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(1.25rem,3vw,2.75rem)]">
       {!semua.length && <Kosong>Belum ada peluang yang dibuka. Coba lihat lagi nanti.</Kosong>}
       {semua.length > 0 && (
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
@@ -49,7 +49,7 @@ export function PeluangUmum({ awal, hariIni: dariServer }: { awal: PeluangPublik
           <li key={p.id} className="flex flex-col gap-3 rounded-kartu border border-garis border-t-[6px] border-t-aksen bg-kertas p-5">
             <div className="leading-snug">
               <p className="font-semibold text-aksen-tua">{JENIS[p.kategori ?? ""] ?? "Peluang"}</p>
-              <h2 className="judul text-[22px] leading-tight break-words">{p.judul}</h2>
+              <h2 className="judul text-[1.375rem] leading-tight break-words">{p.judul}</h2>
               <p className="mt-1 text-base break-words">{[p.penyelenggara, p.lokasi].filter(Boolean).join(", ")}</p>
             </div>
             {p.uraian && <p className="break-words whitespace-pre-line">{p.uraian}</p>}

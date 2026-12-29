@@ -19,8 +19,8 @@ export default function HalamanMasukan() {
       <Panggung judul="Kritik dan saran" ikon="surat">
         Sampaikan apa adanya. Masukanmu langsung ke Direktur, tanpa nama.
       </Panggung>
-      <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-14 gap-y-10 p-[clamp(18px,3vw,44px)] [--tunda:200ms]">
-        <section aria-label="Formulir masukan" className="min-w-0 flex-[2_1_440px] rounded-kartu border border-garis bg-kertas p-[clamp(16px,2vw,28px)]">
+      <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-14 gap-y-10 p-[clamp(1.125rem,3vw,2.75rem)] [--tunda:200ms]">
+        <section aria-label="Formulir masukan" className="min-w-0 flex-[2_1_440px] rounded-kartu border border-garis bg-kertas p-[clamp(1rem,2vw,1.75rem)]">
           <FormMasukan />
         </section>
         <section aria-labelledby="jaminan" className="flex min-w-0 flex-[1_1_280px] flex-col gap-4">

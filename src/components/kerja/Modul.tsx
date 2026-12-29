@@ -27,6 +27,7 @@ import { RingkasanUang } from "./Keuangan";
 import { MenungguDisetujui } from "./Persetujuan";
 import { PutusanRapat } from "./PutusanRapat";
 import { Rincian } from "./Tugas";
+import { UnggahArsip } from "./UnggahArsip";
 
 type Isi = { data: Data[]; anggota: Orang[] };
 export type IsiData = {
@@ -72,6 +73,7 @@ export function HalamanModul({ id: jenis }: { id: NamaModul }) {
   const [saring, setSaring] = useState("");
   const [banyak, setBanyak] = useState(SEMULA);
   const [form, setForm] = useState<{ lama?: Data } | null>(null);
+  const [unggah, setUnggah] = useState(false);
 
   const kolomSaring = m.isian.find((i) => i.kolom === m.saringKolom);
   const semua = data?.data.filter((d) => d.jenis === m.id) ?? [];
@@ -117,8 +119,14 @@ export function HalamanModul({ id: jenis }: { id: NamaModul }) {
               </Link>
             )}
             {bolehTulis(sesi, m) && (
-              <button type="button" onClick={() => setForm({})} className={TOMBOL_UTAMA}>
+              <button type="button" onClick={() => setForm({})} className={m.id === "dokumen" ? TAUTAN : TOMBOL_UTAMA}>
                 {m.tombol}
+              </button>
+            )}
+            {bolehTulis(sesi, m) && m.id === "dokumen" && (
+              <button type="button" onClick={() => setUnggah(true)} className={TOMBOL_UTAMA}>
+                <Ikon nama="unggah" />
+                Unggah berkas
               </button>
             )}
           </div>
@@ -169,6 +177,7 @@ export function HalamanModul({ id: jenis }: { id: NamaModul }) {
           )}
         </div>
       </Bagian>
+      {unggah && <UnggahArsip onSelesai={muat} onTutup={() => setUnggah(false)} />}
       {id && !form && <DetailData key={id} m={m} id={id} orang={data?.anggota ?? []} peserta={data?.data.filter((d) => d.jenis === "peserta") ?? []} onUbah={(lama) => setForm({ lama })} onSelesai={muat} onTutup={tutup} />}
       {form && (
         <FormModul
@@ -305,7 +314,7 @@ function DetailData({ m, id, orang, peserta, onUbah, onSelesai, onTutup }: { m: 
         .filter((i) => i.macam === "tautan" && teks(d.isi[i.kolom]))
         .map((i) => (
           <section key={i.kolom}>
-            <h3 className="text-[19px] font-bold">{i.nama}</h3>
+            <h3 className="text-[1.1875rem] font-bold">{i.nama}</h3>
             <TautanLuar alamat={teks(d.isi[i.kolom])} />
           </section>
         ))}
@@ -389,7 +398,7 @@ function IsiPanjang({ i, d, lewati }: { i: Modul["isian"][number]; d: Data; lewa
   if (!isi && !baris.length) return null;
   return (
     <section className="flex flex-col gap-1.5">
-      <h3 className="text-[19px] font-bold">{i.nama}</h3>
+      <h3 className="text-[1.1875rem] font-bold">{i.nama}</h3>
       {i.kolom === "langkah" ? (
         <ol className="flex list-decimal flex-col gap-2 pl-6 marker:font-bold marker:text-aksen-tua">
           {isi
@@ -431,7 +440,7 @@ function IsiPanjang({ i, d, lewati }: { i: Modul["isian"][number]; d: Data; lewa
 function Perjalanan({ isi }: { isi: IsiData["perjalanan"] }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-[19px] font-bold">Kegiatan yang diikuti</h3>
+      <h3 className="text-[1.1875rem] font-bold">Kegiatan yang diikuti</h3>
       {!isi.length && <p className="text-redup">Belum ada. Tambahkan namanya di daftar peserta sebuah kegiatan.</p>}
       <ul className="flex flex-col gap-2">
         {isi.map((k) => (

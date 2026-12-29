@@ -21,7 +21,7 @@
     "tanggalSelesai": "2027-01-27",
     "tempat": "Formulir daring",
     "status": "rencana",
-    "pic": ["fathan", "kad-1"],
+    "pic": ["fathan"],
     "contoh": "proker"
   },
   {
@@ -35,7 +35,6 @@
     "jam": "19:00-21:00",
     "tempat": "Zoom (link di grup)",
     "status": "rencana",
-    "pic": ["kad-2"],
     "contoh": "proker"
   },
   {
@@ -49,7 +48,7 @@
     "jam": "19:00-21:00",
     "tempat": "Zoom (link di grup)",
     "status": "rencana",
-    "pic": ["najwa", "kom-1"],
+    "pic": ["najwa"],
     "sesi": [
       { "tanggal": "2027-01-16", "judul": "Pertemuan 1" },
       { "tanggal": "2027-01-30", "judul": "Pertemuan 2" },
@@ -68,7 +67,6 @@
     "jam": "20:00-21:30",
     "tempat": "Zoom (link di grup)",
     "status": "rencana",
-    "pic": ["kom-2"],
     "contoh": "tanggal"
   },
   {
@@ -82,7 +80,6 @@
     "jam": "19:30-21:00",
     "tempat": "Google Meet",
     "status": "rencana",
-    "pic": ["kom-3"],
     "sesi": [
       { "tanggal": "2027-01-12", "judul": "Lingkar 1" },
       { "tanggal": "2027-01-19", "judul": "Lingkar 2" },
@@ -116,7 +113,7 @@
     "jam": "19:00-21:00",
     "tempat": "Zoom (link di grup)",
     "status": "rencana",
-    "pic": ["najwa", "kom-1"],
+    "pic": ["najwa"],
     "contoh": "tanggal"
   },
   {
@@ -124,8 +121,7 @@
     "nama": "Ruang Peluang Timtengka",
     "bidang": "kompetensi-karir",
     "deskripsi": "Pusat info kerja dan magang untuk pelajar Timtengka.",
-    "status": "rencana",
-    "pic": ["kom-2"]
+    "status": "rencana"
   },
   {
     "id": "rapat-perdana",
@@ -152,7 +148,6 @@
     "jam": "20:00-21:30",
     "tempat": "Google Meet",
     "status": "rencana",
-    "pic": ["evt-1"],
     "contoh": "proker"
   },
   {
@@ -166,7 +161,7 @@
     "jam": "19:00-21:00",
     "tempat": "Zoom (link di grup)",
     "status": "rencana",
-    "pic": ["sabryan", "evt-2"],
+    "pic": ["sabryan"],
     "contoh": "proker"
   },
   {

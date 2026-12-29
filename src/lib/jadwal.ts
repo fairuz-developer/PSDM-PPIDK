@@ -1,4 +1,5 @@
 import { cariAsal, cariJenis } from "./asal";
+import type { DokumentasiPublik } from "@/components/DokumentasiKegiatan";
 import type { AnggotaPublik } from "./kerja";
 import { hariIniKairo } from "./tanggal";
 import type { Proker } from "./tipe";
@@ -21,13 +22,15 @@ export type BarisJadwal = {
   jam_selesai: string | null;
   tempat: string | null;
   keterangan: string | null;
-  /** `id` di proker.json kalau baris ini menggantikan proker yang ditulis di sana. */
+  /** Diisi di halaman Proker. */
+  penanggung?: string | null;
+  /** Kode prokernya: `id` di proker.json, atau kode acak untuk proker yang ditambahkan di Ruang Pengurus. */
   proker: string | null;
   /** Hanya untuk baris yang punya `proker`: prokernya disembunyikan. */
   dihapus: boolean;
 };
 
-const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,pertemuan,jam_mulai,jam_selesai,tempat,keterangan,proker,dihapus";
+const KOLOM = "id,nama,asal,jenis,tanggal_mulai,tanggal_selesai,pertemuan,jam_mulai,jam_selesai,tempat,keterangan,penanggung,proker,dihapus";
 
 export async function ambilJadwal(opsi: RequestInit): Promise<BarisJadwal[]> {
   const jawaban = await fetch(`${ALAMAT}/rest/v1/jadwal?${new URLSearchParams({ select: KOLOM, order: "tanggal_mulai,jam_mulai" })}`, {
@@ -52,14 +55,19 @@ async function ambilServer<T>(janji: Promise<T[]>): Promise<T[]> {
 
 export const jadwalServer = () => ambilServer(ambilJadwal({ next: { revalidate: 60 } }));
 
-/** Anggota yang dicentang untuk tampil umum di Ruang Pengurus. */
+/** Pengurus yang tampil di halaman Struktur. */
 export const anggotaServer = () =>
   ambilServer<AnggotaPublik>(
     ambilPublik("anggota_publik"),
   );
 
-const ambilPublik = (fungsi: string) =>
-  fetch(`${ALAMAT}/rest/v1/rpc/${fungsi}`, { headers: { apikey: KUNCI }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 } }).then((jawaban) => {
+/** Dokumentasi yang diunggah pengurus. */
+export const dokumentasiServer = () => ambilServer<DokumentasiPublik>(ambilPublik("dokumentasi_publik"));
+/** Isi satu foto dokumentasi dalam base64, atau kosong kalau sudah dihapus. */
+export const fotoServer = async (id: string): Promise<string | null> => (await ambilPublik(`foto_dokumentasi?p_id=${id}`, { cache: "no-store" })).foto;
+
+const ambilPublik = (fungsi: string, opsi: RequestInit = { next: { revalidate: 60 } }) =>
+  fetch(`${ALAMAT}/rest/v1/rpc/${fungsi}`, { headers: { apikey: KUNCI }, signal: AbortSignal.timeout(8000), ...opsi }).then((jawaban) => {
     if (!jawaban.ok) throw new Error(`${fungsi} tidak bisa diambil (${jawaban.status}).`);
     return jawaban.json();
   });
@@ -100,34 +108,35 @@ export const peluangServer = () => ambilServer<PeluangPublik>(ambilPublik("pelua
 /** Proker dari berkas, dengan perubahan dan jadwal tambahan dari kalender. */
 export function gabungJadwal(berkas: Proker[], baris: BarisJadwal[]): Proker[] {
   const ubahan = new Map(baris.map((b) => [b.proker, b]));
+  const diBerkas = new Set(berkas.map((p) => p.id));
   return [
     ...berkas.flatMap((p) => {
       const b = ubahan.get(p.id);
       return b ? (b.dihapus ? [] : [jadiProker(b, p)]) : [p];
     }),
-    ...baris.filter((b) => !b.proker).map((b) => jadiProker(b)),
+    ...baris.filter((b) => !b.dihapus && (!b.proker || !diBerkas.has(b.proker))).map((b) => jadiProker(b)),
   ];
 }
 
 function jadiProker(b: BarisJadwal, berkas?: Proker): Proker {
   const hariIni = hariIniKairo();
-  const mulai = b.tanggal_mulai!;
-  const selesai = b.tanggal_selesai!;
+  const mulai = b.tanggal_mulai ?? undefined;
+  const selesai = b.tanggal_selesai ?? mulai;
   return {
-    id: berkas?.id ?? b.id,
+    id: b.proker ?? b.id,
     nama: b.nama,
     bidang: cariAsal(b.asal),
-    jenis: cariJenis(b.jenis!),
+    jenis: b.jenis ? cariJenis(b.jenis) : undefined,
     deskripsi: b.keterangan ?? "",
     tanggalMulai: mulai,
     tanggalSelesai: selesai,
     sesi: b.pertemuan?.map((tanggal, i) => ({ tanggal, judul: berkas?.sesi?.[i]?.judul ?? `Pertemuan ${i + 1}` })),
     jam: [b.jam_mulai, b.jam_selesai].flatMap((j) => (j ? [j.slice(0, 5)] : [])).join("-") || undefined,
     tempat: b.tempat ?? undefined,
-    status: selesai < hariIni ? "selesai" : mulai <= hariIni ? "berjalan" : "rencana",
-    pic: berkas?.pic ?? [],
+    status: !mulai || !selesai ? (berkas?.status ?? "rencana") : selesai < hariIni ? "selesai" : mulai <= hariIni ? "berjalan" : "rencana",
+    pic: b.penanggung ? [{ id: "", nama: b.penanggung }] : (berkas?.pic ?? []),
     dokumentasi: berkas?.dokumentasi ?? [],
-    dariForm: !berkas,
+    dariForm: !b.proker,
   };
 }
 
@@ -153,7 +162,8 @@ const PESAN = {
   terkunci: "Isinya sudah terkunci, jadi tidak bisa diubah lagi.",
   "laporan-kosong": "Isi dulu kegiatan atau capaiannya, baru laporannya bisa diajukan.",
   "tautan-salah": "Tautannya harus lengkap, diawali https://.",
-  "berkas-salah": "Berkasnya harus PDF, Word, Excel, PowerPoint, teks, atau gambar, paling besar 4 MB.",
+  "berkas-salah": "Berkasnya harus PDF, Word, Excel, PowerPoint, teks, atau gambar, paling besar 10 MB.",
+  "foto-salah": "Fotonya tidak bisa disimpan. Coba foto lain, JPG atau PNG.",
   "perlu-tanggal": "Isi dulu tanggal kegiatannya, karena tanggal itu ditulis di sertifikat.",
   "pendaftaran-tutup": "Pendaftarannya sudah ditutup.",
   "kursi-habis": "Tempatnya sudah penuh.",

@@ -47,7 +47,7 @@ export function RingkasanUang({ data }: { data: Data[] }) {
                 <dt className="font-semibold">
                   {nama} <span className="text-redup">{uang}</span>
                 </dt>
-                <dd className={`judul text-[clamp(21px,2.2vw,28px)] leading-tight break-words ${n < 0 ? "text-[#8a171b]" : ""}`}>{tulisUang(n, uang)}</dd>
+                <dd className={`judul text-[clamp(1.3125rem,2.2vw,1.75rem)] leading-tight break-words ${n < 0 ? "text-[#8a171b]" : ""}`}>{tulisUang(n, uang)}</dd>
               </div>
             ))}
           </dl>

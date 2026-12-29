@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { adalahBidang, semuaAsal, semuaPeran } from "@/lib/asal";
 import { panggil, tulisGalat } from "@/lib/jadwal";
 import type { Peran } from "@/lib/tipe";
 import { aturSesi, type Sesi } from "@/lib/useSesi";
 import { ISIAN, Kolom, KolomKode, PesanGalat, Pilihan, TOMBOL_UTAMA } from "./Formulir";
+import { Ikon } from "./Ikon";
 
 const semuaBidang = semuaAsal.filter(adalahBidang).map(({ slug, nama, warna }) => ({ id: slug, nama, warna }));
 
@@ -53,7 +55,7 @@ export function PintuPengurus({ onMasuk }: { onMasuk?: () => void }) {
         <div key={peran.id} className="gerak-[naik] flex flex-col gap-6 [--lama:0.45s]">
           {peran.bidang && <Pilihan nama="Bidang" pilihan={semuaBidang} nilai={isi.asal} onPilih={(id) => ubah({ asal: id })} />}
           {peran.isiNama && (
-            <Kolom nama="Nama" bantuan="Dicatat di setiap perubahan jadwal yang kamu buat.">
+            <Kolom nama="Nama" bantuan="Dicatat di setiap perubahan yang kamu buat.">
               <input
                 required
                 minLength={2}
@@ -76,6 +78,10 @@ export function PintuPengurus({ onMasuk }: { onMasuk?: () => void }) {
       <button type="submit" disabled={sibuk} className={TOMBOL_UTAMA}>
         {sibuk ? "Memeriksa" : "Masuk"}
       </button>
+      <Link href="/panduan" className="flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4">
+        <Ikon nama="putar" ukuran={16} />
+        Lihat cara masuk
+      </Link>
     </form>
   );
 }

@@ -61,12 +61,12 @@ export function Dialog({
       onClick={(e) => {
         if (tutupDiLuar && e.target === e.currentTarget) tutup();
       }}
-      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
+      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-20px)] sm:w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
     >
-      <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-5 pr-5 pb-6 pl-5 text-kertas sm:pl-7 ${latar}`}>
-        <div className="min-w-0 flex-1 pt-2">
+      <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-3 pr-3 pb-4 pl-4 text-kertas sm:pt-5 sm:pr-5 sm:pb-6 sm:pl-7 ${latar}`}>
+        <div className="min-w-0 flex-1 pt-1 sm:pt-2">
           <p className="text-base font-semibold">{atas}</p>
-          <h2 id={idJudul} className="mt-1 judul text-[26px] leading-tight">
+          <h2 id={idJudul} className="mt-1 judul text-[1.375rem] leading-tight sm:text-[1.625rem]">
             {judul}
           </h2>
           {bawah && <p className="mt-1">{bawah}</p>}
@@ -80,7 +80,7 @@ export function Dialog({
           <Ikon nama="tutup" tebal={2.4} />
         </button>
       </div>
-      <div className="flex flex-col gap-5 px-5 pt-6 pb-7 sm:px-7">{children}</div>
+      <div className="flex flex-col gap-4 px-4 pt-4 pb-5 sm:gap-5 sm:px-7 sm:pt-6 sm:pb-7">{children}</div>
     </dialog>
   );
 }

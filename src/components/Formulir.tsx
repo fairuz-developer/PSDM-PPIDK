@@ -2,7 +2,7 @@ import { useId, useState, type ReactNode } from "react";
 import { gayaBidang } from "@/lib/tampilan";
 
 // Bentuk isian dan tombol yang dipakai bersama oleh jendela pengurus.
-export const ISIAN = "min-h-12 w-full min-w-0 rounded-tombol border border-putus bg-white px-3.5 py-2 text-[17px]";
+export const ISIAN = "min-h-12 w-full min-w-0 rounded-tombol border border-putus bg-white px-3.5 py-2 text-[1.0625rem]";
 export const TOMBOL_UTAMA =
   "flex min-h-12 items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 font-semibold text-kertas disabled:opacity-70";
 export const TOMBOL_BIASA =
@@ -13,7 +13,7 @@ export function Kolom({ nama, bantuan, children }: { nama: string; bantuan?: Rea
     <label className="flex min-w-0 flex-col gap-1.5">
       <span className="font-semibold">{nama}</span>
       {children}
-      {bantuan && <span className="text-[15px] leading-snug text-redup">{bantuan}</span>}
+      {bantuan && <span className="text-[0.9375rem] leading-snug text-redup">{bantuan}</span>}
     </label>
   );
 }
@@ -83,7 +83,7 @@ export function KolomKode({
           {lihat ? "Samarkan" : "Lihat"}
         </button>
       </div>
-      <span id={`${id}-bantuan`} className="text-[15px] leading-snug text-redup">
+      <span id={`${id}-bantuan`} className="text-[0.9375rem] leading-snug text-redup">
         {bantuan}
       </span>
     </div>

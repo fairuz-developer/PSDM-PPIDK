@@ -1,19 +1,15 @@
 import { RuangKerja } from "@/components/kerja/RuangKerja";
 import { jadwalServer } from "@/lib/jadwal";
-import { direktur, kepalaBidang, semuaBidang, semuaProker } from "@/lib/konten";
-import { belumDiisi } from "@/lib/tampilan";
+import { prokerServer, strukturServer } from "@/lib/konten";
 import { hariIniKairo } from "@/lib/tanggal";
 
 export const revalidate = 3600;
 
-const kepala = semuaBidang.flatMap(({ slug, nama: bidang }) => {
-  const { nama, whatsapp } = kepalaBidang(slug);
-  return belumDiisi(nama) ? [] : [{ asal: slug, bidang, nama, whatsapp }];
-});
-
 export default async function TataPengurus({ children }: LayoutProps<"/pengurus">) {
+  const [struktur, proker, jadwal] = await Promise.all([strukturServer(), prokerServer(), jadwalServer()]);
+  const kepala = struktur.bidang.map(({ bidang, kabid }) => ({ asal: bidang.slug, bidang: bidang.nama, nama: kabid.nama, whatsapp: kabid.whatsapp }));
   return (
-    <RuangKerja namaDirektur={direktur.nama} kepala={kepala} proker={semuaProker} jadwal={await jadwalServer()} hariIni={hariIniKairo()}>
+    <RuangKerja namaDirektur={struktur.direktur.nama} kepala={kepala} proker={proker} jadwal={jadwal} hariIni={hariIniKairo()}>
       {children}
     </RuangKerja>
   );

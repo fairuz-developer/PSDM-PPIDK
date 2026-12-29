@@ -177,14 +177,14 @@ function DetailLaporan({ id, onUbah, onTutup }: { id: string; onUbah: (l: Lapora
         ([kolom, nama]) =>
           l[kolom] && (
             <section key={kolom} className="flex flex-col gap-1">
-              <h3 className="text-[19px] font-bold">{nama}</h3>
+              <h3 className="text-[1.1875rem] font-bold">{nama}</h3>
               <Teks>{l[kolom]}</Teks>
             </section>
           ),
       )}
       {l.tautan.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h3 className="text-[19px] font-bold">Dokumentasi</h3>
+          <h3 className="text-[1.1875rem] font-bold">Dokumentasi</h3>
           {l.tautan.map((t) => (
             <TautanLuar key={t} alamat={t} />
           ))}

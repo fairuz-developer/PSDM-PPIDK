@@ -36,6 +36,7 @@ export const KELOMPOK_MENU: { nama: string; menu: Menu[] }[] = [
       { nama: "Tugas", href: "/pengurus/tugas", ikon: "tugas", ket: "Tugas dari Direktur dan pembagiannya ke anggota.", utama: true },
       { nama: "Proker", href: "/pengurus/proker", ikon: "panji", ket: "Target, realisasi, dan progres setiap proker.", utama: true },
       { nama: "Laporan", href: "/pengurus/laporan", ikon: "laporan", ket: "Laporan mingguan, bulanan, dan pelaksanaan proker.", boleh: untuk("direktur", "bph", "kepala", "sekretaris"), utama: true },
+      { nama: "Cara pakai", href: "/panduan", ikon: "buku", ket: "Tutorial bergerak untuk setiap fitur.", boleh: semua },
     ],
   },
   { nama: "Koordinasi", menu: [modul("pengajuan", "Persetujuan"), modul("instruksi"), modul("rapat", "Rapat"), modul("koordinasi"), modul("kendala"), modul("keputusan")] },

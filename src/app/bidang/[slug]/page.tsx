@@ -3,18 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AnggotaMenyusul } from "@/components/AnggotaMenyusul";
-import { Foto } from "@/components/Foto";
-import { FotoPublik } from "@/components/FotoData";
+import { FotoOrang } from "@/components/FotoData";
 import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
 import { Sudut } from "@/components/Sudut";
 import { TombolWa } from "@/components/TombolWa";
-import { anggotaBidang, cariBidang, kepalaBidang, semuaBidang, semuaProker } from "@/lib/konten";
-import { anggotaServer, jadwalServer } from "@/lib/jadwal";
-import type { AnggotaPublik } from "@/lib/kerja";
-import { belumDiisi, gayaBidang } from "@/lib/tampilan";
+import { cariBidang, prokerServer, semuaBidang, strukturServer } from "@/lib/konten";
+import { jadwalServer } from "@/lib/jadwal";
+import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
-import type { Pengurus } from "@/lib/tipe";
+import type { Orang } from "@/lib/tipe";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -29,9 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/bidang/[slug]">):
 export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug]">) {
   const b = cariBidang((await params).slug);
   if (!b) notFound();
-  const kabid = kepalaBidang(b.slug);
-  const anggota = anggotaBidang(b.slug);
-  const [jadwal, publik] = await Promise.all([jadwalServer(), anggotaServer()]);
+  const [jadwal, proker, struktur] = await Promise.all([jadwalServer(), prokerServer(), strukturServer()]);
+  const { kabid, anggota } = struktur.bidang.find((x) => x.bidang.slug === b.slug)!;
 
   return (
     <main style={gayaBidang(b)} className="flex flex-col gap-6 pb-10">
@@ -48,7 +45,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
             className="lambang absolute top-1/2 left-[clamp(120px,48%,330px)] -translate-y-1/2 text-kertas [--sisi:color-mix(in_srgb,var(--aksen)_45%,black)]"
           />
         </Sudut>
-        <div className="relative flex flex-col gap-[18px] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[72px] md:pb-16">
+        <div className="relative flex flex-col gap-[1.125rem] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[4.5rem] md:pb-16">
           <nav aria-label="Pilih bidang" className="mb-3 flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3">
             {semuaBidang.map((x) => (
               <Link
@@ -62,14 +59,14 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
               </Link>
             ))}
           </nav>
-          <h1 className="gerak-[naik] judul text-[clamp(34px,4.4vw,56px)] leading-[1.12] text-balance">{b.nama}</h1>
-          <p className="gerak-[naik] max-w-[34em] text-[clamp(17.5px,1.5vw,20px)] leading-relaxed text-pretty [--tunda:120ms]">{b.deskripsi}</p>
+          <h1 className="gerak-[naik] judul text-[clamp(2.125rem,4.4vw,3.5rem)] leading-[1.12] text-balance">{b.nama}</h1>
+          <p className="gerak-[naik] max-w-[34em] text-[clamp(1.09375rem,1.5vw,1.25rem)] leading-relaxed text-pretty [--tunda:120ms]">{b.deskripsi}</p>
           <TombolWa orang={kabid} bidang={b} tulisan="Hubungi Kepala Bidang" className="gerak-[naik] mt-1 self-start [--tunda:220ms]" />
         </div>
         <div className="logam absolute inset-x-0 bottom-0 h-[3px]" aria-hidden="true" />
       </section>
 
-      <div className="gerak-[naik] panel flex flex-wrap gap-x-16 gap-y-10 p-[clamp(20px,3vw,44px)] [--tunda:260ms]">
+      <div className="gerak-[naik] panel flex flex-wrap gap-x-16 gap-y-10 p-[clamp(1.25rem,3vw,2.75rem)] [--tunda:260ms]">
         <section aria-labelledby="tupoksi" className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5">
           <h2 id="tupoksi" className="judul text-3xl leading-tight">
             Tupoksi
@@ -79,7 +76,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
               <li
                 key={t}
                 style={{ "--tunda": `${450 + i * 90}ms` } as CSSProperties}
-                className="gerak-[mundur] flex items-start gap-3.5 border-b border-garis-muda py-3.5 text-[17px] last:border-0"
+                className="gerak-[mundur] flex items-start gap-3.5 border-b border-garis-muda py-3.5 text-[1.0625rem] last:border-0"
               >
                 <svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true" className="mt-0.5 flex-none fill-aksen">
                   <rect x="-8" y="-8" width="16" height="16" />
@@ -94,9 +91,9 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
           <h2 id="pengurus" className="judul text-3xl leading-tight">
             Pengurus bidang
           </h2>
-          <div className="flex flex-col gap-5 rounded-kartu bg-aksen-muda p-[clamp(16px,2vw,24px)]">
-            <div className="flex items-center gap-[18px]">
-              <Foto orang={kabid} ukuran="h-[98px] w-[84px]" className="bg-aksen text-kertas" />
+          <div className="flex flex-col gap-5 rounded-kartu bg-aksen-muda p-[clamp(1rem,2vw,1.5rem)]">
+            <div className="flex items-center gap-[1.125rem]">
+              <FotoOrang orang={kabid} ukuran="h-[6.125rem] w-[5.25rem]" className="bg-aksen text-kertas" />
               <div className="min-w-0">
                 <p className="text-base font-semibold text-aksen-tua">{kabid.jabatan}</p>
                 <p className="judul text-xl leading-snug">{kabid.nama}</p>
@@ -115,13 +112,13 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
               </div>
             )}
           </div>
-          <DaftarAnggota anggota={anggota} publik={publik.filter((a) => a.bidang === b.slug)} />
+          {anggota.length ? <DaftarAnggota anggota={anggota} /> : <AnggotaMenyusul />}
         </section>
       </div>
 
       <JadwalBidang
         bidang={b.slug}
-        proker={semuaProker}
+        proker={proker}
         jadwal={jadwal}
         hariIni={hariIniKairo()}
       />
@@ -129,33 +126,16 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
   );
 }
 
-/** Anggota yang sudah ada namanya, lalu satu baris untuk yang belum. */
-function DaftarAnggota({ anggota, publik }: { anggota: Pengurus[]; publik: AnggotaPublik[] }) {
-  const ada = anggota.filter((o) => !belumDiisi(o.nama));
-  const kosong = anggota.length - ada.length - publik.length;
-  return (
-    <>
-      {ada.length + publik.length > 0 && (
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-3">
-          {ada.map((o) => (
-            <li key={o.id} className="rounded-tombol border border-garis bg-kertas p-3.5 text-base">
-              <p className="font-semibold">{o.nama}</p>
-              {o.jabatan !== "Anggota" && <p className="text-samar">{o.jabatan}</p>}
-              <p className="text-samar">{o.asalPPI}</p>
-            </li>
-          ))}
-          {publik.map((o) => (
-            <li key={o.id} className="flex items-center gap-3 rounded-tombol border border-garis bg-kertas p-3.5 text-base leading-snug">
-              <FotoPublik id={o.id} versi={o.foto} nama={o.nama} ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
-              <span className="min-w-0 break-words">
-                <span className="block font-semibold">{o.nama}</span>
-                <span className="block text-samar">{[o.jabatan !== "Anggota" && o.jabatan, o.asal_ppi].filter(Boolean).join(", ")}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <AnggotaMenyusul jumlah={kosong} />
-    </>
-  );
-}
+const DaftarAnggota = ({ anggota }: { anggota: Orang[] }) => (
+  <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
+    {anggota.map((o) => (
+      <li key={o.id} className="flex items-center gap-3 rounded-tombol border border-garis bg-kertas p-3.5 text-base leading-snug">
+        <FotoOrang orang={o} kecil ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
+        <span className="min-w-0 break-words">
+          <span className="block font-semibold">{o.nama}</span>
+          <span className="block text-samar">{[o.jabatan !== "Anggota" && o.jabatan, o.asalPPI].filter(Boolean).join(", ")}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+);

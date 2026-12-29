@@ -42,9 +42,9 @@ export function KodeMasuk({ sesi, kepala }: { sesi: Sesi; kepala: Kepala[] }) {
   }
 
   return (
-    <section aria-labelledby="kode-masuk" className="gerak-[naik] panel flex flex-col gap-6 p-[clamp(18px,3vw,44px)] [--tunda:120ms]">
+    <section aria-labelledby="kode-masuk" className="gerak-[naik] panel flex flex-col gap-6 p-[clamp(1.125rem,3vw,2.75rem)] [--tunda:120ms]">
       <div className="flex flex-col gap-2">
-        <h2 id="kode-masuk" className="judul text-[clamp(26px,3vw,34px)] leading-tight">
+        <h2 id="kode-masuk" className="judul text-[clamp(1.625rem,3vw,2.125rem)] leading-tight">
           Kode setiap jabatan
         </h2>
         <p className="max-w-[60ch] text-pretty">Kirim kodenya hanya ke yang bersangkutan. Anggota Bidang tidak ada di daftar karena masuk tanpa kode.</p>
@@ -114,7 +114,7 @@ function KartuKode({ asal, kode, kepala, onGanti }: { asal: string; kode?: strin
             onChange={(e) => setBaru(e.target.value)}
             className={ISIAN}
           />
-          <span className="text-[15px] leading-snug text-redup">
+          <span className="text-[0.9375rem] leading-snug text-redup">
             {direktur ? "Minimal 8 karakter dengan huruf dan angka." : asal === "admin" ? "Minimal 8 karakter dan ada hurufnya." : "Minimal 3 karakter dan ada hurufnya."} Yang masuk dengan kode lama langsung keluar.
           </span>
         </label>
@@ -150,14 +150,14 @@ function KartuKode({ asal, kode, kepala, onGanti }: { asal: string; kode?: strin
   }
 
   return (
-    <li style={gayaBidang(tempat)} className="flex flex-col gap-3.5 rounded-kartu border border-garis border-t-[6px] border-t-aksen bg-kertas p-[clamp(16px,2vw,22px)]">
+    <li style={gayaBidang(tempat)} className="flex flex-col gap-3.5 rounded-kartu border border-garis border-t-[6px] border-t-aksen bg-kertas p-[clamp(1rem,2vw,1.375rem)]">
       <div>
         <h3 className="text-lg leading-snug font-bold text-aksen-tua">{tempat.nama}</h3>
         <p className="text-base text-redup">{direktur ? "Hanya untukmu" : asal === "bph" ? "Masuk dengan nama dan kode" : asal === "admin" ? "Mengurus akun, kode bidang, dan sistem" : "Untuk Kepala dan Sekretaris Bidang"}</p>
       </div>
       {kode ? (
         <div className="flex items-center gap-2.5">
-          <p className="min-w-0 flex-1 rounded-tombol bg-aksen-muda px-4 py-2.5 font-mono text-[clamp(18px,5vw,22px)] leading-snug font-bold break-all text-aksen-tua select-all">{kode}</p>
+          <p className="min-w-0 flex-1 rounded-tombol bg-aksen-muda px-4 py-2.5 font-mono text-[clamp(1.125rem,5vw,1.375rem)] leading-snug font-bold break-all text-aksen-tua select-all">{kode}</p>
           {baru === null && tombolGanti}
         </div>
       ) : (

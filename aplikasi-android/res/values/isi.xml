@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama">PSDM Timtengka</string>
+    <color name="utama">#382B1F</color>
+    <color name="pasir">#DDD6C5</color>
+    <style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/pembuka</item>
+        <item name="android:colorPrimary">@color/utama</item>
+        <item name="android:colorAccent">@color/utama</item>
+        <item name="android:statusBarColor">@color/utama</item>
+        <item name="android:navigationBarColor">@color/utama</item>
+    </style>
+</resources>

@@ -51,10 +51,11 @@ export function RuangKerja({
 }) {
   const sesi = useSesi();
   const hariIni = useHariIni(dariServer);
-  const { proker } = useJadwal(berkas, jadwal);
+  // Diambil lagi setiap ada kabar baru, supaya perubahan orang lain langsung terlihat.
+  const { proker, taruh, buang } = useJadwal(berkas, jadwal, useKabar().kabar?.kabar[0]?.id);
   if (!sesi) {
     return (
-      <main className="flex flex-col gap-6 pb-10">
+      <main className="flex flex-col gap-3.5 pb-7 sm:gap-6 sm:pb-10">
         <Panggung judul="Ruang pengurus" ikon="orang">
           Tempat Direktur, BPH, Kepala Bidang, Sekretaris, dan Anggota bekerja bersama.
         </Panggung>
@@ -64,7 +65,7 @@ export function RuangKerja({
   }
   const namaku = sesi.peran === "direktur" ? namaDirektur : (sesi.nama ?? (sesi.peran === "kepala" ? kepala.find((k) => k.asal === sesi.asal)?.nama : undefined));
   return (
-    <IsiLatar value={{ sesi, namaku, direktur: namaDirektur, kepala, proker, hariIni }}>
+    <IsiLatar value={{ sesi, namaku, direktur: namaDirektur, kepala, proker, taruhJadwal: taruh, buangJadwal: buang, hariIni }}>
       <main style={gayaBidang({ warna: "var(--utama)" })} className="flex flex-col pb-10">
         <MenuKerja sesi={sesi} />
         <div key={sesi.token} className="flex flex-col gap-6">
@@ -108,7 +109,7 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
   }, [alamat]);
 
   return (
-    <nav aria-label="Ruang Pengurus" className="sticky top-0 z-[5] border-b border-garis bg-lembut shadow-[0_4px_14px_rgb(56_38_14/0.1)] md:pl-[calc(var(--spacing-pinggir)+108px)]">
+    <nav aria-label="Ruang Pengurus" className="sticky top-0 z-[5] border-b border-garis bg-lembut shadow-[0_4px_14px_rgb(56_38_14/0.1)] md:pl-[calc(var(--spacing-pinggir)+6.75rem)]">
       <ul className="relative flex gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none] md:px-0">
         {tampil.map((m) => {
           const ini = alamat === m.href;
@@ -139,13 +140,13 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
 
 function Pintu() {
   return (
-    <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-14 gap-y-10 p-[clamp(18px,3vw,44px)] [--tunda:260ms]">
-      <section aria-label="Masuk" className="min-w-0 flex-[1_1_360px] rounded-kartu border border-garis bg-kertas p-[clamp(16px,2vw,28px)]">
+    <div className="gerak-[naik] panel flex flex-wrap items-start gap-x-14 gap-y-10 p-[clamp(1.125rem,3vw,2.75rem)] [--tunda:260ms]">
+      <section aria-label="Masuk" className="min-w-0 flex-[1_1_360px] rounded-kartu border border-garis bg-kertas p-[clamp(1rem,2vw,1.75rem)]">
         <PintuPengurus />
       </section>
       <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-9">
         <section aria-labelledby="cara-masuk" className="flex flex-col gap-3">
-          <h2 id="cara-masuk" className="judul text-[27px] leading-tight">
+          <h2 id="cara-masuk" className="judul text-[1.6875rem] leading-tight">
             Yang perlu diisi
           </h2>
           <dl className="flex flex-col">
@@ -159,7 +160,7 @@ function Pintu() {
           <p className="text-pretty">Kodenya dari Direktur. Setelah masuk, browser ini mengingatmu selama 30 hari.</p>
         </section>
         <section aria-labelledby="kegunaan" className="flex flex-col gap-3">
-          <h2 id="kegunaan" className="judul text-[27px] leading-tight">
+          <h2 id="kegunaan" className="judul text-[1.6875rem] leading-tight">
             Yang bisa dilakukan di dalam
           </h2>
           <ul className="flex flex-col gap-2.5">

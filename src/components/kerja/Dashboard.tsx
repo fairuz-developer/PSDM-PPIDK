@@ -99,7 +99,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
         {data ? (
           <>
             <ul className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
-              <Kotak nama="Anggota aktif" nilai={bidang.reduce((n, b) => n + (data.anggota[b.slug] ?? 0), 0)} ket="Yang sudah terdaftar" href={["bph", "anggota"].includes(sesi.peran) ? undefined : "/pengurus/anggota"} />
+              <Kotak nama="Anggota aktif" nilai={Object.values(data.anggota).reduce((n, x) => n + x, 0)} ket="Direktur, Kepala Bidang, Sekretaris, dan anggota" href="/struktur" />
               <Kotak nama="Tugas sedang dikerjakan" nilai={jumlah((t) => t.status === "dikerjakan" || t.status === "revisi")} ket="Termasuk yang direvisi" href="/pengurus/tugas" />
               <Kotak nama="Tugas belum selesai" nilai={jumlah((t) => t.status !== "selesai")} ket={telat ? `${telat} lewat tenggat` : "Tidak ada yang lewat tenggat"} bahaya={telat > 0} href="/pengurus/tugas" />
               <Kotak nama="Proker selesai" nilai={pantauan.filter((p) => p.status === "selesai").length} ket={`dari ${pantauan.length} proker`} href="/pengurus/proker" />
@@ -115,7 +115,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
         )}
       </Bagian>
       {agenda}
-      <div className="flex flex-col gap-6 min-[1080px]:mx-auto min-[1080px]:w-[min(100%-2*var(--spacing-tepi),1440px)] min-[1080px]:flex-row min-[1080px]:*:*:w-full">
+      <div className="flex flex-col gap-6 min-[1080px]:mx-auto min-[1080px]:w-[min(100%-2*var(--spacing-tepi),90rem)] min-[1080px]:flex-row min-[1080px]:*:*:w-full">
         <div className="flex min-w-0 flex-[3] flex-col gap-6">
           <Bagian
             judul="Tugas berjalan"
@@ -182,7 +182,7 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
                 .filter((k) => !(sesi.peran === "kepala" && k.asal === sesi.asal))
                 .map((k) => (
                   <li key={k.asal} style={gayaBidang(semuaAsal.find((b) => b.slug === k.asal)!)} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-kartu border border-garis border-l-[5px] border-l-aksen bg-kertas px-4 py-3">
-                    <span className="min-w-0 flex-[1_1_170px] text-base leading-snug">
+                    <span className="min-w-0 flex-[1_1_130px] sm:flex-[1_1_170px] text-base leading-snug">
                       <span className="block font-bold">{k.nama}</span>
                       <span className="block text-redup">{k.bidang}</span>
                     </span>
@@ -216,7 +216,7 @@ function Salam() {
         {tulisTanggal(hariIni, true)}, pukul{" "}
         <span className="tabular-nums">{new Date(sekarang).toLocaleTimeString("id-ID", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span> di Kairo
       </p>
-      <button type="button" onClick={() => keluar(sesi)} className={`${TOMBOL_BIASA} mt-4`}>
+      <button type="button" onClick={() => keluar(sesi)} className={`${TOMBOL_BIASA} mt-2.5 [--tebal:4px] sm:mt-4 sm:[--tebal:5px]`}>
         Keluar
       </button>
     </Panggung>
@@ -227,13 +227,13 @@ function Kotak({ nama, nilai, ket, bahaya = false, href }: { nama: string; nilai
   const isi = (
     <>
       <span className="font-semibold">{nama}</span>
-      <span className="judul text-[clamp(36px,3.4vw,44px)] leading-none">
+      <span className="judul text-[1.75rem] sm:text-[clamp(2.25rem,3.4vw,2.75rem)] leading-none">
         <Angka nilai={nilai} />
       </span>
       <span className={`text-base leading-snug ${bahaya ? "font-bold text-[#8a171b]" : "text-redup"}`}>{ket}</span>
     </>
   );
-  const kelas = "flex w-full flex-col gap-2 rounded-kartu bg-kertas p-3.5 leading-snug sm:p-4";
+  const kelas = "flex w-full flex-col gap-1 rounded-kartu bg-kertas p-3 leading-snug sm:gap-2 sm:p-4";
   return (
     <li className="flex">
       {href ? (

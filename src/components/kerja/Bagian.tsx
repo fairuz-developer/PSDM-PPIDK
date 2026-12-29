@@ -13,10 +13,10 @@ export const TAUTAN = "inline-flex min-h-11 items-center gap-2 font-semibold und
 export function Bagian({ judul, ket, aksi, className = "", children }: { judul: string; ket?: ReactNode; aksi?: ReactNode; className?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={`gerak-[naik] panel flex flex-col gap-5 p-[clamp(16px,2.6vw,36px)] ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="min-w-0 flex-[1_1_260px]">
-          <h2 id={id} className="judul text-[clamp(24px,2.5vw,31px)] leading-tight">
+    <section aria-labelledby={id} className={`gerak-[naik] panel flex flex-col gap-3.5 p-3.5 sm:gap-5 sm:p-[clamp(1rem,2.6vw,2.25rem)] ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:gap-x-6 sm:gap-y-3">
+        <div className="min-w-0 flex-[1_1_130px] sm:flex-[1_1_260px]">
+          <h2 id={id} className="judul text-[1.375rem] sm:text-[clamp(1.5rem,2.5vw,1.9375rem)] leading-tight">
             {judul}
           </h2>
           {ket && <p className="mt-1 text-base text-pretty text-redup">{ket}</p>}
@@ -109,7 +109,7 @@ export function Lalu({ pada }: { pada: string }) {
 export function Cari({ nilai, onUbah, nama }: { nilai: string; onUbah: (teks: string) => void; nama: string }) {
   return (
     <label className="flex min-w-0 flex-[2_1_220px] flex-col gap-1">
-      <span className="text-[15px] font-semibold">{nama}</span>
+      <span className="text-[0.9375rem] font-semibold">{nama}</span>
       <input type="search" value={nilai} onChange={(e) => onUbah(e.target.value)} className={ISIAN} />
     </label>
   );
@@ -132,7 +132,7 @@ export function Saring<T extends string>({
 }) {
   return (
     <label className="flex min-w-0 flex-[1_1_132px] flex-col gap-1">
-      <span className="text-[15px] font-semibold">{nama}</span>
+      <span className="text-[0.9375rem] font-semibold">{nama}</span>
       <select value={nilai} onChange={(e) => onUbah(e.target.value as T | "")} className={ISIAN}>
         {semua && <option value="">{semua}</option>}
         {pilihan.map((p) => (
@@ -153,7 +153,7 @@ const NADA: Record<Nada, string> = {
   bahaya: "border-[#A81E22] bg-[#fbeceb] text-[#8a171b]",
 };
 export const Label = ({ nada = "biasa", children }: { nada?: Nada; children: ReactNode }) => (
-  <span className={`inline-flex flex-none items-center gap-1.5 rounded-tombol border px-2.5 py-0.5 text-[15px] leading-snug font-semibold ${NADA[nada]}`}>{children}</span>
+  <span className={`inline-flex flex-none items-center gap-1.5 rounded-tombol border px-2.5 py-0.5 text-[0.9375rem] leading-snug font-semibold ${NADA[nada]}`}>{children}</span>
 );
 
 /** Meminta kepastian sebelum menghapus. */

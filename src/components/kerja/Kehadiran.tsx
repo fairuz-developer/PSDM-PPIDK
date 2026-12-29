@@ -14,7 +14,7 @@ import { Label, Teks } from "./Bagian";
 import type { Orang } from "./FormModul";
 import { Centang } from "./Pengumuman";
 
-const JUDUL = "text-[19px] font-bold";
+const JUDUL = "text-[1.1875rem] font-bold";
 
 /** Daftar peserta rapat atau kegiatan, dengan presensi dan nilainya. */
 export function Kehadiran({ d, hadir, urus, orang, peserta, onSelesai }: { d: Data; hadir: Hadir[]; urus: boolean; orang: Orang[]; peserta: Data[]; onSelesai: () => void }) {

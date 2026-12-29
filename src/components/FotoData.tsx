@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { panggil } from "@/lib/jadwal";
+import type { Orang } from "@/lib/tipe";
+import { Foto } from "./Foto";
 
 /** Foto anggota dari database, atau huruf awal namanya. */
 export function FotoData({ isi, nama, ukuran, className }: { isi?: string | null; nama: string; ukuran: string; className: string }) {
@@ -29,4 +31,10 @@ export function FotoPublik({ id, versi, ...sisa }: { id: string; versi: number |
     };
   }, [id, versi]);
   return <FotoData isi={versi ? isi : null} {...sisa} />;
+}
+
+/** Foto seorang pengurus, dari database kalau ada, dari berkas di folder public, atau penggantinya. */
+export function FotoOrang({ orang, kecil = false, ...sisa }: { orang: Orang; ukuran: string; className: string; kecil?: boolean }) {
+  if (orang.data && (orang.versi || kecil)) return <FotoPublik id={orang.data} versi={orang.versi ?? null} nama={orang.nama} {...sisa} />;
+  return <Foto orang={orang} kecil={kecil} {...sisa} />;
 }

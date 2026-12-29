@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { BarisJadwal } from "./jadwal";
 import type { Proker } from "./tipe";
 import type { Sesi } from "./useSesi";
 
@@ -16,6 +17,9 @@ export type Latar = {
   kepala: Kepala[];
   /** Semua proker, sudah digabung dengan jadwal dari kalender. */
   proker: Proker[];
+  /** Memakai hasil simpan langsung, tanpa menunggu kalender diambil lagi. */
+  taruhJadwal: (baris: BarisJadwal) => void;
+  buangJadwal: (id: string) => void;
   hariIni: string;
 };
 

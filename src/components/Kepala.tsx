@@ -15,10 +15,10 @@ export function Kepala() {
         </svg>
       </div>
       <div className="gerak-[tarik] logam absolute inset-x-0 bottom-0 h-[3px] origin-left [--lama:1.4s]" aria-hidden="true" />
-      <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[76px] md:gap-x-6 min-[1440px]:pr-[max(136px,var(--spacing-pinggir))]">
-        <Link href="/" className="flex min-w-0 items-center gap-3 self-start md:min-h-[73px] md:gap-4">
-          <span className="gerak-[jatuh] grid h-[70px] w-[64px] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[112px] md:w-[96px] md:border-b-[7px]">
-            <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[52px] object-contain md:size-[80px]" />
+      <div className="relative flex items-center gap-x-4 px-pinggir pb-[3px] md:min-h-[4.75rem] md:gap-x-6 min-[1440px]:pr-[max(8.5rem,var(--spacing-pinggir))]">
+        <Link href="/" className="flex min-w-0 items-center gap-3 self-start md:min-h-[4.5625rem] md:gap-4">
+          <span className="gerak-[jatuh] grid h-[3.75rem] w-[3.5rem] sm:h-[4.375rem] sm:w-[4rem] flex-none place-items-center self-start border-b-[5px] border-perunggu bg-lembut shadow-[0_6px_16px_rgb(30_20_10/0.4)] md:-mb-10 md:h-[7rem] md:w-[6rem] md:border-b-[7px]">
+            <Image src={situs.logo} alt="" width={76} height={76} loading="eager" className="size-[2.75rem] object-contain sm:size-[3.25rem] md:size-[5rem]" />
           </span>
           <span className="flex flex-col leading-tight min-[1240px]:whitespace-nowrap">
             <span className="judul text-lg max-[380px]:text-base">{situs.namaPendek}</span>
@@ -37,6 +37,8 @@ export function Kepala() {
             { nama: "Dokumentasi", href: "/dokumentasi", awalan: "/dokumentasi" },
             { nama: "Tentang", href: "/tentang", awalan: "/tentang" },
             ...LAYANAN.filter((l) => l.href !== "/kegiatan").map((l) => ({ nama: l.nama, href: l.href, awalan: l.href, sempit: true })),
+            { nama: "Cara pakai", href: "/panduan", awalan: "/panduan", sempit: true },
+            { nama: "Unduh aplikasi", href: "/unduh", awalan: "/unduh", sempit: true },
           ]}
         />
       </div>

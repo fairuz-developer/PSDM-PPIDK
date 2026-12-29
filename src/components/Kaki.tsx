@@ -9,29 +9,29 @@ export function Kaki() {
   const akun = instagram.replace(/^@/, "");
   return (
     <footer className="di-gelap relative mt-auto overflow-hidden bg-utama-tua text-kertas">
-      <svg aria-hidden="true" viewBox="0 0 230 200" preserveAspectRatio="xMinYMid slice" className="absolute inset-y-0 left-0 h-full w-[230px] stroke-emas max-md:hidden">
+      <svg aria-hidden="true" viewBox="0 0 230 200" preserveAspectRatio="xMinYMid slice" className="absolute inset-y-0 left-0 h-full w-[14.375rem] stroke-emas max-md:hidden">
         <path d="M-10 -40H70L210 100L70 240H-10Z" className="fill-utama" strokeWidth="2.5" />
         <path d="M-10 -40H34L174 100L34 240H-10Z" className="fill-perunggu" strokeWidth="2.5" />
       </svg>
       <div className="logam absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
-      <div className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7 px-pinggir py-11 md:pl-[max(250px,var(--spacing-pinggir))]">
+      <div className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-4 px-pinggir py-7 sm:gap-y-7 sm:py-11 md:pl-[max(15.625rem,var(--spacing-pinggir))]">
         <Image
           src={situs.logo}
           alt=""
           width={104}
           height={104}
-          className="size-[104px] object-contain md:absolute md:top-1/2 md:left-[34px] md:-translate-y-1/2"
+          className="size-[6.5rem] object-contain max-sm:hidden md:absolute md:top-1/2 md:left-[34px] md:-translate-y-1/2"
         />
         <div className="flex max-w-[560px] flex-[1_1_340px] flex-col gap-2">
-          <p className="judul text-[22px] leading-snug">{situs.nama}</p>
+          <p className="judul text-lg leading-snug sm:text-[1.375rem]">{situs.nama}</p>
           <p className="text-base text-kertas/80">
             {situs.organisasiLengkap}, periode {situs.periode}.
           </p>
         </div>
-        <nav aria-label="Layanan" className="flex flex-col text-base text-kertas/80">
-          <p className="font-semibold text-kertas">Untuk pelajar</p>
+        <nav aria-label="Halaman lain" className="flex flex-col text-base text-kertas/80">
+          <p className="font-semibold text-kertas">Halaman lain</p>
           <ul className="grid grid-cols-2 gap-x-6">
-            {LAYANAN.map((l) => (
+            {[...LAYANAN, { nama: "Cara pakai", href: "/panduan" }, { nama: "Unduh aplikasi", href: "/unduh" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-11 items-center underline underline-offset-4">
                   {l.nama}

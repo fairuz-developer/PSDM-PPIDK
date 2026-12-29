@@ -106,7 +106,7 @@ export function FormModul({ m, lama, data, orang, onSelesai, onTutup }: { m: Mod
         <div className="grid gap-5 sm:grid-cols-2">
           {m.isian.map((i) => (
             <div key={i.kolom} className={["paragraf", "baris", "terlibat", "centang", "tautan"].includes(i.macam) || i.bagian ? "flex flex-col gap-5 sm:col-span-2" : "flex flex-col"}>
-              {i.bagian && <h3 className="border-t border-garis pt-5 text-[19px] font-bold">{i.bagian}</h3>}
+              {i.bagian && <h3 className="border-t border-garis pt-5 text-[1.1875rem] font-bold">{i.bagian}</h3>}
               <SatuIsian
                 i={i}
                 nilai={isi[i.kolom]}
@@ -154,7 +154,7 @@ export function FormModul({ m, lama, data, orang, onSelesai, onTutup }: { m: Mod
 const BesertaBantuan = ({ bantuan, children }: { bantuan?: string; children: React.ReactNode }) => (
   <div className="flex flex-col">
     {children}
-    {bantuan && <span className="pl-9 text-[15px] leading-snug text-redup">{bantuan}</span>}
+    {bantuan && <span className="pl-9 text-[0.9375rem] leading-snug text-redup">{bantuan}</span>}
   </div>
 );
 
@@ -167,7 +167,7 @@ function Beberapa({ nama, bidang, nilai, onUbah, bantuan }: { nama: string; bida
           {namaBidang(b)}
         </Centang>
       ))}
-      {bantuan && <span className="text-[15px] leading-snug text-redup">{bantuan}</span>}
+      {bantuan && <span className="text-[0.9375rem] leading-snug text-redup">{bantuan}</span>}
     </fieldset>
   );
 }

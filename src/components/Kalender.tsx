@@ -104,10 +104,10 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
   }
 
   return (
-    <div className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(14px,2vw,28px)] [--tunda:260ms]">
+    <div className="gerak-[naik] panel flex flex-col gap-5 p-[clamp(0.875rem,2vw,1.75rem)] [--tunda:260ms]">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div className="flex items-center gap-x-5 max-sm:w-full max-sm:justify-between">
-          <h2 aria-live="polite" className="judul sm:min-w-[8.4em] text-[clamp(26px,2.4vw,32px)] leading-tight">
+          <h2 aria-live="polite" className="judul sm:min-w-[8.4em] text-[clamp(1.625rem,2.4vw,2rem)] leading-tight">
             {tampilan === "bulan" ? namaBulan(bulan) : "Semua jadwal"}
           </h2>
           {tampilan === "bulan" && (
@@ -122,7 +122,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
             <button
               type="button"
               onClick={() => pindahBulan(bulanDari(hariIni))}
-              className="pejal-garis min-h-[52px] rounded-tombol bg-kertas px-4 text-base font-semibold [--tebal:4px]"
+              className="pejal-garis min-h-[3.25rem] rounded-tombol bg-kertas px-4 text-base font-semibold [--tebal:4px]"
             >
               Hari ini
             </button>
@@ -134,7 +134,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
                 type="button"
                 aria-pressed={tampilan === t}
                 onClick={() => setTampilan(t)}
-                className={`min-h-11 flex-1 rounded-[7px] px-[18px] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas shadow-[inset_0_1px_0_#fff,0_2px_0_var(--color-garis),0_4px_8px_rgb(56_38_14/0.2)]" : "hover:bg-kertas/50"}`}
+                className={`min-h-11 flex-1 rounded-[7px] px-[1.125rem] text-base font-semibold capitalize ${tampilan === t ? "bg-kertas shadow-[inset_0_1px_0_#fff,0_2px_0_var(--color-garis),0_4px_8px_rgb(56_38_14/0.2)]" : "hover:bg-kertas/50"}`}
               >
                 {t}
               </button>
@@ -143,7 +143,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
           <button
             type="button"
             onClick={() => bukaFormulir({})}
-            className="flex min-h-[52px] items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas"
+            className="flex min-h-[3.25rem] items-center justify-center gap-2.5 pejal-hitam rounded-tombol bg-utama px-5 max-sm:w-full font-semibold text-kertas"
           >
             <Ikon nama="simpan" />
             Tambah jadwal
@@ -226,7 +226,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
 
       {!!tanpaTanggal.length && (
         <section aria-labelledby="menyusul" className="flex flex-col gap-2.5 border-t border-garis-muda pt-5">
-          <h3 id="menyusul" className="judul text-[22px] leading-tight">
+          <h3 id="menyusul" className="judul text-[1.375rem] leading-tight">
             Belum ada tanggalnya
           </h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-3">
@@ -240,7 +240,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
               >
                 <KotakTanggal />
                 <span className="min-w-0">
-                  <span className="block text-[17px] font-bold">{p.nama}</span>
+                  <span className="block text-[1.0625rem] font-bold">{p.nama}</span>
                   <span className="block font-semibold text-aksen-tua">{p.bidang.namaPendek ?? p.bidang.nama}</span>
                 </span>
               </button>
@@ -322,7 +322,7 @@ function KotakBulan({
 }) {
   return (
     <div className="overflow-hidden rounded-kartu border border-garis">
-      <div aria-hidden="true" className="grid grid-cols-7 bg-lembut text-center text-[15px] font-semibold text-redup">
+      <div aria-hidden="true" className="grid grid-cols-7 bg-lembut text-center text-[0.9375rem] font-semibold text-redup">
         {HARI_PENDEK.map((h) => (
           <span key={h} className="py-2.5">
             {h}
@@ -334,7 +334,7 @@ function KotakBulan({
           <div
             key={m.hari[0].tanggal}
             style={{ "--jalur": Math.max(3, m.jumlahJalur), "--pekan": i } as CSSProperties}
-            className="grid min-h-16 grid-cols-7 grid-rows-[34px_repeat(var(--jalur),minmax(4px,auto))_1fr] gap-y-[3px] border-t border-garis md:min-h-[124px] md:grid-rows-[40px_repeat(var(--jalur),minmax(4px,auto))_1fr]"
+            className="grid min-h-16 grid-cols-7 grid-rows-[34px_repeat(var(--jalur),minmax(4px,auto))_1fr] gap-y-[3px] border-t border-garis md:min-h-[7.75rem] md:grid-rows-[40px_repeat(var(--jalur),minmax(4px,auto))_1fr]"
           >
             {m.hari.map((h, i) => (
               <div
@@ -344,7 +344,7 @@ function KotakBulan({
               >
                 <span
                   aria-current={h.tanggal === hariIni ? "date" : undefined}
-                  className={`grid size-7 place-items-center rounded-tombol text-[15px] font-semibold ${h.tanggal === hariIni ? "bg-utama text-kertas" : ""}`}
+                  className={`grid size-7 place-items-center rounded-tombol text-[0.9375rem] font-semibold ${h.tanggal === hariIni ? "bg-utama text-kertas" : ""}`}
                 >
                   {angkaHari(h.tanggal)}
                 </span>
@@ -373,7 +373,7 @@ function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolea
         // Tergambar dari kiri atas ke kanan bawah. Saat halaman baru dibuka, menunggu panelnya naik dulu.
         awal ? "[--mulai:650ms]" : "[--mulai:120ms]",
         "[--tunda:calc(var(--mulai)+var(--pekan)*70ms+var(--kolom)*35ms)]",
-        "z-[1] min-h-2 [--tebal:2px] md:pejal-aksen-tua text-left text-sm leading-tight font-semibold md:min-h-[30px] md:px-2 md:py-[5px]",
+        "z-[1] min-h-2 [--tebal:2px] md:pejal-aksen-tua text-left text-sm leading-tight font-semibold md:min-h-[1.875rem] md:px-2 md:py-[5px]",
         proker.status === "selesai" ? "bg-aksen-muda text-aksen-tua" : "bg-aksen text-kertas",
         b.mulaiDiSini ? "ml-1 rounded-l-md" : "",
         b.selesaiDiSini ? "mr-1 rounded-r-md" : "",
@@ -390,7 +390,7 @@ function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolea
 function Agenda({ judul, acara, onBuka }: { judul: string; acara: Acara[]; onBuka: (a: Acara) => void }) {
   return (
     <section className="flex flex-col gap-2.5">
-      <h3 className="judul text-[22px] leading-tight">{judul}</h3>
+      <h3 className="judul text-[1.375rem] leading-tight">{judul}</h3>
       {acara.map((a, i) => (
         <button
           key={a.kunci}
@@ -402,7 +402,7 @@ function Agenda({ judul, acara, onBuka }: { judul: string; acara: Acara[]; onBuk
           <KotakTanggal tanggal={a.mulai} />
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-1">
             <span className="min-w-0 flex-[1_1_260px]">
-              <span className="block text-[17px] font-bold">{a.proker.nama}</span>
+              <span className="block text-[1.0625rem] font-bold">{a.proker.nama}</span>
               <span className="block font-semibold text-aksen-tua">
                 {a.proker.bidang.namaPendek ?? a.proker.bidang.nama}
                 {a.proker.jenis && `, ${a.proker.jenis.nama.toLowerCase()}`}
