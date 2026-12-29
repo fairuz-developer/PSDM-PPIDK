@@ -13,6 +13,7 @@ import { TautanPengurus } from "@/components/TautanPengurus";
 import { TombolWa } from "@/components/TombolWa";
 import { jadwalServer } from "@/lib/jadwal";
 import { kepalaBidang, semuaBidang, semuaProker, situs } from "@/lib/konten";
+import { LAYANAN } from "@/lib/layanan";
 import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
 
@@ -109,6 +110,30 @@ export default async function Beranda() {
               </Muncul>
             );
           })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="layanan" className="flex flex-col gap-6 px-pinggir pb-[clamp(48px,6vw,80px)]">
+        <Muncul>
+          <h2 id="layanan" className="judul text-[clamp(28px,3vw,38px)] leading-tight">
+            Untuk pelajar
+          </h2>
+          <p className="mt-1.5 text-redup">Bisa dipakai siapa saja, tanpa masuk.</p>
+        </Muncul>
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-[clamp(14px,1.6vw,22px)]">
+          {LAYANAN.map((l) => (
+            <Muncul sebagai="li" key={l.href} className="flex">
+              <Link href={l.href} className="group pejal-garis flex w-full items-start gap-4 rounded-kartu bg-panel p-5">
+                <span className="grid size-12 flex-none place-items-center rounded-tombol bg-utama text-emas-muda">
+                  <Ikon nama={l.ikon} ukuran={26} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="judul block text-[21px] leading-snug">{l.ajakan}</span>
+                  <span className="mt-1 block text-base text-pretty text-redup">{l.ket}</span>
+                </span>
+              </Link>
+            </Muncul>
+          ))}
         </ul>
       </section>
 

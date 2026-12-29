@@ -34,7 +34,8 @@ export function FormJadwal({
   const [jamMulai, jamSelesai] = lama?.jam?.split("-") ?? [];
   const [isi, setIsi] = useState({
     nama: lama?.nama ?? "",
-    asal: lama?.bidang.slug ?? sesi?.asal ?? "",
+    // Administrator tidak punya asal di kalender, jadi memilih sendiri.
+    asal: lama?.bidang.slug ?? semuaAsal.find((a) => a.slug === sesi?.asal)?.slug ?? "",
     jenis: lama?.jenis?.id ?? "",
     tanggal_mulai: lama?.tanggalMulai ?? tanggal,
     tanggal_selesai: lama?.tanggalSelesai ?? tanggal,

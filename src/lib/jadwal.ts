@@ -55,11 +55,47 @@ export const jadwalServer = () => ambilServer(ambilJadwal({ next: { revalidate: 
 /** Anggota yang dicentang untuk tampil umum di Ruang Pengurus. */
 export const anggotaServer = () =>
   ambilServer<AnggotaPublik>(
-    fetch(`${ALAMAT}/rest/v1/rpc/anggota_publik`, { headers: { apikey: KUNCI }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 } }).then((jawaban) => {
-      if (!jawaban.ok) throw new Error(`Anggota tidak bisa diambil (${jawaban.status}).`);
-      return jawaban.json();
-    }),
+    ambilPublik("anggota_publik"),
   );
+
+const ambilPublik = (fungsi: string) =>
+  fetch(`${ALAMAT}/rest/v1/rpc/${fungsi}`, { headers: { apikey: KUNCI }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 } }).then((jawaban) => {
+    if (!jawaban.ok) throw new Error(`${fungsi} tidak bisa diambil (${jawaban.status}).`);
+    return jawaban.json();
+  });
+
+/** Kegiatan yang pendaftaran atau surveinya sedang dibuka. */
+export type KegiatanPublik = {
+  id: string;
+  judul: string;
+  bidang: string | null;
+  tanggal: string | null;
+  selesai: string | null;
+  status: string;
+  jam: string | null;
+  jam_selesai: string | null;
+  tempat: string | null;
+  uraian: string | null;
+  pemateri: string | null;
+  /** Kosong kalau pesertanya tidak dibatasi. */
+  sisa: number | null;
+  daftar: boolean;
+  survei: boolean;
+};
+export const kegiatanServer = () => ambilServer<KegiatanPublik>(ambilPublik("kegiatan_publik"));
+
+export type PeluangPublik = {
+  id: string;
+  judul: string;
+  tenggat: string | null;
+  kategori: string | null;
+  penyelenggara: string | null;
+  lokasi: string | null;
+  uraian: string | null;
+  syarat: string | null;
+  tautan: string | null;
+};
+export const peluangServer = () => ambilServer<PeluangPublik>(ambilPublik("peluang_publik"));
 
 /** Proker dari berkas, dengan perubahan dan jadwal tambahan dari kalender. */
 export function gabungJadwal(berkas: Proker[], baris: BarisJadwal[]): Proker[] {
@@ -104,6 +140,7 @@ const PESAN = {
   "nama-salah": "Tulis namamu, 2 sampai 80 huruf.",
   "kode-lemah": "Kodenya belum bisa dipakai. Tulis 3 sampai 60 karakter dengan huruf. Nomor saja tidak bisa.",
   "kode-direktur-lemah": "Kode Direktur membuka semua kode lain. Tulis minimal 8 karakter dengan huruf dan angka.",
+  "kode-admin-lemah": "Kode Administrator bisa membuka semua kode bidang. Tulis minimal 8 karakter dengan huruf.",
   "kode-sama": "Kode Direktur harus berbeda dari kode lainnya.",
   "terlalu-sering": "Terlalu banyak percobaan. Coba lagi nanti.",
   "sesi-habis": "Kamu perlu masuk lagi.",
@@ -112,23 +149,31 @@ const PESAN = {
   "isian-salah": "Ada isian yang tidak bisa disimpan. Cek lagi tanggal, jam, dan tautannya.",
   penuh: "Tempat penyimpanannya sudah penuh. Hapus dulu yang lama.",
   "tidak-boleh": "Bagian ini tidak bisa diubah dengan jabatanmu.",
-  "perlu-catatan": "Tulis dulu apa yang perlu direvisi.",
-  terkunci: "Laporan ini sudah diajukan, jadi isinya tidak bisa diubah.",
+  "perlu-catatan": "Tulis dulu alasannya di catatan.",
+  terkunci: "Isinya sudah terkunci, jadi tidak bisa diubah lagi.",
   "laporan-kosong": "Isi dulu kegiatan atau capaiannya, baru laporannya bisa diajukan.",
   "tautan-salah": "Tautannya harus lengkap, diawali https://.",
+  "berkas-salah": "Berkasnya harus PDF, Word, Excel, PowerPoint, teks, atau gambar, paling besar 4 MB.",
+  "perlu-tanggal": "Isi dulu tanggal kegiatannya, karena tanggal itu ditulis di sertifikat.",
+  "pendaftaran-tutup": "Pendaftarannya sudah ditutup.",
+  "kursi-habis": "Tempatnya sudah penuh.",
+  "kontak-salah": "Tulis nomor WhatsApp atau email yang bisa dihubungi.",
+  "sudah-daftar": "Nama dan kontak ini sudah terdaftar.",
+  "survei-tutup": "Surveinya sudah ditutup.",
+  "masukan-pendek": "Tulis masukannya sedikit lebih panjang, minimal 10 huruf.",
 };
 
 export type Galat = keyof typeof PESAN;
 export const tulisGalat = (galat: Galat) => PESAN[galat] ?? PESAN.gangguan;
 
 /** Memanggil satu fungsi di database. Hasilnya isi jawaban, atau { galat } kalau ditolak. */
-export async function panggil<T extends object>(fungsi: string, isi: object): Promise<(T & { galat?: undefined }) | { galat: Galat }> {
+export async function panggil<T extends object>(fungsi: string, isi: object, batas = 15000): Promise<(T & { galat?: undefined }) | { galat: Galat }> {
   try {
     const jawaban = await fetch(`${ALAMAT}/rest/v1/rpc/${fungsi}`, {
       method: "POST",
       headers: { apikey: KUNCI, "Content-Type": "application/json" },
       body: JSON.stringify(isi),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(batas),
     });
     return jawaban.ok ? await jawaban.json() : { galat: "gangguan" };
   } catch {

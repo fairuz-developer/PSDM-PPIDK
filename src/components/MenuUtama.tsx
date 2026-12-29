@@ -7,8 +7,8 @@ import { useKabar } from "@/lib/useKabar";
 import { useSesi } from "@/lib/useSesi";
 import { Ikon } from "./Ikon";
 
-/** Menu berjajar di layar lebar, dan tombol "Menu" yang membuka daftar di layar di bawah 1080px. */
-export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan: string }[] }) {
+/** Yang bertanda `sempit` hanya ada di daftar HP, karena di layar lebar sudah ada di kaki halaman dan beranda. Menu berjajar di layar lebar, dan tombol "Menu" yang membuka daftar di layar di bawah 1240px. */
+export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan: string; sempit?: boolean }[] }) {
   const alamat = usePathname();
   const sesi = useSesi();
   const { baru } = useKabar();
@@ -45,36 +45,36 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
         aria-expanded={buka}
         aria-controls="daftar-menu"
         onClick={() => setBuka(!buka)}
-        className="flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] border-emas px-3 text-base max-[380px]:px-2.5 font-semibold hover:bg-kertas/10 min-[1080px]:hidden"
+        className="flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] border-emas px-3 text-base max-[380px]:px-2.5 font-semibold hover:bg-kertas/10 min-[1240px]:hidden"
       >
         <Ikon nama={buka ? "tutup" : "menu"} />
         <span className="max-[380px]:sr-only">Menu</span>
       </button>
       <ul
         id="daftar-menu"
-        className={`${buka ? "gerak-[naik] [--lama:0.35s]" : "max-[1080px]:hidden"} flex gap-0.5 max-[1080px]:absolute max-[1080px]:top-[calc(100%+8px)] max-[1080px]:right-0 max-[1080px]:w-[240px] max-[1080px]:flex-col max-[1080px]:rounded-kartu max-[1080px]:border max-[1080px]:border-emas max-[1080px]:bg-utama max-[1080px]:p-2 max-[1080px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
+        className={`${buka ? "gerak-[naik] [--lama:0.35s]" : "max-[1240px]:hidden"} flex gap-0.5 max-[1240px]:absolute max-[1240px]:top-[calc(100%+8px)] max-[1240px]:right-0 max-[1240px]:w-[240px] max-[1240px]:flex-col max-[1240px]:rounded-kartu max-[1240px]:border max-[1240px]:border-emas max-[1240px]:bg-utama max-[1240px]:p-2 max-[1240px]:shadow-[0_14px_34px_rgb(30_20_10/0.45)]`}
       >
         {menu.map((m) => {
           const aktif = m.awalan === "/" ? alamat === "/" : alamat.startsWith(m.awalan);
           return (
-            <li key={m.awalan}>
+            <li key={m.awalan} className={m.sempit ? "min-[1240px]:hidden" : undefined}>
               <Link
                 href={m.href}
                 onClick={() => setBuka(false)}
                 aria-current={aktif ? (alamat === m.href ? "page" : "true") : undefined}
-                className={`flex min-h-11 items-center rounded-tombol px-[clamp(11px,1.3vw,18px)] text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+                className={`flex min-h-11 items-center rounded-tombol px-[clamp(8px,0.95vw,18px)] text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[17px] ${aktif ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
               >
                 {m.nama}
               </Link>
             </li>
           );
         })}
-        <li className="min-[1080px]:ml-2 max-[1080px]:mt-1.5 max-[1080px]:border-t max-[1080px]:border-emas/60 max-[1080px]:pt-1.5">
+        <li className="min-[1240px]:ml-2 max-[1240px]:mt-1.5 max-[1240px]:border-t max-[1240px]:border-emas/60 max-[1240px]:pt-1.5">
           <Link
             href="/pengurus"
             onClick={() => setBuka(false)}
             aria-current={diRuang ? (alamat === "/pengurus" ? "page" : "true") : undefined}
-            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1080px]:min-h-12 max-[1080px]:px-4 max-[1080px]:text-[17px] min-[1080px]:border-[1.5px] min-[1080px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+            className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-[clamp(15px,1.25vw,16px)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[17px] min-[1240px]:border-[1.5px] min-[1240px]:border-emas ${diRuang ? "bg-lembut text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
           >
             <Ikon nama="orang" />
             {sesi ? "Dashboard" : "Masuk"}

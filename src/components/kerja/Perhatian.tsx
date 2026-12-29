@@ -12,39 +12,29 @@ import { Label } from "./Bagian";
 
 type Butir = { kunci: string; ikon: string; judul: string; ket: string; href: string; bidang: string | null; tanda: string; mendesak?: boolean };
 
-/** Yang perlu ditindaklanjuti sekarang: persetujuan, laporan, tenggat, dan rapat tiga hari ke depan. */
+/** Yang perlu ditindaklanjuti sekarang: instruksi, persetujuan, kendala, tenggat, dan rapat tiga hari ke depan. */
 export function susunPerhatian(kabar: Kabar, sesi: Sesi, proker: Proker[], hariIni: string): Butir[] {
   const { menunggu, tenggat } = kabar;
   const direktur = sesi.peran === "direktur";
+  // Jumlah, ikon, judul, penjelasan, halaman, dan tanda.
+  const hitungan: [number, string, string, string, string, string][] = [
+    [menunggu.instruksi, "panah", "instruksi baru dari Direktur", "Baca, lalu tandai sudah diterima.", "/pengurus/instruksi", "Instruksi"],
+    [menunggu.pengajuan, "laporan", direktur ? "pengajuan menunggu keputusanmu" : "pengajuan perlu direvisi", direktur ? "Proposal atau program kerja baru." : "Baca catatan Direktur, lalu ajukan lagi.", "/pengurus/persetujuan", "Persetujuan"],
+    [menunggu.kendala, "lonceng", "kendala belum ditangani", "Dilaporkan Kepala Bidang.", "/pengurus/kendala?status=terbuka", "Kendala"],
+    [menunggu.masukan, "surat", "masukan anonim belum dibaca", "Dikirim lewat halaman Masukan.", "/pengurus/masukan?status=baru", "Masukan"],
+    [menunggu.laporan, "laporan", direktur ? "laporan menunggu diperiksa" : "laporan perlu direvisi", direktur ? "Setujui, atau tulis bagian yang perlu direvisi." : "Baca catatan Direktur, lalu ajukan lagi.", "/pengurus/laporan", "Laporan"],
+    [menunggu.tugas, "tugas", "tugas menunggu persetujuanmu", "Setujui, atau minta revisi.", "/pengurus/tugas?status=menunggu", "Persetujuan"],
+  ];
+  const rapat = (judul: string, tanggal: string, jam?: string | null, tempat?: string | null) => ({
+    ikon: "kalender",
+    judul,
+    ket: ["Rapat", jam && `${tulisJam(jam)} waktu Kairo`, tempat].filter(Boolean).join(", "),
+    tanda: tulisSisa(tanggal, hariIni),
+  });
   return [
-    ...(menunggu.laporan
-      ? [
-          {
-            kunci: "laporan",
-            ikon: "laporan",
-            judul: direktur ? `${menunggu.laporan} laporan menunggu diperiksa` : `${menunggu.laporan} laporan perlu direvisi`,
-            ket: direktur ? "Setujui, atau tulis bagian yang perlu direvisi." : "Baca catatan Direktur, lalu ajukan lagi.",
-            href: "/pengurus/laporan",
-            bidang: null,
-            tanda: "Laporan",
-            mendesak: true,
-          },
-        ]
-      : []),
-    ...(menunggu.tugas
-      ? [
-          {
-            kunci: "setuju",
-            ikon: "tugas",
-            judul: `${menunggu.tugas} tugas menunggu persetujuanmu`,
-            ket: "Setujui, atau minta revisi.",
-            href: "/pengurus/tugas?status=menunggu",
-            bidang: null,
-            tanda: "Persetujuan",
-            mendesak: true,
-          },
-        ]
-      : []),
+    ...hitungan
+      .filter(([n]) => n > 0)
+      .map(([n, ikon, judul, ket, href, tanda]) => ({ kunci: href, ikon, judul: `${n} ${judul}`, ket, href, bidang: null, tanda, mendesak: true })),
     ...tenggat.map((t) => ({
       kunci: t.id,
       ikon: "tugas",
@@ -57,15 +47,8 @@ export function susunPerhatian(kabar: Kabar, sesi: Sesi, proker: Proker[], hariI
     })),
     ...susunAcara(proker)
       .filter((a) => a.proker.jenis?.id === "rapat" && a.mulai >= hariIni && a.mulai <= tambahHari(hariIni, 3))
-      .map((a) => ({
-        kunci: a.kunci,
-        ikon: "kalender",
-        judul: a.proker.nama,
-        ket: ["Rapat", a.proker.jam && `${tulisJam(a.proker.jam)} waktu Kairo`, a.proker.tempat].filter(Boolean).join(", "),
-        href: "/kalender",
-        bidang: a.proker.bidang.slug,
-        tanda: tulisSisa(a.mulai, hariIni),
-      })),
+      .map((a) => ({ ...rapat(a.proker.nama, a.mulai, a.proker.jam, a.proker.tempat), kunci: a.kunci, href: "/kalender", bidang: a.proker.bidang.slug })),
+    ...kabar.rapat.map((r) => ({ ...rapat(r.judul, r.tanggal, r.jam, r.tempat), kunci: r.id, href: `/pengurus/rapat?buka=${r.id}`, bidang: r.bidang })),
   ];
 }
 

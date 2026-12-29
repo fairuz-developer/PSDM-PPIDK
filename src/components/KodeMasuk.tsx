@@ -10,12 +10,12 @@ import { pesanWa } from "@/lib/whatsapp";
 import { ISIAN, PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA, TombolSalin } from "./Formulir";
 import { TautanWa } from "./TombolWa";
 
-
-
-/** Khusus Direktur: melihat, mengirim, dan mengganti kode masuk. */
+/** Untuk Direktur dan Administrator: melihat, mengirim, dan mengganti kode masuk. */
 export function KodeMasuk({ sesi, kepala }: { sesi: Sesi; kepala: Kepala[] }) {
   const [kode, setKode] = useState<Record<string, string> | null>(null);
   const [galat, setGalat] = useState("");
+  // Kode Direktur dan Administrator hanya diatur Direktur.
+  const daftar = sesi.peran === "direktur" ? [...semuaAsal.map((a) => a.slug), "admin"] : semuaAsal.map((a) => a.slug).filter((a) => a !== "direktur");
 
   const gagalMemuat = useEffectEvent((g: Galat) => (g === "sesi-habis" ? aturSesi(null) : setGalat(tulisGalat(g))));
   useEffect(() => {
@@ -52,7 +52,7 @@ export function KodeMasuk({ sesi, kepala }: { sesi: Sesi; kepala: Kepala[] }) {
       <PesanGalat>{galat}</PesanGalat>
       {kode ? (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(330px,100%),1fr))] gap-5">
-          {semuaAsal.map(({ slug }) => (
+          {daftar.map((slug) => (
             <KartuKode key={slug} asal={slug} kode={kode[slug]} kepala={kepala.find((k) => k.asal === slug)} onGanti={(baru) => ganti(slug, baru)} />
           ))}
         </ul>
@@ -115,7 +115,7 @@ function KartuKode({ asal, kode, kepala, onGanti }: { asal: string; kode?: strin
             className={ISIAN}
           />
           <span className="text-[15px] leading-snug text-redup">
-            {direktur ? "Minimal 8 karakter dengan huruf dan angka." : "Minimal 3 karakter dan ada hurufnya."} Yang masuk dengan kode lama langsung keluar.
+            {direktur ? "Minimal 8 karakter dengan huruf dan angka." : asal === "admin" ? "Minimal 8 karakter dan ada hurufnya." : "Minimal 3 karakter dan ada hurufnya."} Yang masuk dengan kode lama langsung keluar.
           </span>
         </label>
         <span className="flex flex-wrap gap-2.5">
@@ -153,7 +153,7 @@ function KartuKode({ asal, kode, kepala, onGanti }: { asal: string; kode?: strin
     <li style={gayaBidang(tempat)} className="flex flex-col gap-3.5 rounded-kartu border border-garis border-t-[6px] border-t-aksen bg-kertas p-[clamp(16px,2vw,22px)]">
       <div>
         <h3 className="text-lg leading-snug font-bold text-aksen-tua">{tempat.nama}</h3>
-        <p className="text-base text-redup">{direktur ? "Hanya untukmu" : asal === "bph" ? "Masuk dengan nama dan kode" : "Untuk Kepala dan Sekretaris Bidang"}</p>
+        <p className="text-base text-redup">{direktur ? "Hanya untukmu" : asal === "bph" ? "Masuk dengan nama dan kode" : asal === "admin" ? "Mengurus akun, kode bidang, dan sistem" : "Untuk Kepala dan Sekretaris Bidang"}</p>
       </div>
       {kode ? (
         <div className="flex items-center gap-2.5">
@@ -179,9 +179,9 @@ function pesanKode(asal: string, kode: string, kepala?: Kepala) {
   return [
     `Halo Kak${bidang ? ` ${kepala.nama}` : ""}, ini cara masuk ke website Direktorat PSDM:`,
     `1. Buka ${location.origin}/pengurus`,
-    asal === "bph" ? "2. Pilih “Badan Pengurus Harian”, lalu tulis nama Kakak" : `2. Pilih “Kepala Bidang”, lalu “${cariAsal(asal).nama}”`,
+    asal === "bph" || asal === "admin" ? `2. Pilih “${cariAsal(asal).nama}”, lalu tulis nama Kakak` : `2. Pilih “Kepala Bidang”, lalu “${cariAsal(asal).nama}”`,
     `3. Tulis kode: ${kode}`,
     "",
-    asal === "bph" ? "Di sana Kakak bisa memantau tugas, proker, dan laporan ketiga bidang, dan mengubah kalender PSDM." : "Sekretaris Bidang memakai kode yang sama dan memilih “Sekretaris Bidang”. Anggota masuk tanpa kode.",
+    asal === "admin" ? "Di sana Kakak bisa mengurus kode masuk, melihat siapa yang sedang masuk, dan membaca catatan aktivitas." : asal === "bph" ? "Di sana Kakak bisa memantau tugas, proker, dan laporan ketiga bidang, dan mengubah kalender PSDM." : "Sekretaris Bidang memakai kode yang sama dan memilih “Sekretaris Bidang”. Anggota masuk tanpa kode.",
   ].join("\n");
 }

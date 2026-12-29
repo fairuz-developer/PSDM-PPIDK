@@ -13,6 +13,7 @@ const BANTUAN: Partial<Record<Peran, string>> = {
   direktur: "Kalau lupa, buat kode baru lewat Supabase. Caranya ada di README.",
   bph: "Kode dari Direktur PSDM.",
   kepala: "Kepala dan Sekretaris Bidang memakai kode yang sama. Kalau lupa, tanya Direktur.",
+  admin: "Kode dari Direktur. Administrator mengurus akun dan sistem, bukan tugas bidang.",
   sekretaris: "Sama dengan kode Kepala Bidangmu. Kalau lupa, tanya Direktur.",
 };
 
@@ -24,7 +25,7 @@ export function PintuPengurus({ onMasuk }: { onMasuk?: () => void }) {
   const peran = semuaPeran.find((p) => p.id === isi.peran);
 
   function ubah(baru: Partial<typeof isi>) {
-    setIsi({ ...isi, ...baru });
+    setIsi((lalu) => ({ ...lalu, ...baru }));
     setGalat("");
   }
 

@@ -72,17 +72,27 @@ Jadwal, kode, dan catatan perubahan disimpan di Supabase, bukan di repo ini. Ske
 
 ## Ruang Pengurus
 
-Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Yang terlihat mengikuti jabatan:
+Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Semua halaman ada di **Semua menu**, dan yang terlihat mengikuti jabatan:
 
 | Halaman | Direktur | Kepala dan Sekretaris Bidang | Anggota Bidang | BPH |
 |---|---|---|---|---|
-| **Dashboard** | Semua bidang | Bidangnya | Bidangnya | Semua bidang |
-| **Kabar** | Mengumumkan ke semua atau satu bidang | Mengumumkan ke bidangnya | Membaca | Membaca |
-| **Tugas** | Memberi tugas dan menyetujui | Membagi tugas ke anggota dan menyetujui | Mengirim progres tugas anggota | Melihat |
+| **Dashboard, Kabar** | Semua bidang | Bidangnya | Bidangnya | Semua bidang |
+| **Tugas** | Memberi tugas dan menyetujui | Membagi tugas dan menyetujui | Mengirim progres | Melihat |
 | **Proker** | Mengubah semua | Mengubah milik bidangnya | Melihat, tanpa kendala | Melihat |
 | **Laporan** | Memeriksa dan menyetujui | Menulis dan mengajukan | Tidak ada | Melihat yang disetujui |
-| **Anggota** | Semua bidang | Bidangnya | Tidak ada | Tidak ada |
-| **Kode masuk** | Ada | Tidak ada | Tidak ada | Tidak ada |
+| **Instruksi** | Memberi | Menerima dan melaporkan | Tidak ada | Melihat |
+| **Persetujuan** | Menyetujui, minta revisi, menolak | Mengajukan | Tidak ada | Melihat yang disetujui |
+| **Kendala** | Menanggapi | Melaporkan | Tidak ada | Melihat |
+| **Keputusan** | Mencatat | Melihat | Melihat yang dibagikan | Melihat |
+| **Rapat, Arsip dokumen, SOP, Lintas bidang, Kegiatan** | Semua | Mengelola milik bidangnya | Melihat yang dibagikan | Melihat |
+| **Keuangan** | Anggaran dan pemeriksaan | Mencatat milik bidangnya | Tidak ada | Melihat |
+| **Kinerja dan analitik** | Semua bidang | Bidangnya | Tidak ada | Semua bidang |
+| **Anggota, Regenerasi** | Semua bidang | Bidangnya | Tidak ada | Tidak ada |
+| **Modul khusus bidang** | Semua | Milik bidangnya | Hanya tahap kaderisasi, serta komunitas dan peluang yang dibagikan | Sebagian |
+| **Masukan anonim** | Ada | Tidak ada | Tidak ada | Tidak ada |
+| **Kode masuk, Sistem** | Ada | Tidak ada | Tidak ada | Tidak ada |
+
+**Administrator** hanya mengurus akun dan sistem: kode masuk bidang dan BPH, daftar yang sedang masuk, dan catatan aktivitas. Administrator tidak bisa membuka laporan, keuangan, atau data anggota. Perannya baru bisa dipakai setelah Direktur membuat kodenya di halaman **Kode masuk**.
 
 Alur tugas: Belum dimulai, Sedang dikerjakan, Menunggu persetujuan, lalu Revisi atau Selesai. Hanya pemberi tugas yang bisa menetapkan Revisi dan Selesai.
 
@@ -90,8 +100,21 @@ Alur tugas: Belum dimulai, Sedang dikerjakan, Menunggu persetujuan, lalu Revisi 
 - **Anggota yang didaftarkan** baru tampil di halaman Struktur dan halaman bidang kalau "Tampilkan nama" dicentang. Yang tampil hanya nama, jabatan, asal PPI, dan foto. Minta izin orangnya dulu.
 - **Nama saat masuk** sebaiknya sama dengan nama di Database anggota, supaya tugasnya dikenali.
 - **Proker** dari `proker.json` otomatis ada di halaman Proker. Progres, target, realisasi, dan kendalanya diisi di sana.
-- **Lampiran** berupa tautan, misalnya berkas di Google Drive.
-- **Laporan** bisa diunduh sebagai PDF.
+- **Yang dibagikan ke anggota** (lewat centang di formulir) harus dianggap terbuka untuk umum.
+- **Lampiran** bisa berupa tautan atau berkas. Batasnya 4 MB per berkas dan 200 MB untuk semuanya. Berkas yang lebih besar simpan di Google Drive, lalu tempel tautannya.
+- **Laporan, notulensi, dan sertifikat** bisa diunduh sebagai PDF.
+- **Isian setiap modul** diatur di `src/lib/modul.ts`, dan hak aksesnya di tabel `rahasia.jenis` di database.
+
+### Halaman untuk pelajar
+
+Empat halaman ini terbuka tanpa masuk. Isinya datang dari Ruang Pengurus:
+
+| Halaman | Isinya |
+|---|---|
+| `/kegiatan` | Pendaftaran kegiatan dan survei kepuasan, kalau keduanya dibuka di formulir kegiatan |
+| `/peluang` | Beasiswa, magang, dan lowongan yang dibagikan |
+| `/masukan` | Kritik dan saran tanpa nama. Hanya Direktur yang membacanya. |
+| `/sertifikat` | Memeriksa keaslian sertifikat lewat nomornya |
 
 ## Menambah proker
 

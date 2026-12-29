@@ -49,7 +49,7 @@ export type Bidang = {
 export type JenisAcara = { id: string; nama: string };
 
 /** Peran yang dipilih saat masuk. Daftarnya harus sama dengan yang diizinkan di supabase/migrations. */
-export type Peran = "direktur" | "bph" | "kepala" | "sekretaris" | "anggota";
+export type Peran = "direktur" | "bph" | "kepala" | "sekretaris" | "anggota" | "admin";
 
 export type Sesi = { tanggal: string; judul?: string };
 

@@ -32,6 +32,7 @@ import { ISIAN, Kolom, PesanGalat, TOMBOL_BIASA, TOMBOL_UTAMA } from "../Formuli
 import { Panggung } from "../Panggung";
 import { Bagian, Batang, Cari, Kosong, Label, Memuat, Saring, Teks, TombolHapus } from "./Bagian";
 import { Catatan } from "./Catatan";
+import { Lampiran } from "./Lampiran";
 import { Centang } from "./Pengumuman";
 
 type Orang = { id: string; nama: string; bidang: string; jabatan: string };
@@ -231,7 +232,7 @@ function DetailTugas({
   }
 
   const atur = aturTugas(sesi, t);
-  const ikut = sesi.peran !== "bph";
+  const ikut = sesi.peran !== "bph" && sesi.peran !== "admin";
   const kerjakan = ikut && (atur || t.status !== "selesai");
   const progres = geser ?? t.progres;
   const induk = t.induk ? cariInduk(t.induk) : undefined;
@@ -360,6 +361,7 @@ function DetailTugas({
         </section>
       )}
 
+      <Lampiran ke={{ tugas: id }} />
       <Catatan judul="Komentar dan riwayat" catatan={data.catatan} />
 
       <div className="flex flex-wrap items-center gap-2.5 border-t border-garis pt-5 empty:hidden">

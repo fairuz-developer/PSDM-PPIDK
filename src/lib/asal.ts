@@ -12,7 +12,9 @@ export const semuaAsal: Bidang[] = [
   ...dataBidang,
 ];
 
-export const cariAsal = (slug: string): Bidang => semuaAsal.find((a) => a.slug === slug) ?? pusat(slug, slug, dataSitus.warnaUtama);
+const admin = pusat("admin", "Administrator", dataSitus.warnaUtama);
+
+export const cariAsal = (slug: string): Bidang => [...semuaAsal, admin].find((a) => a.slug === slug) ?? pusat(slug, slug, dataSitus.warnaUtama);
 
 /** Benar untuk tiga bidang, salah untuk Direktur dan BPH. */
 export const adalahBidang = (asal: { slug: string }) => dataBidang.some((b) => b.slug === asal.slug);
@@ -33,11 +35,14 @@ export const semuaPeran: IsiPeran[] = [
   { id: "kepala", nama: "Kepala Bidang", bidang: true, kode: "Kode bidang" },
   { id: "sekretaris", nama: "Sekretaris Bidang", bidang: true, kode: "Kode bidang" },
   { id: "anggota", nama: "Anggota Bidang", bidang: true, isiNama: true },
+  { id: "admin", nama: "Administrator", isiNama: true, kode: "Kode Administrator" },
 ];
 
 /** Misalnya "Sekretaris Bidang Kaderisasi", atau "Direktur". */
 export function tulisPeran({ peran, asal }: { peran: Peran; asal: string }) {
-  const p = semuaPeran.find((x) => x.id === peran)!;
+  const p = semuaPeran.find((x) => x.id === peran);
+  // Masukan anonim tidak punya peran.
+  if (!p) return "Pengunjung website";
   return p.bidang ? `${p.nama} ${cariAsal(asal).nama}` : p.nama;
 }
 

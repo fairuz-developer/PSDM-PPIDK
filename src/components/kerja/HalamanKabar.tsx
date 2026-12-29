@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { BarisKabar, Pengumuman } from "@/lib/kerja";
+import { MODUL } from "@/lib/modul";
 import { tandaiDibaca, useKabar } from "@/lib/useKabar";
 import { useLatar } from "@/lib/useLatar";
 import { TOMBOL_BIASA, TOMBOL_UTAMA } from "../Formulir";
@@ -19,6 +20,7 @@ const BAGIAN: { id: BarisKabar["bagian"]; nama: string }[] = [
   { id: "jadwal", nama: "Jadwal kalender" },
   { id: "pengumuman", nama: "Pengumuman" },
   { id: "anggota", nama: "Anggota" },
+  ...Object.values(MODUL).map(({ id, nama }) => ({ id, nama })),
 ];
 const SEMULA = 15;
 
@@ -47,7 +49,7 @@ export function HalamanKabar() {
       <Panggung judul="Kabar dan pengingat" ikon="lonceng" ringkas>
         Diperbarui sendiri selama halaman ini terbuka.
       </Panggung>
-      <Bagian judul="Perlu perhatian" ket="Persetujuan, tugas yang tenggatnya tiga hari lagi atau sudah lewat, dan rapat terdekat.">
+      <Bagian judul="Perlu perhatian" ket="Persetujuan, instruksi, tugas yang tenggatnya tiga hari lagi atau sudah lewat, dan rapat terdekat.">
         {!kabar && <Memuat />}
         {kabar && !perhatian.length && <Kosong>Tidak ada yang mendesak.</Kosong>}
         <DaftarPerhatian butir={perhatian} />
@@ -55,8 +57,7 @@ export function HalamanKabar() {
       <Bagian
         judul="Pengumuman resmi"
         aksi={
-          sesi.peran !== "bph" &&
-          sesi.peran !== "anggota" && (
+          ["direktur", "kepala", "sekretaris"].includes(sesi.peran) && (
             <button type="button" onClick={() => setForm({})} className={TOMBOL_UTAMA}>
               Tulis pengumuman
             </button>

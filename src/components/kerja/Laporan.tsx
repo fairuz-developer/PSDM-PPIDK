@@ -30,6 +30,7 @@ import { Ikon } from "../Ikon";
 import { Panggung } from "../Panggung";
 import { Bagian, Cari, Kosong, Label, Lalu, Memuat, Saring, TautanLuar, Teks, TombolHapus } from "./Bagian";
 import { Catatan } from "./Catatan";
+import { Lampiran } from "./Lampiran";
 import { Rincian } from "./Tugas";
 
 const LabelLaporan = ({ status }: { status: StatusLaporan }) => (
@@ -205,6 +206,7 @@ function DetailLaporan({ id, onUbah, onTutup }: { id: string; onUbah: (l: Lapora
         </section>
       )}
       <PesanGalat>{galatKirim}</PesanGalat>
+      <Lampiran ke={{ laporan: id }} />
       <Catatan judul="Riwayat laporan" catatan={data.catatan} />
       <div className="flex flex-wrap items-center gap-2.5 border-t border-garis pt-5 empty:hidden">
         {milikku && (l.status === "draf" || l.status === "revisi") && (

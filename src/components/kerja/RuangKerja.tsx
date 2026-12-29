@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import type { BarisJadwal } from "@/lib/jadwal";
+import { bolehMenu, SEMUA_MENU } from "@/lib/menuKerja";
 import type { Proker } from "@/lib/tipe";
+import { gayaBidang } from "@/lib/tampilan";
 import { useHariIni } from "@/lib/useHariIni";
 import { useJadwal } from "@/lib/useJadwal";
 import { useKabar } from "@/lib/useKabar";
@@ -14,30 +16,20 @@ import { Ikon } from "../Ikon";
 import { PintuPengurus } from "../PintuPengurus";
 import { Panggung } from "../Panggung";
 
-type Menu = { nama: string; href: string; ikon: string; boleh?: (sesi: Sesi) => boolean };
-
-const MENU: Menu[] = [
-  { nama: "Dashboard", href: "/pengurus", ikon: "papan" },
-  { nama: "Kabar", href: "/pengurus/kabar", ikon: "lonceng" },
-  { nama: "Tugas", href: "/pengurus/tugas", ikon: "tugas" },
-  { nama: "Proker", href: "/pengurus/proker", ikon: "panji" },
-  { nama: "Laporan", href: "/pengurus/laporan", ikon: "laporan", boleh: (s) => s.peran !== "anggota" },
-  { nama: "Anggota", href: "/pengurus/anggota", ikon: "orang", boleh: (s) => s.peran !== "anggota" && s.peran !== "bph" },
-  { nama: "Kode masuk", href: "/pengurus/kode", ikon: "kunci", boleh: (s) => s.peran === "direktur" },
-];
-
 const CARA = [
   ["Direktur", "Kode Direktur"],
   ["Badan Pengurus Harian", "Nama dan kode BPH"],
   ["Kepala Bidang", "Bidang dan kode bidang"],
   ["Sekretaris Bidang", "Bidang dan kode bidang, sama dengan Kepala Bidang"],
   ["Anggota Bidang", "Bidang dan nama, tanpa kode"],
+  ["Administrator", "Nama dan kode Administrator"],
 ];
 
 const KEGUNAAN = [
-  "Direktur memberi tugas, memeriksa laporan, dan memantau ketiga bidang.",
-  "Kepala dan Sekretaris Bidang mengatur anggota, tugas, proker, dan laporan bidangnya.",
+  "Direktur memberi instruksi dan tugas, menyetujui pengajuan, dan memantau ketiga bidang.",
+  "Kepala dan Sekretaris Bidang mengatur anggota, tugas, proker, rapat, dan laporan bidangnya.",
   "Anggota melihat tugasnya dan mengirim progres.",
+  "Administrator mengurus kode masuk dan sistem.",
   "Semua orang bisa mengatur jadwal di kalender dan membaca pengumuman.",
 ];
 
@@ -72,8 +64,8 @@ export function RuangKerja({
   }
   const namaku = sesi.peran === "direktur" ? namaDirektur : (sesi.nama ?? (sesi.peran === "kepala" ? kepala.find((k) => k.asal === sesi.asal)?.nama : undefined));
   return (
-    <IsiLatar value={{ sesi, namaku, kepala, proker, hariIni }}>
-      <main className="flex flex-col pb-10">
+    <IsiLatar value={{ sesi, namaku, direktur: namaDirektur, kepala, proker, hariIni }}>
+      <main style={gayaBidang({ warna: "var(--utama)" })} className="flex flex-col pb-10">
         <MenuKerja sesi={sesi} />
         <div key={sesi.token} className="flex flex-col gap-6">
           <Suspense>
@@ -88,8 +80,8 @@ export function RuangKerja({
 /** Halaman yang tidak untuk jabatannya diganti penjelasan. Datanya sendiri dijaga oleh database. */
 function Isi({ sesi, children }: { sesi: Sesi; children: ReactNode }) {
   const alamat = usePathname();
-  const menu = MENU.find((m) => m.href === alamat);
-  if (!menu?.boleh || menu.boleh(sesi)) return children;
+  const menu = SEMUA_MENU.find((m) => m.href === alamat);
+  if (!menu || bolehMenu(sesi, menu)) return children;
   return (
     <Panggung judul={menu.nama} ikon={menu.ikon} ringkas>
       Halaman ini tidak tersedia untuk jabatanmu.
@@ -101,6 +93,12 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
   const alamat = usePathname();
   const { baru } = useKabar();
   const aktif = useRef<HTMLAnchorElement>(null);
+  // Halaman Administrator sedikit, jadi semuanya langsung ada di baris menu.
+  const boleh = SEMUA_MENU.filter((m) => bolehMenu(sesi, m));
+  const tampil = boleh.filter((m) => m.utama || sesi.peran === "admin");
+  // Halaman lain yang sedang dibuka ditaruh di depan, supaya selalu terlihat.
+  const ini = boleh.find((m) => m.href === alamat);
+  if (ini && !tampil.includes(ini)) tampil.splice(2, 0, ini);
 
   // Di HP menunya digeser ke samping, jadi halaman yang sedang dibuka dibawa ke tengah.
   useEffect(() => {
@@ -112,7 +110,7 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
   return (
     <nav aria-label="Ruang Pengurus" className="sticky top-0 z-[5] border-b border-garis bg-lembut shadow-[0_4px_14px_rgb(56_38_14/0.1)] md:pl-[calc(var(--spacing-pinggir)+108px)]">
       <ul className="relative flex gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none] md:px-0">
-        {MENU.filter((m) => !m.boleh || m.boleh(sesi)).map((m) => {
+        {tampil.map((m) => {
           const ini = alamat === m.href;
           return (
             <li key={m.href} className="flex-none">
@@ -123,7 +121,7 @@ function MenuKerja({ sesi }: { sesi: Sesi }) {
                 className={`flex min-h-11 items-center gap-2 rounded-tombol px-3.5 text-base font-semibold -outline-offset-2 ${ini ? "bg-utama text-kertas focus-visible:outline-emas!" : "hover:bg-garis-muda"}`}
               >
                 <Ikon nama={m.ikon} />
-                {m.nama}
+                {m.pendek ?? m.nama}
                 {m.ikon === "lonceng" && baru > 0 && (
                   <span className="gerak-[timbul] min-w-6 rounded-full bg-[#A81E22] px-1.5 text-center text-sm leading-6 font-bold text-kertas [--lama:0.4s]">
                     {baru > 50 ? "50+" : baru}

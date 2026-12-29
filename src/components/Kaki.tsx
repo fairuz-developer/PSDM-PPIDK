@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { situs } from "@/lib/konten";
+import { LAYANAN } from "@/lib/layanan";
 import { belumDiisi } from "@/lib/tampilan";
 
 export function Kaki() {
@@ -26,6 +28,18 @@ export function Kaki() {
             {situs.organisasiLengkap}, periode {situs.periode}.
           </p>
         </div>
+        <nav aria-label="Layanan" className="flex flex-col text-base text-kertas/80">
+          <p className="font-semibold text-kertas">Untuk pelajar</p>
+          <ul className="grid grid-cols-2 gap-x-6">
+            {LAYANAN.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="flex min-h-11 items-center underline underline-offset-4">
+                  {l.nama}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex flex-col text-base text-kertas/80">
           <p className="font-semibold text-kertas">Kontak</p>
           {belumDiisi(email) ? (

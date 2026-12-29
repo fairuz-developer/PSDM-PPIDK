@@ -1,4 +1,5 @@
 import { cariAsal, tulisPeran } from "./asal";
+import { alamatModul, cariModul, type NamaModul } from "./modul";
 import { tulisAntara } from "./tanggal";
 import type { Bidang, Peran, Proker } from "./tipe";
 import type { Sesi } from "./useSesi";
@@ -118,7 +119,7 @@ export type BarisKabar = {
   peran: Peran;
   asal: string;
   nama: string | null;
-  bagian: "tugas" | "proker" | "laporan" | "anggota" | "pengumuman" | "jadwal";
+  bagian: "tugas" | "proker" | "laporan" | "anggota" | "pengumuman" | "jadwal" | NamaModul;
   aksi: string;
   bidang: string | null;
   rujukan: string | null;
@@ -130,7 +131,9 @@ export type Kabar = {
   kabar: BarisKabar[];
   pengumuman: Pengumuman[];
   tenggat: (Pick<Tugas, "id" | "judul" | "bidang" | "penanggung" | "untuk"> & { tenggat: string })[];
-  menunggu: { tugas: number; laporan: number };
+  /** Rapat tiga hari ke depan yang tidak ada di kalender. */
+  rapat: { id: string; judul: string; bidang: string | null; tanggal: string; jam: string | null; tempat: string | null }[];
+  menunggu: { tugas: number; laporan: number; pengajuan: number; instruksi: number; kendala: number; masukan: number };
 };
 
 export type Ringkasan = {
@@ -210,11 +213,29 @@ const KERJA: Record<string, string> = {
   "jadwal hapus": "menghapus jadwal",
   "jadwal kembalikan": "mengembalikan jadwal",
 };
-export const tulisKerja = (k: Pick<BarisKabar, "bagian" | "aksi">) => KERJA[`${k.bagian} ${k.aksi}`] ?? "mengubah";
+const AKSI: Record<string, string> = { tambah: "menambah", ubah: "mengubah", hapus: "menghapus", komentar: "mengomentari", sertifikat: "menerbitkan sertifikat untuk" };
+export function tulisKerja(k: Pick<BarisKabar, "bagian" | "aksi">) {
+  const m = cariModul(k.bagian);
+  if (!m) return KERJA[`${k.bagian} ${k.aksi}`] ?? "mengubah";
+  if (k.aksi === "tambah" && KERJA_TAMBAH[m.id]) return KERJA_TAMBAH[m.id]!;
+  const status = m.status[k.aksi]?.nama.toLowerCase();
+  return status ? `menandai ${m.satu} “${status}”:` : `${AKSI[k.aksi] ?? "mengubah"} ${m.satu}`;
+}
+const KERJA_TAMBAH: Partial<Record<NamaModul, string>> = {
+  instruksi: "mengirim instruksi",
+  pengajuan: "mengajukan",
+  kendala: "melaporkan kendala",
+  rapat: "menjadwalkan rapat",
+  keputusan: "mencatat keputusan",
+  evaluasi: "menulis",
+  masukan: "mengirim masukan",
+};
 
 /** Halaman tempat sebuah kabar bisa dibuka. */
 export function tautanKabar(k: Pick<BarisKabar, "bagian" | "rujukan">) {
   if (k.bagian === "jadwal") return "/kalender";
+  const m = cariModul(k.bagian);
+  if (m) return `${alamatModul(m.id)}${k.rujukan ? `?buka=${k.rujukan}` : ""}`;
   if (k.bagian === "pengumuman") return "/pengurus/kabar";
   return `/pengurus/${k.bagian}${k.rujukan ? `?buka=${k.rujukan}` : ""}`;
 }

@@ -30,10 +30,22 @@ import { Angka, Bagian, Batang, Kosong, Label, Lalu, Memuat, TAUTAN } from "./Ba
 import { DaftarKabar } from "./DaftarKabar";
 import { KartuPengumuman } from "./Pengumuman";
 import { DaftarPerhatian, susunPerhatian } from "./Perhatian";
+import { IsiSistem } from "./Sistem";
 import { KartuTugas } from "./Tugas";
 
 /** Halaman pertama Ruang Pengurus. `agenda` berisi pita kegiatan terdekat. */
 export function Dashboard({ agenda }: { agenda: ReactNode }) {
+  const { sesi } = useLatar();
+  if (sesi.peran !== "admin") return <DashboardKerja agenda={agenda} />;
+  return (
+    <>
+      <Salam />
+      <IsiSistem />
+    </>
+  );
+}
+
+function DashboardKerja({ agenda }: { agenda: ReactNode }) {
   const { sesi, kepala, proker, hariIni } = useLatar();
   const { data, galat, muat } = useAmbil<Ringkasan>("ringkasan");
   const { kabar } = useKabar();
@@ -73,7 +85,17 @@ export function Dashboard({ agenda }: { agenda: ReactNode }) {
           </ul>
         </Bagian>
       )}
-      <Bagian judul="Ringkasan" ket={lihatSemua(sesi) ? "Seluruh bidang, diperbarui sendiri." : `Bidang ${namaBidang(sesi.asal)}, diperbarui sendiri.`}>
+      <Bagian
+        judul="Ringkasan"
+        ket={lihatSemua(sesi) ? "Seluruh bidang, diperbarui sendiri." : `Bidang ${namaBidang(sesi.asal)}, diperbarui sendiri.`}
+        aksi={
+          sesi.peran !== "anggota" && (
+            <Link href="/pengurus/kinerja" className={TAUTAN}>
+              Kinerja enam bulan
+            </Link>
+          )
+        }
+      >
         {data ? (
           <>
             <ul className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
