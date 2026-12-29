@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { adalahBidang, semuaAsal, tulisPeran } from "@/lib/asal";
+import { adalahBidang, semuaAsal } from "@/lib/asal";
 import {
   gabungPantauan,
   JENIS_LAPORAN,
@@ -15,21 +15,17 @@ import {
   type Ringkasan,
 } from "@/lib/kerja";
 import { gayaBidang } from "@/lib/tampilan";
-import { tulisTanggal, ZONA } from "@/lib/tanggal";
 import type { Bidang } from "@/lib/tipe";
 import { useAmbil } from "@/lib/useKerja";
 import { useKabar } from "@/lib/useKabar";
 import { useLatar } from "@/lib/useLatar";
-import { keluar } from "@/lib/useSesi";
-import { useWaktu } from "@/lib/useWaktu";
 import { pesanWa } from "@/lib/whatsapp";
-import { TOMBOL_BIASA } from "../Formulir";
-import { Panggung } from "../Panggung";
 import { TautanWa } from "../TombolWa";
 import { Angka, Bagian, Batang, Kosong, Label, Lalu, Memuat, TAUTAN } from "./Bagian";
 import { DaftarKabar } from "./DaftarKabar";
 import { KartuPengumuman } from "./Pengumuman";
 import { DaftarPerhatian, susunPerhatian } from "./Perhatian";
+import { Salam } from "./Salam";
 import { IsiSistem } from "./Sistem";
 import { KartuTugas } from "./Tugas";
 
@@ -198,28 +194,6 @@ function DashboardKerja({ agenda }: { agenda: ReactNode }) {
         </div>
       </div>
     </>
-  );
-}
-
-/** Sapaan yang mengikuti jam di tempat pembacanya, dengan jam Kairo yang berjalan. */
-function Salam() {
-  const { sesi, namaku, hariIni } = useLatar();
-  const sekarang = useWaktu();
-  const jam = new Date(sekarang).getHours();
-  const waktu = jam >= 4 && jam < 11 ? "pagi" : jam >= 11 && jam < 15 ? "siang" : jam >= 15 && jam < 18 ? "sore" : "malam";
-  return (
-    <Panggung judul={namaku ? [`Selamat ${waktu},`, namaku] : `Selamat ${waktu}`} ikon={jam >= 5 && jam < 18 ? "matahari" : "bulan"} ringkas>
-      <p>
-        Kamu masuk sebagai <strong>{tulisPeran(sesi)}</strong>.
-      </p>
-      <p className="mt-0.5">
-        {tulisTanggal(hariIni, true)}, pukul{" "}
-        <span className="tabular-nums">{new Date(sekarang).toLocaleTimeString("id-ID", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span> di Kairo
-      </p>
-      <button type="button" onClick={() => keluar(sesi)} className={`${TOMBOL_BIASA} mt-2.5 [--tebal:4px] sm:mt-4 sm:[--tebal:5px]`}>
-        Keluar
-      </button>
-    </Panggung>
   );
 }
 

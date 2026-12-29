@@ -100,6 +100,7 @@ Alur tugas: Belum dimulai, Sedang dikerjakan, Menunggu persetujuan, lalu Revisi 
 
 - **Siapa pun bisa masuk sebagai Anggota**, karena Anggota tidak memakai kode. Jangan menulis hal rahasia di tugas anggota, progres proker, atau pengumuman. Kontak anggota, laporan, dan kendala proker tidak dikirim ke Anggota.
 - **Struktur** diubah langsung di halaman Struktur, lewat **Ubah** atau **Tambah anggota**. Yang tampil hanya nama, jabatan, asal PPI, dan foto. Setiap perubahan dicatat di halaman Kabar dan bisa dikembalikan. Orang yang didaftarkan lewat Database anggota baru tampil kalau "Tampilkan nama" dicentang.
+- **Foto profil** di Dashboard memakai data yang sama dengan halaman Struktur, jadi cukup diunggah sekali. Anggota dikenali dari namanya saat masuk, atau diminta memilih namanya sekali. BPH dan Administrator tidak ada di Struktur, jadi tampil sebagai huruf awal namanya.
 - **Nama saat masuk** sebaiknya sama dengan nama di Database anggota, supaya tugasnya dikenali.
 - **Proker** dari `proker.json` otomatis ada di halaman Proker. Di sana proker bisa ditambah, diubah, dan dihapus, dan setiap proker mencatat siapa yang mengubah atau menghapusnya. Yang dihapus bisa dikembalikan dari bagian bawah halaman itu.
 - **Yang dibagikan ke anggota** (lewat centang di formulir) harus dianggap terbuka untuk umum.

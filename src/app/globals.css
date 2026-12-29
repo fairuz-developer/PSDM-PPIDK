@@ -628,6 +628,46 @@
     clip-path: inset(0 0 0 0);
   }
 }
+/* Salam di Dashboard; lihat src/components/Ketikan.tsx. Setiap huruf menunggu gilirannya, dengan kursor yang ikut berjalan. */
+@utility huruf {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation:
+      huruf 1ms step-end backwards,
+      kursor-jalan 42ms step-end;
+    animation-delay: calc(var(--ke) * 42ms);
+  }
+}
+@keyframes huruf {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes kursor-jalan {
+  from {
+    box-shadow: 3px 0 0 var(--sorotan);
+  }
+}
+@utility kursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--sorotan);
+  opacity: 0;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: kursor 0.9s step-end var(--tunda) 5;
+  }
+}
+@keyframes kursor {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
 @utility riak {
   opacity: 0;
   @media screen and (prefers-reduced-motion: no-preference) {

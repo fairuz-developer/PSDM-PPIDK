@@ -24,6 +24,7 @@ export function FormPengurus({
   bidang,
   lama,
   izin,
+  profil,
   onSelesai,
   onTutup,
 }: {
@@ -32,10 +33,12 @@ export function FormPengurus({
   bidang: string;
   lama?: Orang;
   izin?: Izin;
-  onSelesai: () => void;
+  /** Dibuka dari foto profil di Dashboard. Isinya dipakai kalau orangnya belum ada di Struktur. */
+  profil?: { nama: string; jabatan: string };
+  onSelesai: (id?: string) => void;
   onTutup: () => void;
 }) {
-  const [isi, setIsi] = useState({ nama: lama?.nama ?? "", asal_ppi: lama?.asalPPI ?? "", jabatan: lama?.jabatan ?? "Anggota", whatsapp: lama?.whatsapp ?? "" });
+  const [isi, setIsi] = useState({ nama: lama?.nama ?? profil?.nama ?? "", asal_ppi: lama?.asalPPI ?? "", jabatan: lama?.jabatan ?? profil?.jabatan ?? "Anggota", whatsapp: lama?.whatsapp ?? "" });
   // undefined: fotonya tidak diubah.
   const [foto, setFoto] = useState<string | null | undefined>(undefined);
   const [fotoLama, setFotoLama] = useState<string | null>(null);
@@ -59,16 +62,17 @@ export function FormPengurus({
     };
   }, [id, berfoto]);
 
-  async function selesai(janji: Promise<object | null>) {
-    if (!(await janji)) return;
-    onSelesai();
+  async function selesai(janji: Promise<{ id?: string } | null>) {
+    const hasil = await janji;
+    if (!hasil) return;
+    onSelesai(hasil.id);
     onTutup();
   }
 
   return (
     <Dialog
       atas={bidang === "direktur" ? "Direktur" : cariAsal(bidang).nama}
-      judul={lama ? "Ubah data" : "Tambah anggota"}
+      judul={profil ? "Foto dan data profil" : lama ? "Ubah data" : "Tambah anggota"}
       gaya={gayaBidang(cariAsal(bidang))}
       tutupDiLuar={false}
       onTutup={onTutup}
@@ -81,13 +85,14 @@ export function FormPengurus({
         className="flex flex-col gap-5"
       >
         <PilihFoto isi={foto === undefined ? fotoLama : foto} nama={isi.nama} onPilih={setFoto} onGalat={setGalat} />
+        {profil && <p className="-mt-2 text-base text-pretty text-redup">Foto dan data ini juga tampil di halaman Struktur, yang terbuka untuk umum.</p>}
         <Kolom nama="Nama" bantuan={pimpinan && "Kalau orangnya berganti, tulis nama yang baru di sini."}>
           <input required minLength={2} maxLength={80} autoComplete="off" autoCapitalize="words" spellCheck={false} {...teks("nama")} />
         </Kolom>
         <Kolom nama="Asal PPI" bantuan="Misalnya PPI Yaman atau HPMI Yordania.">
           <input required maxLength={80} autoComplete="off" {...teks("asal_ppi")} />
         </Kolom>
-        {sesi.peran !== "anggota" && lama?.jabatan !== "Direktur" && (
+        {sesi.peran !== "anggota" && !profil && lama?.jabatan !== "Direktur" && (
           <Kolom nama="Jabatan">
             <select {...teks("jabatan")}>
               {[...new Set([...JABATAN, isi.jabatan])].map((j) => (
