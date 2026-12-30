@@ -1,11 +1,14 @@
+import panduan from "@content/panduan.json";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { CSSProperties } from "react";
 import { Arah } from "@/components/Arah";
+import { Gerak } from "@/components/Gerak";
 import { Kaki } from "@/components/Kaki";
 import { KabarMuncul } from "@/components/kerja/KabarMuncul";
 import { Kepala } from "@/components/Kepala";
-import { situs } from "@/lib/konten";
+import { Tur } from "@/components/Tur";
+import { semuaBidang, situs } from "@/lib/konten";
 import "./globals.css";
 
 // Huruf yang sama dengan booklet.
@@ -37,12 +40,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Langsung ke isi
         </a>
-        <div className="flex min-h-dvh flex-col">
-          <Kepala />
-          {children}
-          <Kaki />
-        </div>
-        <KabarMuncul />
+        <Gerak>
+          <div className="flex min-h-dvh flex-col">
+            <Kepala />
+            {children}
+            <Kaki />
+          </div>
+          <KabarMuncul />
+          <Tur ajakan={panduan.ajakan} tur={panduan.tur} bidang={semuaBidang[0].slug} />
+        </Gerak>
         <Arah />
       </body>
     </html>

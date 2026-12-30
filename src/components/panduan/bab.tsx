@@ -1,22 +1,15 @@
+import panduan from "@content/panduan.json";
 import type { ReactNode } from "react";
 import { Ikon } from "../Ikon";
 import { Atas, Berhasil, Isi, Jendela, Judul, Kartu, Kotak, Pilih, Potret, Tekan, Wajah } from "./Layar";
 
-export type Langkah = {
-  kata: string;
-  /** Tempat jari mengetuk, sesuai `data-tuju` di layarnya. */
-  tuju: string;
-};
-
-export type Bab = {
+type Bentuk = {
   id: string;
-  nama: string;
   ikon: string;
-  untuk: string;
   /** Halaman aslinya, untuk langsung dicoba. */
   href: string;
-  coba: string;
-  langkah: Langkah[];
+  /** Tempat jari mengetuk di setiap langkah, sesuai `data-tuju` di layarnya. */
+  tuju: string[];
   /** `n` langkah yang sedang diputar, `sudah` benar setelah jarinya mengetuk. */
   layar: (n: number, sudah: boolean) => ReactNode;
 };
@@ -25,21 +18,12 @@ const EVENT = "#A81E22";
 const Kosong = ({ children }: { children: ReactNode }) => <p className="rounded-lg border border-dashed border-putus px-2.5 py-3 text-center text-[11px] text-redup">{children}</p>;
 const Dua = ({ children }: { children: ReactNode }) => <div className="grid grid-cols-2 gap-1.5">{children}</div>;
 
-export const SEMUA_BAB: Bab[] = [
+const ISI: Bentuk[] = [
   {
     id: "masuk",
-    nama: "Masuk",
     ikon: "kunci",
-    untuk: "Semua pengurus",
     href: "/pengurus",
-    coba: "Buka halaman masuk",
-    langkah: [
-      { kata: "Tekan Menu, lalu pilih Masuk.", tuju: "masuk" },
-      { kata: "Pilih peranmu, misalnya Anggota atau Kepala Bidang.", tuju: "peran" },
-      { kata: "Pilih bidangmu.", tuju: "bidang" },
-      { kata: "Anggota cukup tulis nama. Kepala dan Sekretaris Bidang mengetik kode bidangnya.", tuju: "nama" },
-      { kata: "Tekan Masuk. Kamu langsung berada di Dashboard.", tuju: "kirim" },
-    ],
+    tuju: ["masuk", "peran", "bidang", "nama", "kirim"],
     layar: (n, s) =>
       n === 0 ? (
         <>
@@ -109,17 +93,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "struktur",
-    nama: "Isi data dan foto",
     ikon: "orang",
-    untuk: "Semua pengurus",
     href: "/struktur",
-    coba: "Buka Struktur",
-    langkah: [
-      { kata: "Buka halaman Struktur, lalu tekan Ubah di samping namamu.", tuju: "ubah" },
-      { kata: "Pilih fotomu dari HP. Fotonya dipotong sendiri.", tuju: "foto" },
-      { kata: "Perbaiki nama atau asal PPI kalau perlu.", tuju: "ppi" },
-      { kata: "Tekan Simpan. Datanya langsung berganti untuk semua orang.", tuju: "simpan" },
-    ],
+    tuju: ["ubah", "foto", "ppi", "simpan"],
     layar: (n, s) => {
       const beres = n === 3 && s;
       return (
@@ -167,17 +143,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "jadwal",
-    nama: "Tambah jadwal",
     ikon: "kalender",
-    untuk: "Semua pengurus",
     href: "/kalender",
-    coba: "Buka Kalender",
-    langkah: [
-      { kata: "Buka Kalender, lalu tekan Tambah jadwal.", tuju: "tambah" },
-      { kata: "Tulis nama acaranya.", tuju: "nama" },
-      { kata: "Pilih tanggal dan jenis acaranya.", tuju: "tanggal" },
-      { kata: "Tekan Simpan. Jadwalnya langsung muncul di kalender semua orang.", tuju: "simpan" },
-    ],
+    tuju: ["tambah", "nama", "tanggal", "simpan"],
     layar: (n, s) => {
       const beres = n === 3 && s;
       return (
@@ -222,18 +190,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "proker",
-    nama: "Ubah atau hapus proker",
     ikon: "panji",
-    untuk: "Direktur dan semua pengurus di bidang itu",
     href: "/pengurus/proker",
-    coba: "Buka Proker",
-    langkah: [
-      { kata: "Buka Proker di Ruang Pengurus, lalu pilih satu proker.", tuju: "proker" },
-      { kata: "Tekan Ubah proker untuk mengganti isi atau progresnya.", tuju: "ubah" },
-      { kata: "Geser progresnya, lalu tekan Simpan.", tuju: "simpan" },
-      { kata: "Namamu tercatat di prokernya, jadi semua tahu siapa yang mengubah.", tuju: "tanda" },
-      { kata: "Salah hapus? Proker yang dihapus bisa dikembalikan dari bagian bawah halaman.", tuju: "kembali" },
-    ],
+    tuju: ["proker", "ubah", "simpan", "tanda", "kembali"],
     layar: (n, s) => {
       const berubah = n > 2 || (n === 2 && s);
       const Persen = ({ isi }: { isi: number }) => (
@@ -306,17 +265,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "dokumentasi",
-    nama: "Unggah dokumentasi",
     ikon: "kamera",
-    untuk: "Semua pengurus",
     href: "/dokumentasi",
-    coba: "Buka Dokumentasi",
-    langkah: [
-      { kata: "Buka Dokumentasi, lalu tekan Unggah dokumentasi.", tuju: "unggah" },
-      { kata: "Pilih foto kegiatannya, bisa beberapa sekaligus.", tuju: "foto" },
-      { kata: "Tulis nama kegiatannya. Bidangnya terisi sendiri.", tuju: "nama" },
-      { kata: "Tekan Unggah. Fotonya langsung tampil dengan nama bidangmu.", tuju: "kirim" },
-    ],
+    tuju: ["unggah", "foto", "nama", "kirim"],
     layar: (n, s) => {
       const beres = n === 3 && s;
       const ada = n > 1 || (n === 1 && s);
@@ -368,16 +319,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "arsip",
-    nama: "Simpan berkas",
     ikon: "berkas",
-    untuk: "Direktur, Kepala Bidang, dan Sekretaris",
     href: "/pengurus/dokumen",
-    coba: "Buka Arsip dokumen",
-    langkah: [
-      { kata: "Buka Arsip dokumen, lalu tekan Unggah berkas.", tuju: "unggah" },
-      { kata: "Pilih PDF, Word, atau berkas lain dari HP atau laptop.", tuju: "pilih" },
-      { kata: "Judul dan jenisnya terisi sendiri dari nama berkas. Tekan Simpan ke arsip.", tuju: "simpan" },
-    ],
+    tuju: ["unggah", "pilih", "simpan"],
     layar: (n, s) => {
       const beres = n === 2 && s;
       const ada = n > 1 || (n === 1 && s);
@@ -422,16 +366,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "tugas",
-    nama: "Kerjakan tugas",
     ikon: "tugas",
-    untuk: "Semua pengurus",
     href: "/pengurus/tugas",
-    coba: "Buka Tugas",
-    langkah: [
-      { kata: "Tugas untukmu muncul di Dashboard dan di halaman Tugas. Pilih satu.", tuju: "tugas" },
-      { kata: "Geser progresnya, lalu tulis perkembangannya di kolom komentar.", tuju: "catatan" },
-      { kata: "Tekan Kirim. Direktur dan bidangmu langsung melihat kabarnya.", tuju: "kirim" },
-    ],
+    tuju: ["tugas", "catatan", "kirim"],
     layar: (n, s) => {
       const beres = n === 2 && s;
       return (
@@ -456,17 +393,9 @@ export const SEMUA_BAB: Bab[] = [
   },
   {
     id: "aplikasi",
-    nama: "Pasang aplikasi",
     ikon: "ponsel",
-    untuk: "Pengguna HP Android",
     href: "/unduh",
-    coba: "Buka Unduh aplikasi",
-    langkah: [
-      { kata: "Buka halaman Unduh aplikasi, lalu tekan Unduh APK.", tuju: "unduh" },
-      { kata: "Buka berkas yang sudah terunduh.", tuju: "buka" },
-      { kata: "Tekan Pasang. Kalau HP bertanya, izinkan browsermu memasang aplikasi.", tuju: "pasang" },
-      { kata: "Buka PSDM Timtengka dari layar utama HP.", tuju: "ikon" },
-    ],
+    tuju: ["unduh", "buka", "pasang", "ikon"],
     layar: (n, s) => {
       const Lambang = ({ besar }: { besar?: boolean }) => (
         <span className={`grid flex-none place-items-center rounded-xl border-2 border-emas bg-utama text-emas ${besar ? "size-14" : "size-9"}`}>
@@ -542,3 +471,9 @@ export const SEMUA_BAB: Bab[] = [
     },
   },
 ];
+
+/** Tutorial langkah demi langkah. Tulisannya di content/panduan.json, gambarnya di sini. */
+export const SEMUA_BAB = ISI.map(({ tuju, ...b }) => {
+  const teks = panduan.langkahDemiLangkah.find((x) => x.id === b.id)!;
+  return { ...b, ...teks, langkah: tuju.map((t, i) => ({ tuju: t, kata: teks.langkah[i] })) };
+});

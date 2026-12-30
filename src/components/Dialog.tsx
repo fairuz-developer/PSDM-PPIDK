@@ -12,6 +12,7 @@ export function Dialog({
   latar = "bg-aksen",
   lebar = "max-w-[560px]",
   tutupDiLuar = true,
+  lembar = false,
   onTutup,
   children,
 }: {
@@ -23,6 +24,8 @@ export function Dialog({
   lebar?: string;
   /** Matikan di formulir, supaya isian tidak hilang karena salah sentuh. */
   tutupDiLuar?: boolean;
+  /** Di HP dan tablet, muncul dari bawah layar. */
+  lembar?: boolean;
   onTutup: () => void;
   children: ReactNode;
 }) {
@@ -61,7 +64,7 @@ export function Dialog({
       onClick={(e) => {
         if (tutupDiLuar && e.target === e.currentTarget) tutup();
       }}
-      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-20px)] sm:w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar}`}
+      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-20px)] sm:w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-kartu bg-kertas text-tinta backdrop:bg-[rgb(30_20_10/0.68)] ${lebar} ${lembar ? "lembar" : ""}`}
     >
       <div className={`di-gelap flex items-start gap-4 border-b-4 border-emas pt-3 pr-3 pb-4 pl-4 text-kertas sm:pt-5 sm:pr-5 sm:pb-6 sm:pl-7 ${latar}`}>
         <div className="min-w-0 flex-1 pt-1 sm:pt-2">

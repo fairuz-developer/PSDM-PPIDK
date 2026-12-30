@@ -11,10 +11,12 @@
     "build": "node scripts/cek-konten.mjs && next build",
     "start": "next start",
     "cek": "node scripts/cek-konten.mjs",
+    "peta": "node scripts/buat-peta.mjs",
     "lint": "eslint"
   },
   "dependencies": {
     "jspdf": "4.2.1",
+    "motion": "15.0.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -24,9 +26,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "d3-geo": "3.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
+    "typescript": "^5",
+    "world-atlas": "2.0.2"
   }
 }

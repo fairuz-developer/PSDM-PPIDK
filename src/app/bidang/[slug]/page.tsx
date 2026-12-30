@@ -7,6 +7,7 @@ import { Girih } from "@/components/Girih";
 import { FotoOrang } from "@/components/FotoData";
 import { Ikon } from "@/components/Ikon";
 import { JadwalBidang } from "@/components/JadwalBidang";
+import { Bantuan } from "@/components/panduan/Bantuan";
 import { Sudut } from "@/components/Sudut";
 import { TombolWa } from "@/components/TombolWa";
 import { cariBidang, prokerServer, semuaBidang, strukturServer } from "@/lib/konten";
@@ -49,19 +50,22 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
         </Sudut>
         <Girih className="absolute! right-0 bottom-0 size-72 translate-x-1/3 translate-y-1/4 text-emas opacity-25 md:hidden" />
         <div className="relative flex flex-col gap-[1.125rem] px-pinggir pt-7 pb-12 md:max-w-[60%] md:pr-0 md:pt-[4.5rem] md:pb-16">
-          <nav aria-label="Pilih bidang" className="mb-3 flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3">
-            {semuaBidang.map((x) => (
-              <Link
-                key={x.slug}
-                href={`/bidang/${x.slug}`}
-                aria-current={x === b ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] px-4 text-base leading-tight font-semibold max-md:flex-col max-md:px-1.5 max-md:py-2.5 max-md:text-center max-md:text-sm ${x === b ? "border-lembut bg-lembut text-tinta focus-visible:outline-emas!" : "border-emas/70 hover:bg-kertas/12"}`}
-              >
-                <Ikon nama={x.ikon ?? "bintang"} />
-                {x.namaPendek ?? x.nama}
-              </Link>
-            ))}
-          </nav>
+          <div className="mb-3 flex items-start gap-2.5">
+            <nav aria-label="Pilih bidang" data-tur="bidang" className="flex min-w-0 flex-wrap gap-2 max-md:grid max-md:flex-1 max-md:grid-cols-3">
+              {semuaBidang.map((x) => (
+                <Link
+                  key={x.slug}
+                  href={`/bidang/${x.slug}`}
+                  aria-current={x === b ? "page" : undefined}
+                  className={`flex min-h-11 items-center gap-2 rounded-tombol border-[1.5px] px-4 text-base leading-tight font-semibold max-md:flex-col max-md:px-1.5 max-md:py-2.5 max-md:text-center max-md:text-sm ${x === b ? "border-lembut bg-lembut text-tinta focus-visible:outline-emas!" : "border-emas/70 hover:bg-kertas/12"}`}
+                >
+                  <Ikon nama={x.ikon ?? "bintang"} />
+                  {x.namaPendek ?? x.nama}
+                </Link>
+              ))}
+            </nav>
+            <Bantuan id="bidang" />
+          </div>
           <h1 className="gerak-[naik] judul text-[clamp(2.125rem,4.4vw,3.5rem)] leading-[1.12] text-balance">{b.nama}</h1>
           <p className="gerak-[naik] max-w-[34em] text-[clamp(1.09375rem,1.5vw,1.25rem)] leading-relaxed text-pretty [--tunda:120ms]">{b.deskripsi}</p>
           <TombolWa orang={kabid} bidang={b} tulisan="Hubungi Kepala Bidang" className="gerak-[naik] mt-1 self-start [--tunda:220ms]" />
@@ -132,7 +136,7 @@ export default async function HalamanBidang({ params }: PageProps<"/bidang/[slug
 const DaftarAnggota = ({ anggota }: { anggota: Orang[] }) => (
   <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3">
     {anggota.map((o) => (
-      <li key={o.id} className="flex items-center gap-3 rounded-tombol border border-garis bg-kertas p-3.5 text-base leading-snug">
+      <li key={o.id} className="angkat flex items-center gap-3 rounded-tombol border border-garis bg-kertas p-3.5 text-base leading-snug">
         <FotoOrang orang={o} kecil ukuran="size-12" className="bg-aksen-muda text-aksen-tua" />
         <span className="min-w-0 break-words">
           <span className="block font-semibold">{o.nama}</span>

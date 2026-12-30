@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TOMBOL_BIASA } from "../Formulir";
 import { Ikon } from "../Ikon";
 import { SEMUA_BAB } from "./bab";
+import { letakTuju } from "./letakTuju";
 
 /** Jeda sampai jarinya mengetuk, lalu sampai langkah berikutnya, dalam milidetik. */
 const KETUK = 1500;
@@ -53,22 +54,10 @@ export function Panduan() {
     };
   }, [bab, n, putar]);
 
-  // Jarinya diletakkan di tengah tombol yang dituju. Dihitung dari letak akhirnya, karena jendelanya bisa masih bergerak
-  // naik, dan dalam persen supaya tetap pas saat layarnya berubah ukuran.
   const tuju = b.langkah[n].tuju;
   useLayoutEffect(() => {
-    const wadah = layar.current!;
-    const t = wadah.querySelector<HTMLElement>(`[data-tuju="${tuju}"]`);
-    if (!t) return;
-    let x = t.offsetWidth / 2;
-    let y = t.offsetHeight / 2;
-    for (let e: HTMLElement | null = t; e && e !== wadah; e = e.offsetParent as HTMLElement | null) {
-      // Garis tepi wadahnya tidak termasuk di offsetLeft dan offsetTop.
-      x += e.offsetLeft + (e === t ? 0 : e.clientLeft);
-      y += e.offsetTop + (e === t ? 0 : e.clientTop);
-    }
-    jari.current!.style.left = `${(x / wadah.offsetWidth) * 100}%`;
-    jari.current!.style.top = `${(y / wadah.offsetHeight) * 100}%`;
+    const letak = letakTuju(layar.current!, tuju);
+    if (letak) Object.assign(jari.current!.style, letak);
   }, [bab, n, tuju]);
 
   const ke = (baru: Letak) => {
@@ -77,7 +66,13 @@ export function Panduan() {
   };
 
   return (
-    <div className="gerak-[naik] panel flex flex-col gap-4 p-3.5 [--tunda:260ms] sm:gap-6 sm:p-[clamp(1.25rem,2.4vw,2.25rem)]">
+    <section aria-labelledby="langkah" className="panel flex flex-col gap-4 p-3.5 sm:gap-6 sm:p-[clamp(1.25rem,2.4vw,2.25rem)]">
+      <div>
+        <h2 id="langkah" className="judul text-2xl leading-tight sm:text-[2rem]">
+          Untuk pengurus, langkah demi langkah
+        </h2>
+        <p className="mt-1 text-redup">Pilih yang ingin dipelajari, lalu ikuti jarinya.</p>
+      </div>
       <div role="group" aria-label="Pilih yang ingin dipelajari" className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-1.5 [scrollbar-width:thin] sm:mx-0 sm:flex-wrap sm:px-0">
         {SEMUA_BAB.map((x, i) => (
           <button
@@ -104,7 +99,7 @@ export function Panduan() {
           <div aria-hidden="true" className="relative w-[270px] rounded-[26px] border border-emas bg-hitam p-2 shadow-[0_8px_0_rgb(20_12_6/0.7),0_24px_40px_rgb(20_12_6/0.55)]">
             <div ref={layar} className="relative flex h-[420px] flex-col overflow-hidden rounded-[19px] bg-halaman text-tinta select-none">
               {b.layar(n, sudah)}
-              <div ref={jari} className="pointer-events-none absolute top-1/2 left-1/2 z-10 transition-[left,top] duration-[900ms] ease-(--halus) motion-reduce:transition-none">
+              <div ref={jari} className="pointer-events-none absolute top-1/2 left-1/2 z-10 transition-[left,top] duration-500 ease-(--halus) motion-reduce:transition-none">
                 {sudah && <span key={`${bab}-${n}`} className="riak absolute -top-5 -left-5 size-10 rounded-full border-[3px] border-[#A81E22]" />}
                 <svg viewBox="0 0 34 40" width="34" height="40" className={`absolute top-1.5 -left-3 origin-top drop-shadow-[0_3px_4px_rgb(20_12_6/0.5)] transition-[scale] duration-200 ${sudah ? "" : "scale-110"}`}>
                   <path
@@ -122,7 +117,7 @@ export function Panduan() {
 
         <div className="flex min-w-0 flex-col gap-3.5 sm:gap-5">
           <div>
-            <h2 className="judul text-2xl leading-tight sm:text-[2rem]">{b.nama}</h2>
+            <h3 className="judul text-xl leading-tight sm:text-[1.625rem]">{b.nama}</h3>
             <p className="mt-0.5 text-base text-redup">Untuk {b.untuk.replace(/^Semua/, "semua")}</p>
           </div>
           <ol className="flex flex-col gap-1.5 sm:gap-2">
@@ -159,6 +154,6 @@ export function Panduan() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

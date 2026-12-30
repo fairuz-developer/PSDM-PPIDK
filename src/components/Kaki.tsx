@@ -31,7 +31,7 @@ export function Kaki() {
         <nav aria-label="Halaman lain" className="flex flex-col text-base text-kertas/80">
           <p className="font-semibold text-kertas">Halaman lain</p>
           <ul className="grid grid-cols-2 gap-x-6">
-            {[...LAYANAN, { nama: "Cara pakai", href: "/panduan" }, { nama: "Unduh aplikasi", href: "/unduh" }].map((l) => (
+            {[...LAYANAN, { nama: "Peta sebaran", href: "/peta" }, { nama: "Panduan", href: "/panduan" }, { nama: "Unduh aplikasi", href: "/unduh" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-11 items-center underline underline-offset-4">
                   {l.nama}

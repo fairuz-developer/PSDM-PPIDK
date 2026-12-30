@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { useWaktu } from "@/lib/useWaktu";
 import { ISIAN, PesanGalat } from "../Formulir";
 import { Ikon } from "../Ikon";
@@ -28,6 +28,7 @@ export function Bagian({ judul, ket, aksi, className = "", children }: { judul: 
   );
 }
 
+export { Angka } from "../Angka";
 export { Kosong } from "../Kosong";
 
 /** Selama data belum datang: pesan galat, atau kotak kosong yang berdenyut. */
@@ -54,17 +55,6 @@ export function Memuat({ galat, onCoba }: { galat?: string; onCoba?: () => void 
   );
 }
 
-/** Angka yang berhitung naik. Pembaca layar langsung membaca angka akhirnya. */
-export function Angka({ nilai, satuan = "" }: { nilai: number; satuan?: string }) {
-  return (
-    <span>
-      <span aria-hidden="true" className="hitung" style={{ "--angka": nilai } as CSSProperties} />
-      <span className="sr-only">{nilai}</span>
-      {satuan}
-    </span>
-  );
-}
-
 /** Batang progres dengan warna `--aksen`. Angkanya selalu ditulis di dekatnya. */
 export function Batang({ persen, nama }: { persen: number; nama: string }) {
   return (
@@ -78,7 +68,7 @@ export function Batang({ persen, nama }: { persen: number; nama: string }) {
     >
       <span
         style={{ width: `${persen}%` }}
-        className="block h-full origin-left rounded-full bg-aksen motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-out motion-safe:starting:w-0!"
+        className="block h-full origin-left rounded-full bg-aksen motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out motion-safe:starting:w-0!"
       />
     </span>
   );

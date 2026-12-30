@@ -10,6 +10,7 @@ Jadwal harian ditambahkan langsung di halaman Kalender (lihat [Menambah jadwal l
 | `content/jenis-acara.json` | Pilihan jenis acara, misalnya Rapat atau Seremoni |
 | `content/dokumentasi.json` | Dokumentasi yang ditulis lewat berkas. Biasanya cukup diunggah lewat website. |
 | `content/struktur.json` | Direktur dan Kepala Bidang beserta tugas dan nomor WhatsApp. Nama, foto, dan asal PPI diubah lewat website. |
+| `content/panduan.json` | Teks ajakan tur, isi tur, penjelasan tombol "?", dan tutorial langkah demi langkah |
 | `content/bidang.json` | Nama, warna, deskripsi, dan tupoksi tiap bidang |
 | `content/tentang.json` | Deskripsi direktorat, profil PPIDK Timtengka, visi, misi, dan program unggulan |
 | `content/situs.json` | Nama, tagline, tulisan sambutan, logo, warna utama, kontak, dan jam negara pengurus |
@@ -72,7 +73,7 @@ Jadwal, kode, dan catatan perubahan disimpan di Supabase, bukan di repo ini. Ske
 
 ## Ruang Pengurus
 
-Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Tutorial bergerak untuk setiap fitur ada di halaman **Cara pakai** (`/panduan`). Semua halaman ada di **Semua menu**, dan yang terlihat mengikuti jabatan:
+Ruang kerja pengurus ada di `/pengurus`. Cara masuknya sama dengan kalender. Tutorial bergerak untuk setiap fitur ada di halaman **Panduan** (`/panduan`). Semua halaman ada di **Semua menu**, dan yang terlihat mengikuti jabatan:
 
 | Halaman | Direktur | Kepala dan Sekretaris Bidang | Anggota Bidang | BPH |
 |---|---|---|---|---|
@@ -214,11 +215,29 @@ Cara di bawah ini untuk tugas dan nomor WhatsApp, atau untuk pengurus yang ditul
 
 - **Foto:** simpan berkasnya di `public/foto`, lalu tulis `/foto/nama-berkas.jpg`. Kosongkan (`""`) kalau belum ada.
 - **`whatsapp`** (boleh dihapus) ditulis dengan kode negara, misalnya `"+62 812-3456-7890"`. Kalau Kepala Bidang punya nomor, tombol untuk menghubunginya muncul di Beranda, di halaman bidangnya, dan di Struktur. Situs dan repo ini terbuka untuk umum, jadi minta izin pemilik nomornya dulu. Pesan pembukanya bisa diubah di `src/lib/whatsapp.ts`.
+- **`asalPPI`** menentukan letak pengurus di peta. Tulis nama negaranya, misalnya `"PPMI Mesir"` atau `"PPI Turki"`.
 - **Proker yang dipegang** tidak ditulis di sini. Daftarnya diambil dari `pic` di `proker.json`.
 - **`id`** yang sudah dipakai di `pic` harus ikut diganti di `proker.json` kalau kamu mengubahnya.
 - **`tugasDraf`** menampilkan label "Draf". Hapus baris ini kalau tugasnya sudah final.
 - Tugas Kepala Bidang diambil dari tupoksi di booklet. Kalau `tupoksi` di `content/bidang.json` berubah, ubah juga `tugas` di sini.
 - Harus ada tepat satu `Direktur`, dan tepat satu `Kepala Bidang` di setiap bidang.
+
+## Peta sebaran pengurus
+
+Peta di `/peta` dan di Beranda dihitung otomatis dari asal PPI di data struktur, termasuk yang diubah lewat website. Tidak ada data peta yang perlu diisi. Tambah pengurus dari negara baru, dan penandanya langsung muncul.
+
+Kalau nama negaranya tidak dikenali, jumlah pengurus yang belum masuk peta ditulis di daftar negaranya sampai asal PPI-nya diperbaiki. Nama negara yang dikenali ada di `src/lib/negara.ts`. Gambar petanya (`src/lib/peta.json`) sudah jadi dan tersimpan di repo, tanpa layanan peta dari luar. Untuk membuatnya ulang, jalankan `npm run peta`.
+
+## Mengubah tur dan panduan
+
+Semua teksnya ada di `content/panduan.json`:
+
+- **`ajakan`**: kotak "Mau lihat cara pakai website ini?" yang muncul saat pertama kali membuka website.
+- **`tur`**: enam langkah tur. Ubah `judul` dan `isi`.
+- **`fitur`**: penjelasan di tombol "?" dan di kartu halaman Panduan. Ubah `nama` dan `penjelasan`.
+- **`langkahDemiLangkah`**: tutorial untuk pengurus.
+
+Teksnya bebas diganti, tetapi `id` dan jumlah langkahnya jangan diubah, karena animasinya mengikuti itu. Pengunjung yang sudah menyelesaikan atau melewati tur tidak ditawari lagi. Turnya bisa diulang dari tombol **Ulangi tur** di halaman Panduan.
 
 ## Mengganti logo dan warna
 
@@ -230,12 +249,12 @@ Cara di bawah ini untuk tugas dan nomor WhatsApp, atau untuk pengurus yang ditul
 - **Warna jadwal Direktur dan BPH:** ubah `warnaDirektur` dan `warnaBph` di `content/situs.json`.
 - **Tulisan berjalan di Beranda:** ubah `sambutan` di `content/situs.json`.
 - **Jam negara di Beranda:** ubah `jamNegara` di `content/situs.json`. `zona` ditulis seperti `Africa/Cairo`.
-- **Panel angka di Beranda** (pengurus, asal PPI, bidang, proker) menghitung sendiri dari data struktur dan proker, jadi tidak perlu diisi.
+- **Panel angka di Beranda** (pengurus, negara, bidang, proker) menghitung sendiri dari data struktur dan proker, jadi tidak perlu diisi.
 - **Judul Beranda:** kalau `nama` di `content/situs.json` diganti, ganti juga `judulBeranda`, yaitu nama yang sama dipotong per baris.
 - **Nama pendek bidang:** isi `namaPendek` di `content/bidang.json` kalau nama bidangnya panjang. Nama ini dipakai di tombol yang sempit.
-- **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, dan bagan struktur ikut berubah.
+- **Warna bidang:** ubah `warna` di `content/bidang.json`. Kalender, halaman bidang, peta, dan bagan struktur ikut berubah.
 
-Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Kesan 3D ada di bagian "Kesan tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu. Jangan memakai `perspective`, `rotateX`, atau `rotateY`, karena di Safari kartunya terpotong. Hiasan bintang emas di pojok halaman ada di `src/components/Girih.tsx`, dan pergantian halaman yang halus ada di `src/app/template.tsx`. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
+Animasi halaman diatur di bagian "Gerak" di `src/app/globals.css`. Lama geraknya ada di `--lama`. Penanda peta, tur, dan demo memakai Framer Motion (paket `motion`), yang dimuat lewat `src/components/Gerak.tsx`. Kesan 3D ada di bagian "Kesan tiga dimensi" di berkas yang sama: `--tebal` mengatur tebal tombol dan kartu. Jangan memakai `perspective`, `rotateX`, atau `rotateY`, karena di Safari kartunya terpotong. Hiasan bintang emas di pojok halaman ada di `src/components/Girih.tsx`, dan pergantian halaman yang halus ada di `src/app/template.tsx`. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis melihat halaman tanpa animasi.
 
 ## Mengubah jenis acara dan bidang
 

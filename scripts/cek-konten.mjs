@@ -332,6 +332,33 @@ if (fStruktur && pengurus.length) {
   }
 }
 
+// Tulisan tutorial. Kuncinya menunjuk gambar dan tombol di kode, jadi hanya tulisannya yang boleh diganti.
+const FITUR = ["menu", "kalender", "filter", "bidang", "struktur", "peta"];
+const LANGKAH = { masuk: 5, struktur: 4, jadwal: 4, proker: 5, dokumentasi: 4, arsip: 3, tugas: 3, aplikasi: 4 };
+const fPanduan = muat("panduan.json");
+if (fPanduan) {
+  const { nilai, lapor } = fPanduan;
+  const daftarKunci = (kunci, isi, bagian) => (x, salah) => {
+    if (!Array.isArray(x)) return salah("harus berupa daftar di antara kurung siku [ ].");
+    x.forEach((d, i) => {
+      if (!periksaBentuk(d, `${bagian}.${i}`, lapor, { wajib: { id: teks, ...isi } })) return;
+      if (!kunci.includes(d.id)) lapor(`${bagian}.${i}.id`, `Kolom "id": "${d.id}" tidak dikenal. Pilihannya: ${kunci.join(", ")}.`);
+      else if (x.findIndex((y) => y?.id === d.id) !== i) lapor(`${bagian}.${i}.id`, `Kolom "id": "${d.id}" ditulis dua kali.`);
+      else if (Array.isArray(d.langkah) && d.langkah.length !== LANGKAH[d.id]) lapor(`${bagian}.${i}.langkah`, `Kolom "langkah": "${d.id}" harus tetap ${LANGKAH[d.id]} langkah, karena gambarnya mengikuti jumlah itu. Sekarang ada ${d.langkah.length}.`);
+    });
+    const kurang = kunci.filter((k) => !x.some((d) => d?.id === k));
+    if (kurang.length) salah(`belum ada isi untuk ${kurang.join(", ")}.`);
+  };
+  periksaBentuk(nilai, "", lapor, {
+    wajib: {
+      ajakan: (x, salah) => objek(x) ? periksaBentuk(x, "ajakan", lapor, { wajib: { judul: teks, isi: teks, mulai: teks, lewati: teks } }) : salah("harus diapit kurung kurawal { }."),
+      tur: daftarKunci(FITUR, { judul: teks, isi: teks }, "tur"),
+      fitur: daftarKunci(FITUR, { nama: teks, penjelasan: teks }, "fitur"),
+      langkahDemiLangkah: daftarKunci(Object.keys(LANGKAH), { nama: teks, untuk: teks, coba: teks, langkah: daftarTeks }, "langkahDemiLangkah"),
+    },
+  });
+}
+
 if (masalah.length) {
   console.error(`\nAda ${masalah.length} hal yang perlu diperbaiki di folder content:\n`);
   for (const m of masalah) console.error(`  ${m.berkas}, baris ${m.baris}\n    ${m.pesan}\n`);

@@ -31,9 +31,9 @@ export function Girih({ terus = false, className }: { terus?: boolean; className
           className={`absolute inset-0 size-full ${terus ? "putar-terus" : "putar-sebentar"} ${lapis ? "[--arah:-1]" : ""}`}
         >
           {garis.map((d) => (
-            <path key={d} d={d} pathLength={1} className="gambar [--lama:2.6s]" />
+            <path key={d} d={d} pathLength={1} className="gambar [--lama:0.5s]" />
           ))}
-          <circle r={lapis ? 30 : 98} pathLength={1} className="gambar [--lama:2.6s]" />
+          <circle r={lapis ? 30 : 98} pathLength={1} className="gambar [--lama:0.5s]" />
         </svg>
       ))}
     </span>

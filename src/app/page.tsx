@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Angka } from "@/components/Angka";
 import { Debu } from "@/components/Debu";
 import { Girih } from "@/components/Girih";
 import { Ikon } from "@/components/Ikon";
@@ -8,15 +9,16 @@ import { KegiatanTerdekat } from "@/components/KegiatanTerdekat";
 import { Medali } from "@/components/Medali";
 import { Muncul } from "@/components/Muncul";
 import { JudulBlok } from "@/components/Panggung";
+import { PetaRingkas } from "@/components/peta/PetaRingkas";
 import { Sambutan } from "@/components/Sambutan";
 import { Sudut } from "@/components/Sudut";
 import { TautanPengurus } from "@/components/TautanPengurus";
 import { TombolWa } from "@/components/TombolWa";
-import { Angka } from "@/components/kerja/Bagian";
 import { jadwalServer } from "@/lib/jadwal";
 import { prokerServer, semuaBidang, situs, strukturServer } from "@/lib/konten";
 import { LAYANAN } from "@/lib/layanan";
-import { belumDiisi, gayaBidang } from "@/lib/tampilan";
+import { kelompokNegara } from "@/lib/negara";
+import { gayaBidang } from "@/lib/tampilan";
 import { hariIniKairo } from "@/lib/tanggal";
 
 // Halaman dibuat ulang paling lama sejam sekali, supaya kegiatan terdekat ikut tanggal hari ini.
@@ -26,12 +28,13 @@ export const revalidate = 3600;
 const GESER = "transition-[translate] duration-300 group-hover:translate-x-1";
 
 export default async function Beranda() {
-  const [{ direktur, bidang }, proker, jadwal] = await Promise.all([strukturServer(), prokerServer(), jadwalServer()]);
-  const pengurus = [direktur, ...bidang.flatMap((b) => [b.kabid, ...b.anggota])];
-  const asalPpi = new Set(pengurus.map((o) => o.asalPPI).filter((a) => a && !belumDiisi(a)));
+  const [struktur, proker, jadwal] = await Promise.all([strukturServer(), prokerServer(), jadwalServer()]);
+  const { bidang } = struktur;
+  const jumlah = 1 + bidang.reduce((n, b) => n + 1 + b.anggota.length, 0);
+  const { negara } = kelompokNegara(struktur);
   const angka = [
-    { nilai: pengurus.length, nama: "Pengurus", ket: "di seluruh bidang", ikon: "orang" },
-    { nilai: asalPpi.size, nama: "Asal PPI", ket: "di Timur Tengah dan Afrika", ikon: "jembatan" },
+    { nilai: jumlah, nama: "Pengurus", ket: "di seluruh bidang", ikon: "orang" },
+    { nilai: negara.length, nama: "Negara", ket: "asal pengurusnya", ikon: "peta" },
     { nilai: bidang.length, nama: "Bidang", ket: "di bawah direktorat", ikon: "bagan" },
     { nilai: proker.length, nama: "Proker", ket: "dalam satu periode", ikon: "panji" },
   ];
@@ -121,7 +124,7 @@ export default async function Beranda() {
           {bidang.map(({ bidang: b, kabid }) => {
             return (
               <Muncul sebagai="li" key={b.slug} data-arah style={gayaBidang(b)} className="flex">
-                <article className="group ikut-kursor pejal-garis relative flex w-full rounded-panel bg-panel sm:flex-col transition-[transform,box-shadow] duration-300 ease-out [--tebal:8px]">
+                <article className="group ikut-kursor terangkat pejal-garis relative flex w-full rounded-panel bg-panel sm:flex-col transition-[transform,translate,box-shadow] duration-300 ease-out [--tebal:8px]">
                   <Medali ikon={b.ikon ?? "bintang"} />
                   <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:gap-2.5 sm:p-6">
                     <h3 className="judul text-xl leading-[1.2] sm:text-[1.5625rem] text-aksen-tua">
@@ -150,9 +153,27 @@ export default async function Beranda() {
         </ul>
       </section>
 
-      <section aria-label="Cara pakai dan aplikasi" className="grid gap-2.5 px-pinggir pb-8 sm:grid-cols-2 sm:gap-[clamp(0.875rem,1.6vw,1.375rem)] sm:pb-[clamp(3rem,6vw,5rem)]">
+      <section aria-labelledby="sebaran" className="px-pinggir pb-8 sm:pb-[clamp(3rem,6vw,5rem)]">
+        <Muncul className="pejal-garis grid items-center gap-4 rounded-panel bg-panel p-3.5 [--tebal:8px] sm:p-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
+          <PetaRingkas negara={negara} />
+          <div className="flex flex-col gap-3 max-lg:order-first sm:gap-4">
+            <h2 id="sebaran" className="judul text-2xl leading-tight sm:text-[clamp(1.75rem,3vw,2.375rem)]">
+              Sebaran pengurus
+            </h2>
+            <p className="text-pretty text-redup">
+              {jumlah} pengurus PSDM berasal dari {negara.length} negara di Timur Tengah dan Afrika. Pilih penandanya untuk melihat siapa saja yang ada di sana.
+            </p>
+            <Link href="/peta" className="group pejal-hitam flex min-h-[3.25rem] items-center gap-3 self-start rounded-tombol bg-utama px-5 font-semibold text-kertas">
+              Buka peta
+              <Ikon nama="panah" className={GESER} />
+            </Link>
+          </div>
+        </Muncul>
+      </section>
+
+      <section aria-label="Panduan dan aplikasi" className="grid gap-2.5 px-pinggir pb-8 sm:grid-cols-2 sm:gap-[clamp(0.875rem,1.6vw,1.375rem)] sm:pb-[clamp(3rem,6vw,5rem)]">
         {[
-          { href: "/panduan", ikon: "putar", judul: "Baru pertama kali?", ket: "Tonton tutorial bergerak cara memakai website ini." },
+          { href: "/panduan", ikon: "putar", judul: "Baru pertama kali?", ket: "Lihat demo singkat cara memakai website ini." },
           { href: "/unduh", ikon: "ponsel", judul: "Pasang di HP", ket: "Unduh aplikasi Android, atau pasang di iPhone." },
         ].map((l) => (
           <Muncul key={l.href} className="flex">

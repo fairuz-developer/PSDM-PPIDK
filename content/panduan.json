@@ -1,0 +1,170 @@
+{
+  "ajakan": {
+    "judul": "Mau lihat cara pakai website ini?",
+    "isi": "Turnya singkat, hanya enam langkah.",
+    "mulai": "Mulai",
+    "lewati": "Lewati"
+  },
+  "tur": [
+    {
+      "id": "menu",
+      "judul": "Menu navigasi",
+      "isi": "Semua halaman bisa dibuka dari sini. Di HP, tekan tombol menu untuk membuka daftarnya."
+    },
+    {
+      "id": "kalender",
+      "judul": "Kalender PSDM",
+      "isi": "Semua jadwal direktorat ada di sini. Pilih acaranya untuk melihat jam, tempat, dan penanggung jawabnya."
+    },
+    {
+      "id": "filter",
+      "judul": "Filter bidang",
+      "isi": "Pilih satu bidang supaya kalender hanya menampilkan jadwal bidang itu."
+    },
+    {
+      "id": "bidang",
+      "judul": "Halaman bidang",
+      "isi": "Tiap bidang punya halaman sendiri berisi tugas, pengurus, dan jadwalnya. Pindah bidang lewat tombol ini."
+    },
+    {
+      "id": "struktur",
+      "judul": "Struktur pengurus",
+      "isi": "Lihat siapa saja pengurus PSDM. Pilih kartu Direktur atau Kepala Bidang untuk membaca tugasnya."
+    },
+    {
+      "id": "peta",
+      "judul": "Peta sebaran",
+      "isi": "Pilih penanda di peta untuk melihat pengurus dari negara itu."
+    }
+  ],
+  "fitur": [
+    {
+      "id": "menu",
+      "nama": "Menu navigasi",
+      "penjelasan": "Pindah ke halaman mana pun lewat menu di bagian atas. Di HP, tekan tombol menu dulu untuk membuka daftarnya."
+    },
+    {
+      "id": "kalender",
+      "nama": "Kalender PSDM",
+      "penjelasan": "Pilih acara di kalender untuk melihat jam, tempat, dan keterangannya. Pengurus yang sudah masuk juga bisa menambah jadwal."
+    },
+    {
+      "id": "filter",
+      "nama": "Filter bidang",
+      "penjelasan": "Pilih satu bidang untuk melihat jadwalnya saja. Pilih Semua untuk menampilkan semuanya lagi."
+    },
+    {
+      "id": "bidang",
+      "nama": "Halaman bidang",
+      "penjelasan": "Baca tugas, pengurus, dan jadwal setiap bidang. Pindah ke bidang lain lewat tombol di bagian atas halaman."
+    },
+    {
+      "id": "struktur",
+      "nama": "Struktur pengurus",
+      "penjelasan": "Pilih kartu Direktur atau Kepala Bidang untuk melihat tugas dan proker yang dipegang."
+    },
+    {
+      "id": "peta",
+      "nama": "Peta sebaran",
+      "penjelasan": "Pilih negara di peta untuk melihat pengurus dari sana, lalu pilih namanya untuk membaca tugasnya. Petanya bisa disaring menurut bidang."
+    }
+  ],
+  "langkahDemiLangkah": [
+    {
+      "id": "masuk",
+      "nama": "Masuk",
+      "untuk": "Semua pengurus",
+      "coba": "Buka halaman masuk",
+      "langkah": [
+        "Tekan Menu, lalu pilih Masuk.",
+        "Pilih peranmu, misalnya Anggota atau Kepala Bidang.",
+        "Pilih bidangmu.",
+        "Anggota cukup tulis nama. Kepala dan Sekretaris Bidang mengetik kode bidangnya.",
+        "Tekan Masuk. Kamu langsung berada di Dashboard."
+      ]
+    },
+    {
+      "id": "struktur",
+      "nama": "Isi data dan foto",
+      "untuk": "Semua pengurus",
+      "coba": "Buka Struktur",
+      "langkah": [
+        "Buka halaman Struktur, lalu tekan Ubah di samping namamu.",
+        "Pilih fotomu dari HP. Fotonya dipotong sendiri.",
+        "Perbaiki nama atau asal PPI kalau perlu.",
+        "Tekan Simpan. Datanya langsung berganti untuk semua orang."
+      ]
+    },
+    {
+      "id": "jadwal",
+      "nama": "Tambah jadwal",
+      "untuk": "Semua pengurus",
+      "coba": "Buka Kalender",
+      "langkah": [
+        "Buka Kalender, lalu tekan Tambah jadwal.",
+        "Tulis nama acaranya.",
+        "Pilih tanggal dan jenis acaranya.",
+        "Tekan Simpan. Jadwalnya langsung muncul di kalender semua orang."
+      ]
+    },
+    {
+      "id": "proker",
+      "nama": "Ubah atau hapus proker",
+      "untuk": "Direktur dan semua pengurus di bidang itu",
+      "coba": "Buka Proker",
+      "langkah": [
+        "Buka Proker di Ruang Pengurus, lalu pilih satu proker.",
+        "Tekan Ubah proker untuk mengganti isi atau progresnya.",
+        "Geser progresnya, lalu tekan Simpan.",
+        "Namamu tercatat di prokernya, jadi semua tahu siapa yang mengubah.",
+        "Salah hapus? Proker yang dihapus bisa dikembalikan dari bagian bawah halaman."
+      ]
+    },
+    {
+      "id": "dokumentasi",
+      "nama": "Unggah dokumentasi",
+      "untuk": "Semua pengurus",
+      "coba": "Buka Dokumentasi",
+      "langkah": [
+        "Buka Dokumentasi, lalu tekan Unggah dokumentasi.",
+        "Pilih foto kegiatannya, bisa beberapa sekaligus.",
+        "Tulis nama kegiatannya. Bidangnya terisi sendiri.",
+        "Tekan Unggah. Fotonya langsung tampil dengan nama bidangmu."
+      ]
+    },
+    {
+      "id": "arsip",
+      "nama": "Simpan berkas",
+      "untuk": "Direktur, Kepala Bidang, dan Sekretaris",
+      "coba": "Buka Arsip dokumen",
+      "langkah": [
+        "Buka Arsip dokumen, lalu tekan Unggah berkas.",
+        "Pilih PDF, Word, atau berkas lain dari HP atau laptop.",
+        "Judul dan jenisnya terisi sendiri dari nama berkas. Tekan Simpan ke arsip."
+      ]
+    },
+    {
+      "id": "tugas",
+      "nama": "Kerjakan tugas",
+      "untuk": "Semua pengurus",
+      "coba": "Buka Tugas",
+      "langkah": [
+        "Tugas untukmu muncul di Dashboard dan di halaman Tugas. Pilih satu.",
+        "Geser progresnya, lalu tulis perkembangannya di kolom komentar.",
+        "Tekan Kirim. Direktur dan bidangmu langsung melihat kabarnya."
+      ]
+    },
+    {
+      "id": "aplikasi",
+      "nama": "Pasang aplikasi",
+      "untuk": "Pengguna HP Android",
+      "coba": "Buka Unduh aplikasi",
+      "langkah": [
+        "Buka halaman Unduh aplikasi, lalu tekan Unduh APK.",
+        "Buka berkas yang sudah terunduh.",
+        "Tekan Pasang. Kalau HP bertanya, izinkan browsermu memasang aplikasi.",
+        "Buka PSDM Timtengka dari layar utama HP."
+      ]
+    }
+  ]
+}

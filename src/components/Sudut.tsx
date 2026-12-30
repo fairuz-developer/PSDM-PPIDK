@@ -60,7 +60,7 @@ export function Sudut({
         <polyline points={KETUPAT} fill="none" stroke={emas} strokeWidth="3" />
       </Lapis>
       {/* Hiasannya dipotong mengikuti ketupat dalam, seperti ukiran di permukaannya. */}
-      <div className="gerak-[pudar] lapis-10 absolute inset-0 [--lama:1.2s] [--tunda:500ms] [clip-path:polygon(var(--dalam)_var(--ujung),calc(var(--dalam)+1800px)_calc(var(--ujung)-1800px),calc(var(--dalam)+1800px)_calc(var(--ujung)+1800px))]">
+      <div className="gerak-[pudar] lapis-10 absolute inset-0 [--lama:0.5s] [--tunda:500ms] [clip-path:polygon(var(--dalam)_var(--ujung),calc(var(--dalam)+1800px)_calc(var(--ujung)-1800px),calc(var(--dalam)+1800px)_calc(var(--ujung)+1800px))]">
         <Girih terus={terus} className="absolute top-(--ujung) left-(--pusat) size-(--girih) -translate-1/2 text-emas-muda opacity-35" />
       </div>
       {children && <div className="gerak-[timbul] lapis-20 absolute inset-0 [--tunda:420ms]">{children}</div>}
@@ -71,7 +71,7 @@ export function Sudut({
 /** Satu ketupat yang membuka dari kanan. Wadahnya dilebihkan ke kiri dan atas untuk bayangan dan sudut yang keluar batas. */
 function Lapis({ className = "", geser = "", kedalaman, children }: { className?: string; geser?: string; kedalaman: string; children: ReactNode }) {
   return (
-    <div aria-hidden="true" className={`gerak-[buka] absolute -top-40 right-0 bottom-0 -left-12 overflow-hidden [--lama:1.1s] ${className}`}>
+    <div aria-hidden="true" className={`gerak-[buka] absolute -top-40 right-0 bottom-0 -left-12 overflow-hidden [--lama:0.5s] ${className}`}>
       <div className={`absolute top-40 right-0 bottom-0 left-12 ${kedalaman}`}>
         <svg className={`absolute top-(--ujung) left-0 size-px overflow-visible ${geser}`}>{children}</svg>
       </div>

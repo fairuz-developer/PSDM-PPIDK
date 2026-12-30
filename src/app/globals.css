@@ -18,13 +18,6 @@
   --color-chat-tua: #094e37;
 }
 
-/* Angka yang berhitung naik. Lihat src/components/kerja/Bagian.tsx. */
-@property --angka {
-  syntax: "<integer>";
-  inherits: true;
-  initial-value: 0;
-}
-
 /* Batas blok gelap di judul. Didaftarkan sebagai ukuran supaya bisa bergerak halus. */
 @property --potong {
   syntax: "<percentage>";
@@ -41,7 +34,7 @@
 @property --lama {
   syntax: "<time>";
   inherits: false;
-  initial-value: 0.8s;
+  initial-value: 0.5s;
 }
 
 /* Memotong isi yang keluar batas tanpa membuat wadah gulir, supaya lambang di dalamnya bisa mengikuti guliran halaman. */
@@ -187,19 +180,6 @@
   }
 }
 
-/* Angka dari `--angka`. Saat nilainya berganti, angkanya berhitung sampai nilai yang baru. */
-@utility hitung {
-  font-variant-numeric: tabular-nums;
-  transition: --angka 0.8s var(--halus);
-  @starting-style {
-    --angka: 0 !important;
-  }
-  &::after {
-    counter-reset: hitung var(--angka);
-    content: counter(hitung);
-  }
-}
-
 /* Titik yang berdenyut di samping sesuatu yang sedang berlangsung. */
 @utility titik-hidup {
   position: relative;
@@ -260,7 +240,7 @@
 /* Putaran hiasan di Girih.tsx. `--arah` -1 membaliknya. Yang terus berputar berhenti bersama tombol jeda di Sambutan.tsx. */
 @utility putar-sebentar {
   @media screen and (prefers-reduced-motion: no-preference) {
-    animation: putar-hiasan 4.5s var(--halus) backwards;
+    animation: putar-hiasan 0.5s var(--halus) backwards;
   }
 }
 @utility putar-terus {
@@ -308,6 +288,27 @@
   from {
     opacity: 0.2;
     transform: translateY(-35%);
+  }
+}
+
+/* Lingkaran yang melebar di belakang penanda peta. */
+@utility denyut-penanda {
+  opacity: 0;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: denyut-penanda 1.5s ease-out var(--tunda) 3;
+    :is(.group:hover, .group:focus-visible) > & {
+      animation: denyut-penanda 1.5s ease-out infinite;
+    }
+  }
+}
+@keyframes denyut-penanda {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
   }
 }
 
@@ -394,6 +395,43 @@
         translate: 0 calc(var(--tebal, 5px) - 1px);
         scale: 1;
       }
+    }
+  }
+}
+
+/* Kartu tipis yang terangkat sedikit dan bayangannya menebal saat disentuh atau didekati kursor. */
+@utility angkat {
+  box-shadow: 0 1px 3px rgb(56 38 14 / 0.1);
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 0.25s var(--halus),
+      box-shadow 0.25s var(--halus),
+      background-color 0.2s;
+    @media (hover: hover) {
+      &:hover {
+        translate: 0 -3px;
+        box-shadow: 0 10px 20px -6px rgb(56 38 14 / 0.34);
+      }
+    }
+    &:active {
+      translate: 0 -2px;
+      box-shadow: 0 8px 16px -6px rgb(56 38 14 / 0.34);
+    }
+  }
+}
+
+/* Kartu pejal yang bukan tombol, misalnya kartu bidang di Beranda. Sisinya ikut menebal saat kartunya terangkat. */
+@utility terangkat {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:hover {
+        --angkat: 5px;
+        translate: 0 -5px;
+      }
+    }
+    &:active {
+      --angkat: 3px;
+      translate: 0 -3px;
     }
   }
 }
@@ -506,24 +544,12 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .judul-blok {
-    animation: sapu 0.9s var(--halus) 0.25s backwards;
+    animation: sapu 0.5s var(--halus) 0.25s backwards;
   }
 
   /* Bagian yang baru terlihat saat halaman digulir. Lihat src/components/Muncul.tsx. */
   [data-muncul="tunggu"] {
     opacity: 0;
-  }
-  [data-muncul="tampil"] {
-    animation: naik 0.8s var(--halus) var(--giliran, 0s) backwards;
-    &:is(li, article) {
-      animation-name: bangkit;
-    }
-    .ketupat {
-      animation: putar 1.2s var(--halus) var(--giliran, 0s) backwards;
-    }
-    .ketupat-isi {
-      animation: putar-balik 1.2s var(--halus) var(--giliran, 0s) backwards;
-    }
   }
 
   /* Di layar sentuh, lambang berayun mengikuti guliran halaman. Browser yang belum bisa menampilkannya diam. */
@@ -545,10 +571,39 @@
     }
   }
   dialog[data-tutup] {
-    animation: turun 0.16s ease-in forwards;
+    animation: turun 0.2s ease-in forwards;
     &::backdrop {
       animation: hilang 0.16s ease-in forwards;
     }
+  }
+}
+
+/* Jendela yang di HP menempel di tepi bawah layar dan naik dari sana. */
+.lembar {
+  @media (width < 64rem) {
+    margin-bottom: 0;
+    width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    @media screen and (prefers-reduced-motion: no-preference) {
+      &[open] {
+        animation: masuk-bawah 0.4s var(--halus);
+      }
+      &[data-tutup] {
+        animation: keluar-bawah 0.2s ease-in forwards;
+      }
+    }
+  }
+}
+@keyframes masuk-bawah {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes keluar-bawah {
+  to {
+    transform: translateY(100%);
   }
 }
 

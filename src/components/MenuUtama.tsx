@@ -40,7 +40,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
   }, [buka]);
 
   return (
-    <nav ref={wadah} aria-label="Menu utama" className="relative ml-auto flex-none">
+    <nav ref={wadah} data-tur="menu" aria-label="Menu utama" className="relative ml-auto flex-none">
       <button
         ref={tombol}
         type="button"
@@ -64,7 +64,7 @@ export function MenuUtama({ menu }: { menu: { nama: string; href: string; awalan
                 href={m.href}
                 onClick={() => setBuka(false)}
                 aria-current={aktif ? (alamat === m.href ? "page" : "true") : undefined}
-                className={`relative isolate flex min-h-11 items-center rounded-tombol px-[clamp(0.5rem,0.95vw,1.125rem)] text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] ${aktif ? "text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
+                className={`relative isolate flex min-h-11 items-center rounded-tombol px-[clamp(0.5rem,1.6vw-0.75rem,1.125rem)] text-[clamp(0.9375rem,1.25vw,1rem)] font-semibold -outline-offset-2 max-[1240px]:min-h-12 max-[1240px]:px-4 max-[1240px]:text-[1.0625rem] ${aktif ? "text-tinta focus-visible:outline-utama!" : "hover:bg-kertas/12"}`}
               >
                 {/* Selalu ada, karena halaman 404 dicetak lebih dulu tanpa tahu alamat yang dibuka. */}
                 <span ref={aktif ? penanda : undefined} aria-hidden="true" className={`absolute inset-0 -z-1 origin-left rounded-[inherit] bg-lembut ${aktif ? "" : "hidden"}`} />

@@ -17,6 +17,7 @@ import { AksiJadwal } from "./AksiJadwal";
 import { DetailProker } from "./DetailProker";
 import { FormJadwal } from "./FormJadwal";
 import { Ikon } from "./Ikon";
+import { Bantuan } from "./panduan/Bantuan";
 import { Kosong } from "./Kosong";
 import { JamSetempat } from "./JamSetempat";
 import { KotakTanggal } from "./KotakTanggal";
@@ -111,12 +112,15 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
           <h2 aria-live="polite" className="judul sm:min-w-[8.4em] text-[clamp(1.625rem,2.4vw,2rem)] leading-tight">
             {tampilan === "bulan" ? namaBulan(bulan) : "Semua jadwal"}
           </h2>
-          {tampilan === "bulan" && (
-            <div className="flex gap-2">
-              <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="pejal-garis bg-kertas [--tebal:4px]" />
-              <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="pejal-garis bg-kertas [--tebal:4px]" />
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            {tampilan === "bulan" && (
+              <>
+                <TombolBulan arah="kiri" onClick={() => pindahBulan(geserBulan(bulan, -1))} className="pejal-garis bg-kertas [--tebal:4px]" />
+                <TombolBulan arah="kanan" onClick={() => pindahBulan(geserBulan(bulan, 1))} className="pejal-garis bg-kertas [--tebal:4px]" />
+              </>
+            )}
+            <Bantuan id="kalender" className="ml-1" />
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-4 max-sm:w-full">
           {tampilan === "bulan" && (
@@ -153,7 +157,7 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-garis-muda pt-5">
-        <div role="group" aria-label="Saring menurut asal" className="geser-samping flex gap-2 sm:flex-wrap">
+        <div role="group" data-tur="filter" aria-label="Saring menurut asal" className="geser-samping flex gap-2 sm:flex-wrap">
           <Saring nama="Semua" warna="var(--utama)" aktif={!asal} onClick={() => setAsal(null)} />
           {semuaAsal.map((a) => (
             <Saring key={a.slug} nama={a.namaPendek ?? a.nama} warna={a.warna} aktif={asal === a.slug} onClick={() => setAsal(a.slug)} />
@@ -201,29 +205,31 @@ export function Kalender({ proker: berkas, jadwal, hariIni: dariServer }: { prok
         {kabar}
       </p>
 
-      {tampilan === "bulan" ? (
-        <>
-          <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} gerak={gerak} onBuka={setDibuka} />
-          {bulanIni.length ? (
-            <div key={bulan} className="md:hidden">
-              <Agenda judul={`Agenda ${namaBulan(bulan)}`} acara={bulanIni} onBuka={setDibuka} />
-            </div>
-          ) : (
-            <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">
-              Belum ada jadwal di {namaBulan(bulan)}
-              {(asal || jenis) && " untuk pilihan ini"}.
-            </p>
-          )}
-        </>
-      ) : perBulan.length ? (
-        <div className="flex flex-col gap-7">
-          {perBulan.map((b) => (
-            <Agenda key={b} judul={namaBulan(b)} acara={acara.filter((a) => bulanDari(a.mulai) === b)} onBuka={setDibuka} />
-          ))}
-        </div>
-      ) : (
-        <Kosong ikon="kalender">Belum ada jadwal{(asal || jenis) && " untuk pilihan ini"}.</Kosong>
-      )}
+      <div data-tur="kalender" className="flex flex-col gap-5">
+        {tampilan === "bulan" ? (
+          <>
+            <KotakBulan bulan={bulan} acara={acara} hariIni={hariIni} gerak={gerak} onBuka={setDibuka} />
+            {bulanIni.length ? (
+              <div key={bulan} className="md:hidden">
+                <Agenda judul={`Agenda ${namaBulan(bulan)}`} acara={bulanIni} onBuka={setDibuka} />
+              </div>
+            ) : (
+              <p className="rounded-tombol border border-dashed border-putus p-5 text-redup">
+                Belum ada jadwal di {namaBulan(bulan)}
+                {(asal || jenis) && " untuk pilihan ini"}.
+              </p>
+            )}
+          </>
+        ) : perBulan.length ? (
+          <div className="flex flex-col gap-7">
+            {perBulan.map((b) => (
+              <Agenda key={b} judul={namaBulan(b)} acara={acara.filter((a) => bulanDari(a.mulai) === b)} onBuka={setDibuka} />
+            ))}
+          </div>
+        ) : (
+          <Kosong ikon="kalender">Belum ada jadwal{(asal || jenis) && " untuk pilihan ini"}.</Kosong>
+        )}
+      </div>
 
       {!!tanpaTanggal.length && (
         <section aria-labelledby="menyusul" className="flex flex-col gap-2.5 border-t border-garis-muda pt-5">
@@ -370,7 +376,7 @@ function BatangAcara({ batang: b, awal, onBuka }: { batang: Batang; awal: boolea
       aria-label={`${proker.nama}, ${tulisAntara(mulai, selesai)}`}
       style={{ ...gayaBidang(proker.bidang), gridColumn: `${b.kolom + 1} / span ${b.lebar}`, gridRow: b.jalur + 2, "--kolom": b.kolom } as CSSProperties}
       className={[
-        "gerak-[lukis] [--lama:0.6s]",
+        "gerak-[lukis] [--lama:0.5s]",
         // Tergambar dari kiri atas ke kanan bawah. Saat halaman baru dibuka, menunggu panelnya naik dulu.
         awal ? "[--mulai:650ms]" : "[--mulai:120ms]",
         "[--tunda:calc(var(--mulai)+var(--pekan)*70ms+var(--kolom)*35ms)]",

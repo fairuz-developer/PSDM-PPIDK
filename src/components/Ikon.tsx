@@ -13,6 +13,7 @@ const GAMBAR = {
   simpan: "M20 12V6H4V20H12M4 10.5H20M8 3.5V7.5M16 3.5V7.5M18 15V21M15 18H21",
   menu: "M4 6.5H20M4 12H20M4 17.5H20",
   kamera: "M3 7.5H7.5L9 5H15L16.5 7.5H21V19.5H3ZM12 9.6A3.6 3.6 0 1 0 12 16.8A3.6 3.6 0 1 0 12 9.6",
+  peta: "M12 21C12 21 5 14.6 5 9.6A7 7 0 0 1 19 9.6C19 14.6 12 21 12 21ZM12 7A2.7 2.7 0 1 0 12 12.4A2.7 2.7 0 1 0 12 7",
   panji: "M3 21L9.5 9L13 15L15 12L21 21ZM9.5 9V3H15L13.5 5L15 7H9.5",
   jembatan: "M2 15H22M5 15V19M19 15V19M5 15C5 8 19 8 19 15M9 15V10.6M15 15V10.6M12 15V9.8",
   jeda: "M8.5 5V19M15.5 5V19",
@@ -65,7 +66,7 @@ export function Ikon({
       aria-hidden="true"
       className={`flex-none ${className}`}
     >
-      <path d={GAMBAR[nama as NamaIkon] ?? GAMBAR.bintang} pathLength={gambar ? 1 : undefined} className={gambar ? "gambar [--lama:1.6s] [--tunda:500ms]" : undefined} />
+      <path d={GAMBAR[nama as NamaIkon] ?? GAMBAR.bintang} pathLength={gambar ? 1 : undefined} className={gambar ? "gambar [--lama:0.5s] [--tunda:500ms]" : undefined} />
     </svg>
   );
 }
